@@ -58,9 +58,12 @@ public struct ComputedEnergyEquivalent: Hashable, Identifiable, Sendable {
 /// Manages energy-equivalent conversion rules with an offline bundled fallback
 /// and optional read-only static JSON hot-update (zero user data is ever sent).
 public enum EnergyEquivalentsCatalog {
-    /// Static read-only CDN endpoint hosted on the SugarWatt site (Cloudflare Pages).
-    /// Returns a JSON array of `EnergyEquivalentRule` objects.
-    public static let remoteURL = URL(string: "https://sugarwatt.levicraft.app/api/equivalents.json")!
+    /// Primary read-only static JSON feed hosted in the public community repository.
+    public static let remoteURL = URL(string: "https://raw.githubusercontent.com/LeiZiKang/sugarwatt-equivalents/main/equivalents.json")!
+    /// Secondary static mirror used automatically when the primary endpoint is unreachable.
+    public static let fallbackRemoteURL = URL(string: "https://sugarwatt.levicraft.app/api/equivalents.json")!
+    /// Ordered remote endpoints tried sequentially before falling back to cached or bundled rules.
+    public static let remoteURLs: [URL] = [remoteURL, fallbackRemoteURL]
     private static let cacheKey = "sugarwatt.equivalents.cache.v1"
 
     /// Curated, scientifically grounded offline fallback catalog.
@@ -142,17 +145,26 @@ public enum EnergyEquivalentsCatalog {
         return bundledRules
     }
 
-    /// Fetches the latest static JSON rules from the CDN (no user metrics are transmitted).
+    /// Fetches the latest static JSON rules from the primary public feed, retrying the secondary
+    /// mirror automatically if unreachable (no user metrics are transmitted).
     /// Applies strict size and schema bounds so malformed remote payloads can never break the UI.
     public static func refreshFromRemoteIfAvailable() async {
-        var request = URLRequest(url: remoteURL)
-        request.timeoutInterval = 8
+        for url in remoteURLs {
+            if await fetchAndCache(from: url) {
+                return
+            }
+        }
+    }
+
+    private static func fetchAndCache(from url: URL) async -> Bool {
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 6
         request.cachePolicy = .reloadIgnoringLocalCacheData
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse,
                   http.statusCode == 200,
-                  data.count <= 65_536 else { return }
+                  data.count <= 65_536 else { return false }
             let decoded = try JSONDecoder().decode([EnergyEquivalentRule].self, from: data)
             let sanitized = decoded.prefix(32).filter { rule in
                 rule.kwhPerUnit.isFinite && rule.kwhPerUnit > 0.0001 && rule.kwhPerUnit < 10_000
@@ -160,12 +172,13 @@ public enum EnergyEquivalentsCatalog {
                     && !rule.symbol.isEmpty && rule.symbol.count <= 64
                     && rule.titleEn.count <= 80 && rule.titleZh.count <= 80
             }
-            guard !sanitized.isEmpty else { return }
+            guard !sanitized.isEmpty else { return false }
             if let encoded = try? JSONEncoder().encode(Array(sanitized)) {
                 AppConfig.defaults.set(encoded, forKey: cacheKey)
             }
+            return true
         } catch {
-            // Silently fall back to cached or bundled rules.
+            return false
         }
     }
 

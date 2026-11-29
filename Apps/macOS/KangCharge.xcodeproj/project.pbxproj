@@ -18,8 +18,10 @@
 		4C90F539B2D4D656DAEF6778 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 55D759E3597A44CD11BC1957 /* PrivacyInfo.xcprivacy */; };
 		5827DBEEB436A0A63FAE7E49 /* ChargerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09F9731D56D941E4FCD92E5 /* ChargerStore.swift */; };
 		5E86D45B08E531BC4B57AF19 /* KangChargeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 456AAB5ED0B63F30259DAB7F /* KangChargeWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		60D63BE32DF8B58C583A6848 /* LargeWidgetPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C4823C62B32655EFA669261 /* LargeWidgetPreviews.swift */; };
 		61325EA3B2448460067BAC18 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 871080D2F06EDD4B85B1DDF6 /* UpdateChecker.swift */; };
 		7F81A66316F7BB3404CBD765 /* Previews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98ABC35F1089837A90497C34 /* Previews.swift */; };
+		8BADC95A5DBD47F69EC9F44B /* FloatingDockPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A48750D4BB326C28D212F8 /* FloatingDockPreviews.swift */; };
 		987C36018573A7902FF000D5 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A06BC5A25C3762BF5516715 /* Intents.swift */; };
 		9FBE663E48F80D8A654FF022 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 55D759E3597A44CD11BC1957 /* PrivacyInfo.xcprivacy */; };
 		A20594FFB197D7BE8652106A /* KangChargeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5AF9CC03063CF57E10601DA /* KangChargeWidget.swift */; };
@@ -60,6 +62,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0C4823C62B32655EFA669261 /* LargeWidgetPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeWidgetPreviews.swift; sourceTree = "<group>"; };
 		10BD6BAF5A4E99F40FA0046D /* KangChargeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KangChargeCore; path = ../../Packages/KangChargeCore; sourceTree = SOURCE_ROOT; };
 		1D0CA1481AB4EEB862E0A87E /* PortViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortViews.swift; sourceTree = "<group>"; };
 		2A06BC5A25C3762BF5516715 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
@@ -73,6 +76,7 @@
 		7D53D49E7C8A6001C2ADE314 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
 		871080D2F06EDD4B85B1DDF6 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		9699835DB6E4B9A4375857BC /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		98A48750D4BB326C28D212F8 /* FloatingDockPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingDockPreviews.swift; sourceTree = "<group>"; };
 		98ABC35F1089837A90497C34 /* Previews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Previews.swift; sourceTree = "<group>"; };
 		B09F9731D56D941E4FCD92E5 /* ChargerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargerStore.swift; sourceTree = "<group>"; };
 		B24472D6B4619E951D979F59 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -129,9 +133,11 @@
 				46EFCA5B0DCEB0D1F04FE5D2 /* DashboardView.swift */,
 				EC4C1D37D62E15F50DF53C67 /* DebugSnapshot.swift */,
 				DEC3A02275D4607D9D6B633B /* DeviceIcon.swift */,
+				98A48750D4BB326C28D212F8 /* FloatingDockPreviews.swift */,
 				757D865CD8CD4FF56A895834 /* Info.plist */,
 				3337958286C98714A4A815CA /* KangCharge.entitlements */,
 				373A31607700F255A8B4A5E3 /* KangChargeApp.swift */,
+				0C4823C62B32655EFA669261 /* LargeWidgetPreviews.swift */,
 				D15687C308990CEB545D0606 /* MenuBarView.swift */,
 				1D0CA1481AB4EEB862E0A87E /* PortViews.swift */,
 				98ABC35F1089837A90497C34 /* Previews.swift */,
@@ -310,8 +316,10 @@
 				AABC0BFB3918FEEC821F0C35 /* DashboardView.swift in Sources */,
 				FC3BA49F488069945D81C807 /* DebugSnapshot.swift in Sources */,
 				BB8FA3A78DB38D9818E9B9C2 /* DeviceIcon.swift in Sources */,
+				8BADC95A5DBD47F69EC9F44B /* FloatingDockPreviews.swift in Sources */,
 				AF3F19659D3C04E6AA961459 /* Intents.swift in Sources */,
 				106333EC6A867E9EC117CC3E /* KangChargeApp.swift in Sources */,
+				60D63BE32DF8B58C583A6848 /* LargeWidgetPreviews.swift in Sources */,
 				F3DA92B0635F4F4F60C736E6 /* MenuBarView.swift in Sources */,
 				2C36B5547CCD483ACB259E87 /* PortViews.swift in Sources */,
 				7F81A66316F7BB3404CBD765 /* Previews.swift in Sources */,
@@ -396,7 +404,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -418,7 +426,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -522,7 +530,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -537,7 +545,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

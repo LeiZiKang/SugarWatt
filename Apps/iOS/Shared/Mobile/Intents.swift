@@ -17,8 +17,26 @@ enum StrategyChoice: Int, AppEnum {
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Charging Mode"
     static var caseDisplayRepresentations: [StrategyChoice: DisplayRepresentation] = [
-        .smart: "Smart", .sleep: "Sleep", .smallAppliance: "Small Appliance",
-        .performance: "Performance", .c1Only: "C1 Only",
+        .smart: DisplayRepresentation(
+            title: "Smart",
+            synonyms: ["自由流", "智能", "智能模式", "Fast"]
+        ),
+        .sleep: DisplayRepresentation(
+            title: "Sleep",
+            synonyms: ["睡眠充", "睡眠", "睡眠模式", "夜间模式"]
+        ),
+        .smallAppliance: DisplayRepresentation(
+            title: "Small Appliance",
+            synonyms: ["小家电", "小家电模式", "低功率", "Low Draw"]
+        ),
+        .performance: DisplayRepresentation(
+            title: "Performance",
+            synonyms: ["无线损", "性能模式", "高性能", "High Performance"]
+        ),
+        .c1Only: DisplayRepresentation(
+            title: "C1 Only",
+            synonyms: ["独享 C1", "仅 C1", "单口 C1", "Single Port"]
+        ),
     ]
 
     var strategy: ChargingStrategy { ChargingStrategy(rawValue: rawValue) ?? .fast }
@@ -68,10 +86,23 @@ struct SetModeIntent: AppIntent {
 
     init() {}
 
-    func perform() async throws -> some IntentResult {
+    init(mode: StrategyChoice) {
+        self.mode = mode
+    }
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Switch charging mode to \(\.$mode)")
+    }
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         try await ChargerSource.setStrategy(mode.strategy)
         WidgetCenter.shared.reloadAllTimelines()
-        return .result()
+        let device = AppConfig.deviceName
+        let modeName = mode.strategy.localizedName
+        let spoken = Locale.kcPrefersChinese
+            ? "已将\(device)切换为\(modeName)模式。"
+            : "Switched \(device) to \(modeName) mode."
+        return .result(dialog: IntentDialog(stringLiteral: spoken))
     }
 }
 

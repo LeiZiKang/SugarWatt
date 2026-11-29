@@ -4,6 +4,36 @@ import AppIntents
 import KangChargeCore
 import KangChargeUI
 
+/// Shared App Group cache of USB-PD battery fractions (port index -> 0...1) populated by the main app.
+enum PortBatteryCache {
+    private static let key = "portBatteryFractions.v1"
+
+    static func save(from pdMap: [Int: PDStatus]) {
+        var encoded: [String: Double] = [:]
+        for (port, status) in pdMap {
+            if let fraction = status.batteryFraction {
+                encoded[String(port)] = fraction
+            }
+        }
+        AppConfig.defaults.set(encoded, forKey: key)
+    }
+
+    static func load() -> [Int: Double] {
+        guard let raw = AppConfig.defaults.dictionary(forKey: key) as? [String: Double] else { return [:] }
+        var result: [Int: Double] = [:]
+        for (k, v) in raw {
+            if let idx = Int(k) { result[idx] = v }
+        }
+        return result
+    }
+
+    static let demoSample: [Int: Double] = [
+        2: 0.74,
+        3: 0.42,
+        5: 0.88,
+    ]
+}
+
 struct ChargerEntry: TimelineEntry {
     var date: Date
     var snapshot: ChargerSnapshot
@@ -11,6 +41,7 @@ struct ChargerEntry: TimelineEntry {
     var isStale: Bool
     var errorMessage: String?
     var needsSetup = false
+    var batteryByPort: [Int: Double] = PortBatteryCache.load()
 }
 
 // MARK: - Live Power Widget Views
@@ -202,10 +233,11 @@ struct MediumPowerWidget: View {
 
 struct LargePowerWidget: View {
     var entry: ChargerEntry
+    @Environment(\.colorScheme) private var colorScheme
     private var snapshot: ChargerSnapshot { entry.snapshot }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 9) {
             HStack {
                 HStack(spacing: 5) {
                     Image(systemName: "bolt.fill")
@@ -241,7 +273,7 @@ struct LargePowerWidget: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         Text(KCFormat.watts(snapshot.totalPower))
-                            .font(.system(size: 36, weight: .semibold, design: .rounded))
+                            .font(.system(size: 34, weight: .semibold, design: .rounded))
                             .monospacedDigit()
                             .lineLimit(1)
                             .widgetAccentable()
@@ -256,32 +288,112 @@ struct LargePowerWidget: View {
                 }
                 Spacer(minLength: 4)
                 WidgetSparkline(points: snapshot.history.map(\.watts), color: KCStyle.accent)
-                    .frame(width: 120, height: 38)
+                    .frame(width: 118, height: 34)
             }
 
             Divider()
 
             VStack(spacing: 0) {
                 ForEach(snapshot.ports) { port in
-                    HStack(spacing: 8) {
-                        Text(KCFormat.portBadgeName(port))
-                            .font(.caption2.weight(.semibold))
-                            .frame(width: 24, height: 24)
-                            .foregroundStyle(port.isCharging ? Color.white : KCStyle.portTint(for: port))
-                            .background {
-                                Circle().fill(port.isCharging ? KCStyle.charging : Color.primary.opacity(0.06))
+                    let battery = port.isCharging ? entry.batteryByPort[port.index] : nil
+                    HStack(spacing: 9) {
+                        // Circular device icon + USB-PD battery progress ring
+                        ZStack {
+                            Circle()
+                                .fill(
+                                    port.isCharging
+                                        ? KCStyle.surfaceTile(for: colorScheme)
+                                        : Color.primary.opacity(0.05)
+                                )
+                            Circle()
+                                .stroke(
+                                    port.isCharging ? Color.primary.opacity(0.12) : Color.primary.opacity(0.06),
+                                    lineWidth: 2
+                                )
+                            if let battery {
+                                Circle()
+                                    .trim(from: 0, to: battery)
+                                    .stroke(
+                                        KCStyle.charging,
+                                        style: StrokeStyle(lineWidth: 2.3, lineCap: .round)
+                                    )
+                                    .rotationEffect(.degrees(-90))
+                            } else if port.isCharging {
+                                Circle()
+                                    .stroke(KCStyle.charging.opacity(0.65), lineWidth: 2)
                             }
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(port.deviceName ?? (port.enabled ? (KCFormat.protocolTag(port.protocolName) ?? (Locale.kcPrefersChinese ? "待机" : "Idle")) : (Locale.kcPrefersChinese ? "已关闭" : "Off")))
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(port.enabled ? .primary : .secondary)
-                                .lineLimit(1)
+
+                            if port.isCharging {
+                                Image(systemName: KCDeviceSymbol.systemName(for: port))
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .foregroundStyle(.primary)
+                            } else {
+                                Text(KCFormat.portBadgeName(port))
+                                    .font(.system(size: 9.5, weight: .semibold))
+                                    .foregroundStyle(.secondary)
+                            }
                         }
-                        Spacer(minLength: 4)
-                        Text(port.enabled ? "\(KCFormat.watts(port.power)) W" : "—")
-                            .font(.caption.weight(.semibold))
+                        .frame(width: 30, height: 30)
+
+                        // Device title + compact port badge + battery % / session Wh
+                        VStack(alignment: .leading, spacing: 1.5) {
+                            HStack(spacing: 4) {
+                                Text(portTitle(for: port))
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(port.enabled ? .primary : .secondary)
+                                    .lineLimit(1)
+
+                                if port.isCharging {
+                                    Text(KCFormat.portBadgeName(port))
+                                        .font(.system(size: 8.5, weight: .semibold))
+                                        .foregroundStyle(.secondary)
+                                        .padding(.horizontal, 4)
+                                        .padding(.vertical, 1)
+                                        .background(Capsule().fill(Color.primary.opacity(0.07)))
+                                }
+                            }
+
+                            HStack(spacing: 4) {
+                                if let battery {
+                                    Text("\(Int((battery * 100).rounded()))%")
+                                        .foregroundStyle(KCStyle.charging)
+                                        .fontWeight(.semibold)
+                                    Text("·").foregroundStyle(.tertiary)
+                                }
+                                if let mwh = port.sessionChargeMwh, mwh >= 10, port.isCharging {
+                                    Text("+\(KCFormat.energy(mWh: mwh))")
+                                        .foregroundStyle(.secondary)
+                                } else if let proto = KCFormat.protocolTag(port.protocolName), port.isCharging {
+                                    Text(proto)
+                                        .foregroundStyle(.secondary)
+                                } else {
+                                    Text(port.enabled ? (Locale.kcPrefersChinese ? "待机中" : "Standby") : (Locale.kcPrefersChinese ? "已关闭" : "Off"))
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                            .font(.system(size: 9.5))
                             .monospacedDigit()
-                            .foregroundStyle(port.isCharging ? .primary : .secondary)
+                            .lineLimit(1)
+                        }
+
+                        Spacer(minLength: 4)
+
+                        // Wattage + Industrial LED Dot-Matrix Power Pressure Meter
+                        VStack(alignment: .trailing, spacing: 3) {
+                            Text(port.enabled ? "\(KCFormat.watts(port.power)) W" : "—")
+                                .font(.caption.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(port.isCharging ? .primary : .secondary)
+
+                            PowerPressureMeter(
+                                watts: port.isCharging ? port.power : 0,
+                                maxWatts: port.maxPower,
+                                segments: 6,
+                                segmentWidth: 5,
+                                segmentHeight: 4,
+                                animated: false
+                            )
+                        }
 
                         Button(intent: SetPortPowerIntent(portIndex: port.index, turnOn: !port.enabled)) {
                             WidgetSwitchPill(isOn: port.enabled)
@@ -289,14 +401,20 @@ struct LargePowerWidget: View {
                         .buttonStyle(.plain)
                         .widgetAccentable()
                     }
-                    .padding(.vertical, 5.5)
+                    .padding(.vertical, 4.5)
 
                     if port.index != snapshot.ports.last?.index {
-                        Divider().padding(.leading, 32)
+                        Divider().padding(.leading, 39)
                     }
                 }
             }
         }
+    }
+
+    private func portTitle(for port: PortSnapshot) -> String {
+        if let name = port.deviceName { return name }
+        if !port.enabled { return KCFormat.portDisplayName(port) }
+        return KCFormat.protocolTag(port.protocolName) ?? (Locale.kcPrefersChinese ? "待机" : "Idle")
     }
 }
 

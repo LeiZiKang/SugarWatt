@@ -25,6 +25,7 @@ struct WatchHomeView: View {
     var initialTab: Int = 0
     @State private var selectedTab: Int
     @State private var pendingPort: PortSnapshot?
+    @State private var showModePicker = false
 
     init(model: WatchModel, initialTab: Int = 0) {
         self.model = model
@@ -95,7 +96,10 @@ struct WatchHomeView: View {
         } message: {
             Text("\(pendingPort?.deviceName ?? "Connected device") will stop charging.")
         }
-        .alert("Couldn't update port", isPresented: Binding(
+        .sheet(isPresented: $showModePicker) {
+            WatchCrownModeSheet(model: model)
+        }
+        .alert("Couldn't update charger", isPresented: Binding(
             get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
         )) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
@@ -104,23 +108,23 @@ struct WatchHomeView: View {
         }
     }
 
-    // MARK: - Page 1: Circular Load Ring Overview
+    // MARK: - Page 1: Circular Load Ring Overview + Crown Mode Pill
 
     private func overviewPage(_ snapshot: ChargerSnapshot) -> some View {
         let fraction = snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
-        return VStack(spacing: 8) {
+        return VStack(spacing: 7) {
             ZStack {
                 Circle()
-                    .stroke(Color.white.opacity(0.10), lineWidth: 8.5)
+                    .stroke(Color.white.opacity(0.10), lineWidth: 8)
                 Circle()
                     .trim(from: 0, to: fraction)
-                    .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 8.5, lineCap: .round))
+                    .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.easeInOut(duration: 0.35), value: fraction)
                 VStack(spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 2) {
                         Text(KCFormat.watts(snapshot.totalPower))
-                            .font(.system(size: 30, weight: .semibold, design: .rounded))
+                            .font(.system(size: 27, weight: .semibold, design: .rounded))
                             .monospacedDigit()
                             .contentTransition(.numericText())
                             .minimumScaleFactor(0.6)
@@ -130,30 +134,61 @@ struct WatchHomeView: View {
                             .foregroundStyle(.secondary)
                     }
                     Text("\(Int((fraction * 100).rounded()))% · \(Int(snapshot.maxPower))W")
-                        .font(.system(size: 10, weight: .medium, design: .rounded))
+                        .font(.system(size: 9.5, weight: .medium, design: .rounded))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
                 .padding(.horizontal, 8)
             }
-            .frame(width: 104, height: 104)
+            .frame(width: 94, height: 94)
             .accessibilityElement(children: .combine)
 
-            HStack(spacing: 5) {
+            // Tappable Mode Pill -> opens watchOS vertical Crown mode cards
+            Button {
+                showModePicker = true
+            } label: {
+                HStack(spacing: 5) {
+                    if model.isSwitchingStrategy {
+                        ProgressView()
+                            .controlSize(.mini)
+                    } else {
+                        Image(systemName: model.currentStrategy.symbol)
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundStyle(KCStyle.accent)
+                    }
+                    Text(model.currentStrategy.localizedName)
+                        .font(.caption2.weight(.semibold))
+                        .lineLimit(1)
+                    Image(systemName: "digitalcrown.arrow.clockwise.fill")
+                        .font(.system(size: 9.5))
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, 11)
+                .padding(.vertical, 5)
+                .background(
+                    Capsule()
+                        .fill(KCStyle.accent.opacity(0.18))
+                        .overlay(Capsule().strokeBorder(KCStyle.accent.opacity(0.45), lineWidth: 0.75))
+                )
+            }
+            .buttonStyle(.plain)
+            .disabled(model.isSwitchingStrategy)
+
+            HStack(spacing: 4) {
                 Circle()
                     .fill(model.isOnline ? KCStyle.charging : .secondary)
-                    .frame(width: 6, height: 6)
+                    .frame(width: 5, height: 5)
                 Text(model.isOnline ? "Live" : "Cached")
                     .foregroundStyle(model.isOnline ? KCStyle.charging : .secondary)
                 Text("·")
                     .foregroundStyle(.tertiary)
                 Text("\(snapshot.chargingCount) charging")
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.secondary)
             }
-            .font(.caption2.weight(.medium))
+            .font(.system(size: 10, weight: .medium))
             .monospacedDigit()
         }
-        .padding(.top, 2)
+        .padding(.top, 1)
     }
 
     // MARK: - Page 2: 5-Port Cards with Device Symbols & LED Pressure Meters
@@ -258,5 +293,98 @@ struct WatchHomeView: View {
             .padding(.top, 2)
         }
         .padding(.horizontal, 8)
+    }
+}
+
+// MARK: - Option C: Native watchOS Vertical Crown Paging Mode Cards
+
+private struct WatchCrownModeSheet: View {
+    @ObservedObject var model: WatchModel
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var selection: ChargingStrategy = .fast
+    @State private var confirmingStrategy: ChargingStrategy?
+
+    var body: some View {
+        TabView(selection: $selection) {
+            ForEach(ChargingStrategy.allCases) { strategy in
+                let isActive = strategy == model.currentStrategy
+                VStack(spacing: 8) {
+                    ZStack {
+                        Circle()
+                            .fill(KCStyle.accent.opacity(isActive ? 0.22 : 0.10))
+                            .frame(width: 52, height: 52)
+                        Image(systemName: strategy.symbol)
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(isActive ? KCStyle.accent : .primary)
+                    }
+
+                    VStack(spacing: 2) {
+                        HStack(spacing: 4) {
+                            Text(strategy.localizedName)
+                                .font(.headline)
+                                .lineLimit(1)
+                            if isActive {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(KCStyle.charging)
+                            }
+                        }
+                        Text(strategy.needsConfirmation ? "Reconnects ports" : "Instant switch")
+                            .font(.system(size: 10))
+                            .foregroundStyle(strategy.needsConfirmation ? KCStyle.caution : .secondary)
+                    }
+
+                    Button {
+                        if isActive {
+                            dismiss()
+                        } else if strategy.needsConfirmation {
+                            confirmingStrategy = strategy
+                        } else {
+                            Task {
+                                await model.setStrategy(strategy)
+                                dismiss()
+                            }
+                        }
+                    } label: {
+                        if model.isSwitchingStrategy {
+                            ProgressView()
+                                .controlSize(.mini)
+                                .frame(maxWidth: .infinity)
+                        } else {
+                            Text(isActive ? "Current Mode" : "Apply")
+                                .font(.caption.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(isActive ? .secondary : KCStyle.accent)
+                    .controlSize(.small)
+                    .disabled(model.isSwitchingStrategy)
+                }
+                .padding(.horizontal, 10)
+                .tag(strategy)
+            }
+        }
+        .tabViewStyle(.verticalPage)
+        .onAppear { selection = model.currentStrategy }
+        .confirmationDialog(
+            "Switch to \(confirmingStrategy?.localizedName ?? "")?",
+            isPresented: Binding(get: { confirmingStrategy != nil }, set: { if !$0 { confirmingStrategy = nil } }),
+            titleVisibility: .visible
+        ) {
+            if let strategy = confirmingStrategy {
+                Button("Switch Mode", role: .destructive) {
+                    confirmingStrategy = nil
+                    Task {
+                        await model.setStrategy(strategy)
+                        dismiss()
+                    }
+                }
+            }
+            Button("Cancel", role: .cancel) { confirmingStrategy = nil }
+        } message: {
+            Text(confirmingStrategy?.localizedSummary ?? "")
+        }
     }
 }

@@ -17,7 +17,10 @@ final class WatchModel: ObservableObject {
     }()
     @Published var isOnline = false
     @Published var busyPorts: Set<Int> = []
+    @Published var currentStrategy: ChargingStrategy = AppConfig.lastStrategy ?? .fast
+    @Published var isSwitchingStrategy = false
     @Published var errorMessage: String?
+    private var isPreviewDemo = false
     private var polling: Task<Void, Never>?
     private var fetchTask: Task<ChargerSnapshot, Error>?
     private var controlTask: Task<Void, Error>?
@@ -26,11 +29,13 @@ final class WatchModel: ObservableObject {
     private var sync: WatchSync?
 
     init(previewDemo: Bool = false) {
+        self.isPreviewDemo = previewDemo
         if previewDemo {
             self.snapshot = KCDemo.snapshot()
             self.energySummary = KCDemo.energySummary(weeks: 4)
             self.isConfigured = true
             self.isOnline = true
+            self.currentStrategy = .fast
         }
     }
 
@@ -102,6 +107,26 @@ final class WatchModel: ObservableObject {
         } catch {
             guard generation == epoch else { return }
             errorMessage = String(localized: "Couldn't update the port. Try again.")
+        }
+    }
+
+    func setStrategy(_ strategy: ChargingStrategy) async {
+        guard !isSwitchingStrategy else { return }
+        if isPreviewDemo {
+            currentStrategy = strategy
+            return
+        }
+        isSwitchingStrategy = true
+        let epoch = generation
+        defer { isSwitchingStrategy = false; WidgetCenter.shared.reloadAllTimelines() }
+        do {
+            try await ChargerSource.setStrategy(strategy)
+            guard generation == epoch else { return }
+            currentStrategy = strategy
+            errorMessage = nil
+        } catch {
+            guard generation == epoch else { return }
+            errorMessage = String(localized: "Couldn't switch charging mode. Try again.")
         }
     }
 }

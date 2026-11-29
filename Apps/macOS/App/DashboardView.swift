@@ -19,7 +19,6 @@ struct DashboardView: View {
     @EnvironmentObject private var updater: UpdateChecker
     @Environment(\.colorScheme) private var colorScheme
     @State private var selection: SidebarDestination = .overview
-    @State private var confirmingStrategy: ChargingStrategy?
 
     init(initialSelection: SidebarDestination = .overview) {
         _selection = State(initialValue: initialSelection)
@@ -54,7 +53,7 @@ struct DashboardView: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                     if selection != .controls {
-                        FloatingControlBar(confirmingStrategy: $confirmingStrategy)
+                        FloatingControlBar()
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
@@ -78,19 +77,6 @@ struct DashboardView: View {
                 }
                 .help(L("Settings (⌘,)", "设置 (⌘,)"))
             }
-        }
-        .confirmationDialog(
-            confirmingStrategy.map { L("Switch to \($0.localizedName)?", "切换到「\($0.localizedName)」？") } ?? "",
-            isPresented: Binding(get: { confirmingStrategy != nil }, set: { if !$0 { confirmingStrategy = nil } }),
-            presenting: confirmingStrategy
-        ) { strategy in
-            Button(L("Switch Mode", "确认切换"), role: .destructive) {
-                store.setStrategy(strategy)
-                confirmingStrategy = nil
-            }
-            Button(L("Cancel", "取消"), role: .cancel) { confirmingStrategy = nil }
-        } message: { strategy in
-            Text(strategy.localizedSummary)
         }
     }
 
@@ -527,76 +513,147 @@ struct EnergyCalendarCanvas: View {
     }
 }
 
-// MARK: - Apple Music-Style Floating Frosted Control Capsule
+// MARK: - Apple Music-Style Floating Frosted Control Capsule (Option A: All-5 Recessed Track)
 
 struct FloatingControlBar: View {
     @EnvironmentObject private var store: ChargerStore
-    @Binding var confirmingStrategy: ChargingStrategy?
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var hoveredStrategy: ChargingStrategy?
+    @State private var confirmingStrategy: ChargingStrategy?
+
+    private var currentStrategy: ChargingStrategy { store.lastStrategy ?? .fast }
 
     var body: some View {
-        HStack(spacing: 14) {
-            // Left: Live summary
-            HStack(spacing: 8) {
+        HStack(spacing: 12) {
+            // Left: Live power summary
+            HStack(spacing: 7) {
                 StatusDot(connection: store.connection)
                 Text("\(KCFormat.watts(store.totalPower)) W")
                     .font(.callout.weight(.semibold))
                     .monospacedDigit()
-                Text("·")
-                    .foregroundStyle(.tertiary)
-                Text(store.lastStrategy?.localizedName ?? L("Smart", "自由流"))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
             }
 
             Divider().frame(height: 16)
 
-            // Center: Restrained quick mode switcher
-            HStack(spacing: 4) {
-                ForEach([ChargingStrategy.fast, .slow, .highPerformance]) { strategy in
-                    let selected = store.lastStrategy == strategy
+            // Center: All 5 charging modes in a recessed track with elevated active pill
+            HStack(spacing: 3) {
+                ForEach(ChargingStrategy.allCases) { strategy in
+                    let isActive = currentStrategy == strategy
+                    let isHovered = hoveredStrategy == strategy
                     Button {
+                        if isActive { return }
                         if strategy.needsConfirmation { confirmingStrategy = strategy }
                         else { store.setStrategy(strategy) }
                     } label: {
-                        HStack(spacing: 4) {
+                        HStack(spacing: 5) {
                             Image(systemName: strategy.symbol)
-                                .font(.caption2)
-                            Text(strategy.localizedName)
-                                .font(.caption.weight(.medium))
+                                .font(.system(size: 11, weight: isActive ? .semibold : .regular))
+                                .foregroundStyle(isActive ? KCStyle.accent : .secondary)
+                            Text(compactLabel(for: strategy))
+                                .font(.caption.weight(isActive ? .semibold : .medium))
+                                .foregroundStyle(isActive ? .primary : .secondary)
+                                .lineLimit(1)
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
-                        .background(
-                            Capsule().fill(selected ? Color.primary.opacity(0.11) : Color.clear)
-                        )
-                        .foregroundStyle(selected ? .primary : .secondary)
+                        .background {
+                            if isActive {
+                                Capsule()
+                                    .fill(KCStyle.accent.opacity(colorScheme == .dark ? 0.22 : 0.14))
+                                    .overlay(
+                                        Capsule().strokeBorder(KCStyle.accent.opacity(0.55), lineWidth: 1)
+                                    )
+                            } else if isHovered {
+                                Capsule().fill(Color.primary.opacity(0.07))
+                            }
+                        }
                     }
                     .buttonStyle(.plain)
                     .disabled(store.busy.contains("strategy"))
+                    .onHover { over in
+                        hoveredStrategy = over ? strategy : (hoveredStrategy == strategy ? nil : hoveredStrategy)
+                    }
+                    .popover(isPresented: Binding(
+                        get: { confirmingStrategy == strategy },
+                        set: { if !$0 { confirmingStrategy = nil } }
+                    ), arrowEdge: .top) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack(spacing: 7) {
+                                Image(systemName: strategy.symbol)
+                                    .foregroundStyle(KCStyle.accent)
+                                Text(L("Switch to \(strategy.localizedName)?", "切换到「\(strategy.localizedName)」？"))
+                                    .font(.callout.weight(.semibold))
+                            }
+                            Text(strategy.localizedSummary)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            HStack {
+                                Spacer()
+                                Button(L("Cancel", "取消")) { confirmingStrategy = nil }
+                                    .buttonStyle(.bordered)
+                                    .controlSize(.small)
+                                Button(L("Switch Mode", "确认切换")) {
+                                    store.setStrategy(strategy)
+                                    confirmingStrategy = nil
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .tint(KCStyle.accent)
+                                .controlSize(.small)
+                            }
+                        }
+                        .padding(14)
+                        .frame(width: 260)
+                    }
                 }
             }
+            .padding(3)
+            .background(
+                Capsule().fill(Color.primary.opacity(colorScheme == .dark ? 0.06 : 0.045))
+            )
 
             Divider().frame(height: 16)
 
-            // Right: Thermal toggle
+            // Right: Visually distinct thermal policy chip
             if let thermal = store.temperatureMode {
+                let tint: Color = thermal == .power ? Color.orange : Color.cyan
                 Button {
                     store.setTemperature(thermal == .power ? .temperature : .power)
                 } label: {
-                    Label(thermal.localizedName, systemImage: thermal.symbol)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 4) {
+                        Image(systemName: thermal.symbol)
+                            .font(.system(size: 10.5, weight: .semibold))
+                        Text(thermal.localizedName)
+                            .font(.caption2.weight(.semibold))
+                    }
+                    .foregroundStyle(tint)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(
+                        Capsule()
+                            .fill(tint.opacity(0.12))
+                            .overlay(Capsule().strokeBorder(tint.opacity(0.28), lineWidth: 0.75))
+                    )
                 }
                 .buttonStyle(.plain)
                 .disabled(store.busy.contains("temperature"))
-                .help(L("Toggle thermal mode", "切换温控策略"))
+                .help(L("Click to toggle thermal policy", "点击切换温控优先策略"))
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 9)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 7)
         .background(.regularMaterial, in: Capsule())
         .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
-        .shadow(color: .black.opacity(0.12), radius: 16, y: 6)
+        .shadow(color: .black.opacity(0.14), radius: 16, y: 6)
+        .animation(.spring(response: 0.24, dampingFraction: 0.82), value: currentStrategy)
+    }
+
+    private func compactLabel(for strategy: ChargingStrategy) -> String {
+        if Locale.kcPrefersChinese { return strategy.localizedName }
+        switch strategy {
+        case .usbA: return "Low-Draw"
+        default: return strategy.localizedName
+        }
     }
 }
 

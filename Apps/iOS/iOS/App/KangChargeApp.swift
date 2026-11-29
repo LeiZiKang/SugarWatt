@@ -57,7 +57,16 @@ struct KangChargeShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: SetPortIntent(), phrases: ["Turn a port on or off with \(.applicationName)"], shortTitle: "Control Port", systemImageName: "power")
         AppShortcut(intent: RefreshIntent(), phrases: ["Refresh \(.applicationName)"], shortTitle: "Refresh Charger", systemImageName: "arrow.clockwise")
-        AppShortcut(intent: SetModeIntent(), phrases: ["Set charging mode in \(.applicationName)"], shortTitle: "Set Mode", systemImageName: "bolt.fill")
+        AppShortcut(
+            intent: SetModeIntent(),
+            phrases: [
+                "Switch \(.applicationName) to \(\.$mode) mode",
+                "Set \(.applicationName) to \(\.$mode)",
+                "Set charging mode in \(.applicationName)",
+            ],
+            shortTitle: "Set Mode",
+            systemImageName: "bolt.fill"
+        )
         AppShortcut(intent: TotalPowerIntent(), phrases: ["Get power from \(.applicationName)"], shortTitle: "Charger Power", systemImageName: "gauge")
     }
 }

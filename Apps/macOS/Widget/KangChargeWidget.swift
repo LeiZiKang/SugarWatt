@@ -9,17 +9,20 @@ struct ChargerProvider: TimelineProvider {
             date: .now,
             snapshot: KCDemo.snapshot(),
             energySummary: KCDemo.energySummary(weeks: 26),
-            isStale: false
+            isStale: false,
+            batteryByPort: PortBatteryCache.demoSample
         )
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ChargerEntry) -> Void) {
         if context.isPreview {
+            let cached = SnapshotStore.load()
             completion(ChargerEntry(
                 date: .now,
-                snapshot: SnapshotStore.load() ?? KCDemo.snapshot(),
+                snapshot: cached ?? KCDemo.snapshot(),
                 energySummary: currentEnergySummary(),
-                isStale: false
+                isStale: false,
+                batteryByPort: cached == nil ? PortBatteryCache.demoSample : PortBatteryCache.load()
             ))
             return
         }

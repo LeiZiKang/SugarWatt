@@ -39,8 +39,32 @@
         }
       }
     },
+    "Set ${applicationName} to ${mode}" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Set ${applicationName} to ${mode}",
+              "Change ${applicationName} to ${mode}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "把 ${applicationName} 设为 ${mode}",
+              "将 ${applicationName} 切换为 ${mode}",
+              "把 ${applicationName} 切到 ${mode}"
+            ]
+          }
+        }
+      }
+    },
     "Set charging mode in ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -54,6 +78,32 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "在 ${applicationName} 中设置充电模式"
+          }
+        }
+      }
+    },
+    "Switch ${applicationName} to ${mode} mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Switch ${applicationName} to ${mode} mode",
+              "Turn on ${mode} mode in ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "把 ${applicationName} 切换为 ${mode} 模式",
+              "将 ${applicationName} 切换为 ${mode} 模式",
+              "把 ${applicationName} 切到 ${mode} 模式",
+              "把 ${applicationName} 改成 ${mode} 模式",
+              "用 ${applicationName} 开启 ${mode} 模式"
+            ]
           }
         }
       }

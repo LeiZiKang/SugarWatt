@@ -10,6 +10,7 @@
 		009FD9F376E54955A868E97A /* Previews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8817017C6180554A6E3D5DE8 /* Previews.swift */; };
 		06DFB3B4F0C51C5EB983F86C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 21FF0A181ED4A542A9C695FD /* PrivacyInfo.xcprivacy */; };
 		09BB09AC6AC9E07C12B342FF /* WidgetBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A6A79F0244DAEB669DE99E /* WidgetBoardView.swift */; };
+		0F7A284BB906D2F1EDAD5403 /* WatchModePreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF9D10F76EE625580057E73 /* WatchModePreviews.swift */; };
 		149603C4138FD5A059D20652 /* ChargerSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C6374693EAAAC766DE86B1 /* ChargerSource.swift */; };
 		1A48407B39DD86EF8AB3415E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 012DB74BDE2AFD5D87841DAA /* Assets.xcassets */; };
 		2B10AEA368C6D16B292CF8F3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 21FF0A181ED4A542A9C695FD /* PrivacyInfo.xcprivacy */; };
@@ -20,6 +21,7 @@
 		44ACE36FEDEE9FA687B4A346 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2D4BCF943A5F7DD4F5EC6424 /* Localizable.xcstrings */; };
 		483F0B46C30C6475344A8B31 /* KangChargeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8274B7C16F034FCA87AED457 /* KangChargeCore */; };
 		50C1DC26D1E68455D89F8443 /* KangChargeWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C6F15DE914962162A93A87C /* KangChargeWatchWidgets.swift */; };
+		510AEC1879BFF8F17FCDE8CB /* HomeInteractionPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081F4B25DF72126C62F6EDA6 /* HomeInteractionPreviews.swift */; };
 		582DAFE6B43CEBF8ED9F41D1 /* ChargerSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C6374693EAAAC766DE86B1 /* ChargerSource.swift */; };
 		60EC6D8CC81DD984571F5838 /* KangChargeiOSWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9F8C7FD83EDFE275F759F81E /* KangChargeiOSWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		626A8877BE6B63733B24ED4F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2D4BCF943A5F7DD4F5EC6424 /* Localizable.xcstrings */; };
@@ -121,6 +123,7 @@
 		012DB74BDE2AFD5D87841DAA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		03C1904EE1AFFF6451623B01 /* EnergyAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnergyAnalyticsView.swift; sourceTree = "<group>"; };
 		04B9D40F173D9F4C0E2258F4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		081F4B25DF72126C62F6EDA6 /* HomeInteractionPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInteractionPreviews.swift; sourceTree = "<group>"; };
 		09949B81A99E3EB6E5C33BD2 /* KangChargeWatchWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KangChargeWatchWidget.entitlements; sourceTree = "<group>"; };
 		09EDBE2A66EE5472426FB856 /* KangCharge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KangCharge.entitlements; sourceTree = "<group>"; };
 		0F84C79B4F3865EAA5995F1E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -132,6 +135,7 @@
 		2C6F15DE914962162A93A87C /* KangChargeWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KangChargeWatchWidgets.swift; sourceTree = "<group>"; };
 		2D4BCF943A5F7DD4F5EC6424 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		3C023AB66629B4CB096B5327 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		3CF9D10F76EE625580057E73 /* WatchModePreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModePreviews.swift; sourceTree = "<group>"; };
 		4782FE5D93221A8CED49C2BA /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
 		583A1BA0EE2B89F844B03CAF /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
 		59DDDE41C6EDF60BF70A861A /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
@@ -248,6 +252,7 @@
 				C82DA5AC5F97CAD3DFC80095 /* KangChargeWatch.entitlements */,
 				1A0B2352AC33829BDF1CF49C /* KangChargeWatchApp.swift */,
 				4782FE5D93221A8CED49C2BA /* WatchModel.swift */,
+				3CF9D10F76EE625580057E73 /* WatchModePreviews.swift */,
 				C969C6D8C3B56431046ECEA1 /* WatchPreviews.swift */,
 				583A1BA0EE2B89F844B03CAF /* WatchSync.swift */,
 			);
@@ -291,6 +296,7 @@
 				3C023AB66629B4CB096B5327 /* AppShortcuts.xcstrings */,
 				6D6CB30EC8077D0B12532D15 /* Assets.xcassets */,
 				03C1904EE1AFFF6451623B01 /* EnergyAnalyticsView.swift */,
+				081F4B25DF72126C62F6EDA6 /* HomeInteractionPreviews.swift */,
 				B11E425F56FA5225DAB25462 /* HomeLayout.swift */,
 				EED71F1BBDE08EEC13F91823 /* HomeView.swift */,
 				1BDA5B5BAD51C5E694254EA1 /* Info.plist */,
@@ -536,6 +542,7 @@
 				C9EEDC6BFDABE549D3B538A7 /* AppModel.swift in Sources */,
 				149603C4138FD5A059D20652 /* ChargerSource.swift in Sources */,
 				8D6C03A5E2EA642B7572BA19 /* EnergyAnalyticsView.swift in Sources */,
+				510AEC1879BFF8F17FCDE8CB /* HomeInteractionPreviews.swift in Sources */,
 				394905CD055926DB5E459DF9 /* HomeLayout.swift in Sources */,
 				B1DD7CF65784B9F4219DF6A5 /* HomeView.swift in Sources */,
 				7D037D84613BA9E5D3D49B44 /* Intents.swift in Sources */,
@@ -556,6 +563,7 @@
 				582DAFE6B43CEBF8ED9F41D1 /* ChargerSource.swift in Sources */,
 				F404F166E8F2982FBC3A1E97 /* Intents.swift in Sources */,
 				889AD66FD07E862E0D8BA459 /* KangChargeWatchApp.swift in Sources */,
+				0F7A284BB906D2F1EDAD5403 /* WatchModePreviews.swift in Sources */,
 				6421A148F82C2127A9321CC5 /* WatchModel.swift in Sources */,
 				9CC6C3FD1D7F4B50F6FC4300 /* WatchPreviews.swift in Sources */,
 				BE0BA06994A32F7062BF219F /* WatchSync.swift in Sources */,
@@ -762,7 +770,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -783,7 +791,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -831,7 +839,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -846,7 +854,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

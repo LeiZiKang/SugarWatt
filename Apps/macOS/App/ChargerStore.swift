@@ -197,7 +197,10 @@ final class ChargerStore: ObservableObject {
         if let temperature = try? await temperatureTask { temperatureMode = TemperatureMode(rawValue: temperature.mode) }
         if let display = try? await displayTask { self.display = display }
         if let info = try? await infoTask { self.info = info }
-        if let pd = try? await pdTask { self.pd = Dictionary(pd.map { ($0.port, $0) }, uniquingKeysWith: { $1 }) }
+        if let pd = try? await pdTask {
+            self.pd = Dictionary(pd.map { ($0.port, $0) }, uniquingKeysWith: { $1 })
+            PortBatteryCache.save(from: self.pd)
+        }
         if let snapshot, snapshot.temperatureMode != temperatureMode?.rawValue {
             var updated = snapshot
             updated.temperatureMode = temperatureMode?.rawValue

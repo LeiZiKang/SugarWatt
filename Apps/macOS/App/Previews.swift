@@ -19,7 +19,8 @@ private enum PreviewFixtures {
             date: .now,
             snapshot: KCDemo.snapshot(),
             energySummary: KCDemo.energySummary(weeks: 26),
-            isStale: false
+            isStale: false,
+            batteryByPort: PortBatteryCache.demoSample
         )
     }
 }

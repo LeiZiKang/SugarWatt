@@ -47,7 +47,7 @@ enum DebugSnapshot {
                     OverviewBody(onSelectPort: { _ in })
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .background(canvasBg)
-                    FloatingControlBar(confirmingStrategy: .constant(nil))
+                    FloatingControlBar()
                         .padding(.bottom, 16)
                 }
             }
