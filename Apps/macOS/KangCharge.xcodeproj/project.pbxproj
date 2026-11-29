@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		006AA3C756B19F26CD8D7DD6 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9699835DB6E4B9A4375857BC /* SetupView.swift */; };
+		086B56D985D1B2C1AB0D7A36 /* SplitDockComparisonPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A480759EE435AD5B7AEE28 /* SplitDockComparisonPreviews.swift */; };
 		0ADE6A6E0ED2F50A5DA18504 /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B988498F97163DBC382D17 /* Shortcuts.swift */; };
 		106333EC6A867E9EC117CC3E /* KangChargeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 373A31607700F255A8B4A5E3 /* KangChargeApp.swift */; };
 		16E83447D215D25095DFBAFC /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D53D49E7C8A6001C2ADE314 /* WidgetViews.swift */; };
@@ -20,6 +21,7 @@
 		5E86D45B08E531BC4B57AF19 /* KangChargeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 456AAB5ED0B63F30259DAB7F /* KangChargeWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		60D63BE32DF8B58C583A6848 /* LargeWidgetPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C4823C62B32655EFA669261 /* LargeWidgetPreviews.swift */; };
 		61325EA3B2448460067BAC18 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 871080D2F06EDD4B85B1DDF6 /* UpdateChecker.swift */; };
+		7CDF224B0B43E4858116C442 /* SplitDockFullWindowPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0046527B15722EE2E290381D /* SplitDockFullWindowPreviews.swift */; };
 		7F81A66316F7BB3404CBD765 /* Previews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98ABC35F1089837A90497C34 /* Previews.swift */; };
 		8BADC95A5DBD47F69EC9F44B /* FloatingDockPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A48750D4BB326C28D212F8 /* FloatingDockPreviews.swift */; };
 		987C36018573A7902FF000D5 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A06BC5A25C3762BF5516715 /* Intents.swift */; };
@@ -62,6 +64,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0046527B15722EE2E290381D /* SplitDockFullWindowPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitDockFullWindowPreviews.swift; sourceTree = "<group>"; };
 		0C4823C62B32655EFA669261 /* LargeWidgetPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeWidgetPreviews.swift; sourceTree = "<group>"; };
 		10BD6BAF5A4E99F40FA0046D /* KangChargeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KangChargeCore; path = ../../Packages/KangChargeCore; sourceTree = SOURCE_ROOT; };
 		1D0CA1481AB4EEB862E0A87E /* PortViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortViews.swift; sourceTree = "<group>"; };
@@ -71,6 +74,7 @@
 		373A31607700F255A8B4A5E3 /* KangChargeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KangChargeApp.swift; sourceTree = "<group>"; };
 		456AAB5ED0B63F30259DAB7F /* KangChargeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KangChargeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		46EFCA5B0DCEB0D1F04FE5D2 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		51A480759EE435AD5B7AEE28 /* SplitDockComparisonPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitDockComparisonPreviews.swift; sourceTree = "<group>"; };
 		55D759E3597A44CD11BC1957 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		757D865CD8CD4FF56A895834 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7D53D49E7C8A6001C2ADE314 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
@@ -143,6 +147,8 @@
 				98ABC35F1089837A90497C34 /* Previews.swift */,
 				9699835DB6E4B9A4375857BC /* SetupView.swift */,
 				B7B988498F97163DBC382D17 /* Shortcuts.swift */,
+				51A480759EE435AD5B7AEE28 /* SplitDockComparisonPreviews.swift */,
+				0046527B15722EE2E290381D /* SplitDockFullWindowPreviews.swift */,
 				871080D2F06EDD4B85B1DDF6 /* UpdateChecker.swift */,
 			);
 			path = App;
@@ -325,6 +331,8 @@
 				7F81A66316F7BB3404CBD765 /* Previews.swift in Sources */,
 				006AA3C756B19F26CD8D7DD6 /* SetupView.swift in Sources */,
 				0ADE6A6E0ED2F50A5DA18504 /* Shortcuts.swift in Sources */,
+				086B56D985D1B2C1AB0D7A36 /* SplitDockComparisonPreviews.swift in Sources */,
+				7CDF224B0B43E4858116C442 /* SplitDockFullWindowPreviews.swift in Sources */,
 				61325EA3B2448460067BAC18 /* UpdateChecker.swift in Sources */,
 				49D430D875024A4677379E73 /* WidgetViews.swift in Sources */,
 			);
