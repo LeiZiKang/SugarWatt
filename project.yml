@@ -48,8 +48,10 @@ targets:
     type: application
     platform: macOS
     sources:
-      - Apps/macOS/App
-      - Apps/macOS/Shared
+      - path: Apps/macOS/App
+        type: syncedFolder
+      - path: Apps/macOS/Shared
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -75,8 +77,10 @@ targets:
     type: app-extension
     platform: macOS
     sources:
-      - Apps/macOS/Widget
-      - Apps/macOS/Shared
+      - path: Apps/macOS/Widget
+        type: syncedFolder
+      - path: Apps/macOS/Shared
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -99,8 +103,10 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Apps/iOS/App
-      - Apps/Shared/Mobile
+      - path: Apps/iOS/App
+        type: syncedFolder
+      - path: Apps/Shared/Mobile
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -153,8 +159,10 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Apps/iOS/Widget
-      - Apps/Shared/Mobile
+      - path: Apps/iOS/Widget
+        type: syncedFolder
+      - path: Apps/Shared/Mobile
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -192,8 +200,10 @@ targets:
     type: application
     platform: watchOS
     sources:
-      - Apps/watchOS/App
-      - Apps/Shared/Mobile
+      - path: Apps/watchOS/App
+        type: syncedFolder
+      - path: Apps/Shared/Mobile
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -229,8 +239,10 @@ targets:
     type: app-extension
     platform: watchOS
     sources:
-      - Apps/watchOS/Widget
-      - Apps/Shared/Mobile
+      - path: Apps/watchOS/Widget
+        type: syncedFolder
+      - path: Apps/Shared/Mobile
+        type: syncedFolder
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
