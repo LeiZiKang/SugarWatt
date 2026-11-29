@@ -26,10 +26,13 @@ struct ChargerProvider: TimelineProvider {
             ))
             return
         }
+        // WidgetKit's completion handler may be called from any thread.
+        nonisolated(unsafe) let completion = completion
         Task { completion(await loadEntry()) }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ChargerEntry>) -> Void) {
+        nonisolated(unsafe) let completion = completion
         Task {
             let entry = await loadEntry()
             let next = Calendar.current.date(byAdding: .minute, value: entry.errorMessage == nil ? 5 : 2, to: .now)

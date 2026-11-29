@@ -3,7 +3,8 @@ import WatchConnectivity
 import KangChargeCore
 
 /// Sends only configuration; the watch fetches its own charger readings.
-final class WatchSync: NSObject, WCSessionDelegate {
+/// Holds no mutable state, so it is safe to share across threads.
+final class WatchSync: NSObject, WCSessionDelegate, @unchecked Sendable {
     static let shared = WatchSync()
     private override init() {
         super.init()

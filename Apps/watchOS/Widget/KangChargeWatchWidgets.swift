@@ -5,10 +5,13 @@ import KangChargeCore
 struct WatchChargerProvider: TimelineProvider {
     func placeholder(in context: Context) -> ChargerEntry { .placeholder }
     func getSnapshot(in context: Context, completion: @escaping (ChargerEntry) -> Void) {
+        // WidgetKit's completion handler may be called from any thread.
+        nonisolated(unsafe) let completion = completion
         if context.isPreview { completion(.placeholder) }
         else { Task { completion(await ChargerEntry.load()) } }
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<ChargerEntry>) -> Void) {
+        nonisolated(unsafe) let completion = completion
         Task {
             let entry = await ChargerEntry.load()
             let stale = ChargerEntry(

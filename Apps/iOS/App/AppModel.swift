@@ -34,7 +34,8 @@ final class AppModel: ObservableObject {
     private var fetching = false
     private var fetchTask: Task<ChargerSnapshot, Error>?
     private var toastTask: Task<Void, Never>?
-    private var ledgerObserver: NSObjectProtocol?
+    // Written once on the main actor; read only in deinit, when no other references remain.
+    nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
 
     init(previewDemo: Bool = false) {
         if previewDemo || ChargerSource.isDemo {

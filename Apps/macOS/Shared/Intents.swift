@@ -5,8 +5,8 @@ import KangChargeCore
 enum ChargerPort: Int, AppEnum {
     case a = 1, c1, c2, c3, c4
 
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Port"
-    static var caseDisplayRepresentations: [ChargerPort: DisplayRepresentation] = [
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Port"
+    static let caseDisplayRepresentations: [ChargerPort: DisplayRepresentation] = [
         .a: "USB-A", .c1: "C1", .c2: "C2", .c3: "C3", .c4: "C4",
     ]
 }
@@ -14,8 +14,8 @@ enum ChargerPort: Int, AppEnum {
 enum StrategyChoice: Int, AppEnum {
     case smart = 0, sleep = 1, smallAppliance = 6, performance = 7, c1Only = 8
 
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Charging Mode"
-    static var caseDisplayRepresentations: [StrategyChoice: DisplayRepresentation] = [
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Charging Mode"
+    static let caseDisplayRepresentations: [StrategyChoice: DisplayRepresentation] = [
         .smart: "Smart",
         .sleep: "Sleep",
         .smallAppliance: "Small Appliance",
@@ -29,8 +29,8 @@ enum StrategyChoice: Int, AppEnum {
 }
 
 struct SetPortPowerIntent: AppIntent {
-    static var title: LocalizedStringResource = "Toggle Charger Port"
-    static var description = IntentDescription("Turn a SugarWatt charger port on or off.")
+    static let title: LocalizedStringResource = "Toggle Charger Port"
+    static let description = IntentDescription("Turn a SugarWatt charger port on or off.")
 
     @Parameter(title: "Port") var port: ChargerPort
     @Parameter(title: "Turn On", default: true) var turnOn: Bool
@@ -62,8 +62,8 @@ struct SetPortPowerIntent: AppIntent {
 }
 
 struct RefreshChargerIntent: AppIntent {
-    static var title: LocalizedStringResource = "Refresh Charger Status"
-    static var description = IntentDescription("Fetch the latest power readings from your charger.")
+    static let title: LocalizedStringResource = "Refresh Charger Status"
+    static let description = IntentDescription("Fetch the latest power readings from your charger.")
 
     func perform() async throws -> some IntentResult {
         _ = try await ChargerAPI.current().fetchSnapshot()
@@ -73,8 +73,8 @@ struct RefreshChargerIntent: AppIntent {
 }
 
 struct SetChargingStrategyIntent: AppIntent {
-    static var title: LocalizedStringResource = "Set Charging Mode"
-    static var description = IntentDescription("Switch the charging strategy on your charger.")
+    static let title: LocalizedStringResource = "Set Charging Mode"
+    static let description = IntentDescription("Switch the charging strategy on your charger.")
 
     @Parameter(title: "Mode") var mode: StrategyChoice
 

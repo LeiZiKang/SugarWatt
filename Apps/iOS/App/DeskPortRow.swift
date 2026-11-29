@@ -109,7 +109,7 @@ struct DeskPortRow: View {
             .buttonStyle(.plain)
 
             if port.isCharging {
-                Toggle("", isOn: Binding(get: { true }, set: onToggle))
+                Toggle("", isOn: Binding(get: { true }, set: { onToggle($0) }))
                     .labelsHidden()
                     .tint(KCStyle.charging)
                     .fixedSize()

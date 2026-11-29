@@ -25,6 +25,7 @@ final class WatchSync: NSObject, WCSessionDelegate {
         guard let demo = context["demo"] as? Bool else { return }
         let url = (context["serverURL"] as? String).flatMap(AppConfig.validatedServerURL)
         let nickname = context["nickname"] as? String
+        let model = self.model // capture the main-actor model, not the delegate
         Task { @MainActor in
             await model.applyConfiguration(url: url, demo: demo, nickname: nickname)
             WidgetCenter.shared.reloadAllTimelines()

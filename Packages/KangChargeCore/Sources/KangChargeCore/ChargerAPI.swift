@@ -25,7 +25,8 @@ public enum AppConfig {
     public static let widgetKind = "KangChargeWidget"
     public static let heatmapWidgetKind = "KangChargeHeatmapWidget"
 
-    public static let defaults: UserDefaults = appGroup.flatMap { UserDefaults(suiteName: $0) } ?? .standard
+    // UserDefaults is documented as thread-safe.
+    nonisolated(unsafe) public static let defaults: UserDefaults = appGroup.flatMap { UserDefaults(suiteName: $0) } ?? .standard
 
     public enum Key {
         public static let serverURL = "serverURL"
@@ -193,7 +194,8 @@ public final class ChargerAPI: @unchecked Sendable {
     }
 
     private static let lock = NSLock()
-    private static var cached: ChargerAPI?
+    // Guarded by `lock`.
+    nonisolated(unsafe) private static var cached: ChargerAPI?
 
     /// Process-wide instance bound to the currently configured server URL.
     public static func current() throws -> ChargerAPI {

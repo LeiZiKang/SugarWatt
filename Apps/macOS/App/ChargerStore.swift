@@ -43,7 +43,8 @@ final class ChargerStore: ObservableObject {
     private var tick = 0
     private var lastWidgetReload = Date.distantPast
     private var toastTask: Task<Void, Never>?
-    private var ledgerObserver: NSObjectProtocol?
+    // Written once on the main actor; read only in deinit, when no other references remain.
+    nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
 
     static var isRunningInPreview: Bool {
         ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
