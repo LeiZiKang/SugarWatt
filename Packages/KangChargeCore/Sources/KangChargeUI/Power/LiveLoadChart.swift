@@ -2,27 +2,36 @@ import SwiftUI
 import Charts
 import KangChargeCore
 
-/// Interactive live wattage curve with optional Y/X axes (for wide desktop tiles)
+/// Interactive live wattage curve with adaptive Y/X axes (shown when wide enough)
 /// and hover crosshair readout showing the exact timestamp and wattage under the pointer.
 public struct LiveLoadChart: View {
     public let points: [PowerPoint]
     public var color: Color
-    public var showAxes: Bool
+    /// Explicit override; when `nil`, axes appear automatically whenever rendered width >= `autoAxesMinWidth`.
+    public var showAxes: Bool?
+    public var autoAxesMinWidth: CGFloat
     public var height: CGFloat
 
     @State private var hoveredPoint: PowerPoint?
+    @State private var measuredWidth: CGFloat = 0
     @Environment(\.colorScheme) private var colorScheme
 
     public init(
         points: [PowerPoint],
         color: Color = KCStyle.accent,
-        showAxes: Bool = true,
+        showAxes: Bool? = nil,
+        autoAxesMinWidth: CGFloat = 380,
         height: CGFloat = 116
     ) {
         self.points = points
         self.color = color
         self.showAxes = showAxes
+        self.autoAxesMinWidth = autoAxesMinWidth
         self.height = height
+    }
+
+    private var effectiveShowAxes: Bool {
+        showAxes ?? (measuredWidth >= autoAxesMinWidth)
     }
 
     private var peakWatts: Double {
@@ -83,7 +92,7 @@ public struct LiveLoadChart: View {
 
             if points.count >= 2 {
                 chartBody
-                    .frame(height: height)
+                    .frame(height: effectiveShowAxes ? max(height, 108) : height)
             } else {
                 Text(L("Collecting live readings…", "正在采集数据…"))
                     .font(.caption)
@@ -92,6 +101,13 @@ public struct LiveLoadChart: View {
                     .frame(height: height)
             }
         }
+        .background(
+            GeometryReader { geo in
+                Color.clear
+                    .onAppear { measuredWidth = geo.size.width }
+                    .onChange(of: geo.size.width) { _, w in measuredWidth = w }
+            }
+        )
     }
 
     private var chartBody: some View {
@@ -140,8 +156,8 @@ public struct LiveLoadChart: View {
             }
         }
         .chartYScale(domain: 0...yUpperBound)
-        .chartYAxis(showAxes ? .visible : .hidden)
-        .chartXAxis(showAxes ? .visible : .hidden)
+        .chartYAxis(effectiveShowAxes ? .visible : .hidden)
+        .chartXAxis(effectiveShowAxes ? .visible : .hidden)
         .chartYAxis {
             AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { value in
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [3, 3]))

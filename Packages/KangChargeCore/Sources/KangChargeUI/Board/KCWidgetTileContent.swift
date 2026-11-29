@@ -158,13 +158,14 @@ public struct KCWidgetTileContent: View {
                 }
             }
 
-            // Live load trend curve — shows full Y/X axes when expanded to 2×1 wide, hover readout in all sizes
+            // Live load trend curve — shows full Y/X axes automatically whenever rendered wide (2×1 or stretched row)
             if historyPoints.count >= 2 {
                 LiveLoadChart(
                     points: historyPoints,
                     color: KCStyle.accent,
-                    showAxes: isWide,
-                    height: isWide ? 116 : 68
+                    showAxes: isWide ? true : nil,
+                    autoAxesMinWidth: 380,
+                    height: isWide ? 116 : 72
                 )
             }
 
