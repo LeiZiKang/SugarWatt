@@ -1,6 +1,19 @@
 # SugarWatt Architecture & How It Works
 
-SugarWatt is a unified Apple-native monorepo containing the shared Swift Package (`Packages/KangChargeCore`) alongside the macOS (`Apps/macOS`) and iOS + watchOS (`Apps/iOS`) applications.
+SugarWatt is a unified Apple-native monorepo: one shared local Swift Package (`Packages/KangChargeCore`) and one XcodeGen-generated `SugarWatt.xcodeproj` (from the root `project.yml`) that builds the macOS, iOS and watchOS apps.
+
+```
+app/
+├── project.yml → SugarWatt.xcodeproj   # 6 targets, schemes KangCharge / KangChargeiOS / KangChargeWatch
+├── Config/                             # Base.xcconfig + git-ignored Local.xcconfig
+├── ci_scripts/ci_post_clone.sh         # shared Xcode Cloud hook
+├── Packages/KangChargeCore/            # KangChargeCore · KangChargeUI · KangChargeWidgetUI
+└── Apps/
+    ├── macOS/   App/ · Widget/ · Shared/
+    ├── iOS/     App/ · Widget/
+    ├── watchOS/ App/ · Widget/
+    └── Shared/Mobile/                  # iOS + watchOS String Catalog & privacy manifest
+```
 
 ---
 
@@ -16,13 +29,16 @@ flowchart TB
     subgraph SPM["Packages/KangChargeCore (Local Swift Package)"]
         direction LR
         CORE["KangChargeCore<br/>• MCP Client (HTTP + SSE)<br/>• Typed Power & USB-PD Models<br/>• EnergyLedger & Demo Simulator<br/>• Keychain & App Group Storage"]
-        UI["KangChargeUI<br/>• Design Tokens (KCStyle)<br/>• PowerPressureMeter & Charts<br/>• Calendar Heatmap & Donut<br/>• EnergyEquivalentsCard"]
+        UI["KangChargeUI<br/>• Design Tokens (KCStyle)<br/>• Hardware UI Atoms & Charts<br/>• Widget Board (KCWidgetRegistry, KCBentoBoard, KCDock)<br/>• Calendar Heatmap & Donut"]
+        WUI["KangChargeWidgetUI<br/>• Shared WidgetKit views<br/>• KCWidgetSurface & Entry"]
         UI --> CORE
+        WUI --> UI
     end
 
-    subgraph APPS["Apps/ (Native Apple Targets)"]
+    subgraph APPS["Apps/ · SugarWatt.xcodeproj (Native Apple Targets)"]
         MAC["Apps/macOS (macOS 14+)<br/>• Menu Bar & Main Dashboard<br/>• Desktop WidgetKit Suite<br/>• Shortcuts App Intents"]
-        IOS["Apps/iOS (iOS 17+ / watchOS 10+)<br/>• Modular Widget Board & StandBy Desk<br/>• Home & Lock Screen Widgets<br/>• Apple Watch App & Complications"]
+        IOS["Apps/iOS (iOS 17+)<br/>• Modular Widget Board & StandBy Desk<br/>• Home & Lock Screen Widgets"]
+        WATCH["Apps/watchOS (watchOS 10+)<br/>• Apple Watch App & Complications"]
     end
 
     subgraph SYNC["Private Local & Apple Sync"]
@@ -38,6 +54,10 @@ flowchart TB
     UI --> MAC
     CORE --> IOS
     UI --> IOS
+    WUI --> MAC
+    WUI --> IOS
+    CORE --> WATCH
+    UI --> WATCH
 
     MAC <--> KC
     IOS <--> KC

@@ -1,12 +1,12 @@
 #!/bin/bash
 # Renders light & dark README/website screenshots from sample data (no device needed).
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/docs/screenshots"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"  # app/ repo root
+OUT="$ROOT/Apps/macOS/docs/screenshots"
 DD="$ROOT/build/ScreenshotsDD"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 
-xcodebuild -project "$ROOT/KangCharge.xcodeproj" -scheme KangCharge -configuration Debug \
+xcodebuild -project "$ROOT/SugarWatt.xcodeproj" -scheme KangCharge -configuration Debug \
   -derivedDataPath "$DD" CODE_SIGN_ENTITLEMENTS=Config/Screenshots.entitlements \
   CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build -quiet
 

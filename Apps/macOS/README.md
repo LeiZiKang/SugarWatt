@@ -37,9 +37,11 @@ SugarWatt is an independent, MIT open-source app. It talks directly to your char
 
 ## Build from Source
 
+The macOS app and its desktop widgets live in the single root `SugarWatt.xcodeproj`:
+
 ```bash
 git clone https://github.com/LeiZiKang/SugarWatt.git
-cd SugarWatt/Apps/macOS
+cd SugarWatt
 brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
@@ -51,11 +53,11 @@ DEVELOPMENT_TEAM = ABCDE12345
 BUNDLE_ID_PREFIX = com.yourname
 ```
 
-Generate the Xcode project (which resolves [KangChargeCore](https://github.com/LeiZiKang/KangChargeCore) via Swift Package Manager) and run:
+Generate the project (it resolves the local `Packages/KangChargeCore` package), then run the `KangCharge` scheme:
 
 ```bash
 xcodegen generate
-open KangCharge.xcodeproj
+open SugarWatt.xcodeproj
 ```
 
 ## Privacy & Security
@@ -70,4 +72,4 @@ SugarWatt is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

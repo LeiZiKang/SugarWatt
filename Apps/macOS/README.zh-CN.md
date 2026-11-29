@@ -6,7 +6,7 @@
 
 SugarWatt 是独立的 MIT 开源第三方应用，直接连接制糖工厂官方 MCP 接口，无自建后端、无需刷机、零第三方统计。
 
-> **寻找 iPhone / Apple Watch 版？** 请见独立开源仓库 [KangCharge-iOS](https://github.com/LeiZiKang/KangCharge-iOS)（免费上架 App Store）与共享核心包 [KangChargeCore](https://github.com/LeiZiKang/KangChargeCore)。
+> **本应用属于 [SugarWatt Monorepo](../../README.md)。** 另见 [iOS & watchOS 版](../iOS/README.md)、共享核心包 [`KangChargeCore`](../../Packages/KangChargeCore/README.md) 与 [架构说明](../../ARCHITECTURE.md)。
 
 ![主窗口](docs/screenshots/dashboard-light.png)
 
@@ -22,18 +22,20 @@ SugarWatt 是独立的 MIT 开源第三方应用，直接连接制糖工厂官�
 
 ## 从源码构建
 
+macOS 应用与桌面小组件都在仓库根目录统一的 `SugarWatt.xcodeproj` 中：
+
 ```bash
-git clone https://github.com/LeiZiKang/KangCharge.git
-cd KangCharge
+git clone https://github.com/LeiZiKang/SugarWatt.git
+cd SugarWatt
 brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
 
-在 `Config/Local.xcconfig` 填入你的 `DEVELOPMENT_TEAM` 和 `BUNDLE_ID_PREFIX` 后运行：
+在 `Config/Local.xcconfig` 填入你的 `DEVELOPMENT_TEAM` 和 `BUNDLE_ID_PREFIX`，然后生成工程并运行 `KangCharge` scheme：
 
 ```bash
 xcodegen generate
-open KangCharge.xcodeproj
+open SugarWatt.xcodeproj
 ```
 
 ## 隐私与安全
@@ -43,4 +45,4 @@ open KangCharge.xcodeproj
 
 ## 开源协议
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)

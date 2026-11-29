@@ -1,13 +1,13 @@
 #!/bin/bash
-# Builds a Developer ID–signed, notarized "Kang Charge.zip" for GitHub Releases.
+# Builds a Developer ID–signed, notarized "SugarWatt.zip" for GitHub Releases.
 #
 # One-time setup (stores an app-specific password in your keychain):
 #   xcrun notarytool store-credentials kangcharge-notary --apple-id you@example.com --team-id ABCDE12345
 # Then:
-#   NOTARY_PROFILE=kangcharge-notary scripts/release.sh
-#   scripts/release.sh --skip-notarize      # sign only, for a local test
+#   NOTARY_PROFILE=kangcharge-notary Apps/macOS/scripts/release.sh
+#   Apps/macOS/scripts/release.sh --skip-notarize      # sign only, for a local test
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"  # app/ repo root
 DD="$ROOT/build/ReleaseDD"
 OUT="$ROOT/build/release"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
@@ -19,14 +19,14 @@ if [[ $SKIP_NOTARIZE -eq 0 && -z "${NOTARY_PROFILE:-}" ]]; then
   exit 1
 fi
 
-xcodebuild -project "$ROOT/KangCharge.xcodeproj" -scheme KangCharge -configuration Release \
+xcodebuild -project "$ROOT/SugarWatt.xcodeproj" -scheme KangCharge -configuration Release \
   -derivedDataPath "$DD" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Developer ID Application" \
   PROVISIONING_PROFILE_SPECIFIER= OTHER_CODE_SIGN_FLAGS=--timestamp build -quiet
 
-APP="$DD/Build/Products/Release/Kang Charge.app"
+APP="$DD/Build/Products/Release/SugarWatt.app"
 codesign --verify --deep --strict "$APP"
 rm -rf "$OUT" && mkdir -p "$OUT"
-ZIP="$OUT/Kang-Charge.zip"
+ZIP="$OUT/SugarWatt.zip"
 ditto -c -k --keepParent "$APP" "$ZIP"
 
 if [[ $SKIP_NOTARIZE -eq 0 ]]; then

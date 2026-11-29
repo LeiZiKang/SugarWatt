@@ -10,7 +10,7 @@
 
 ---
 
-Free on the App Store and 100% open source under the MIT License. Powered by the local shared [`KangChargeCore`](../../Packages/KangChargeCore) Swift Package (`KangChargeCore` + `KangChargeUI`).
+Free on the App Store and 100% open source under the MIT License. Powered by the local shared [`KangChargeCore`](../../Packages/KangChargeCore) Swift Package (`KangChargeCore` + `KangChargeUI` + `KangChargeWidgetUI`).
 
 ## Visual Tour
 
@@ -30,7 +30,7 @@ Free on the App Store and 100% open source under the MIT License. Powered by the
 - **Daily Energy Analytics**: GitHub-style Calendar Heatmap with month & weekday labels, Energy Equivalents, Port Breakdown Donut Chart, and By Hour / By Weekday Charging Rhythm, with optional private iCloud KVS sync to macOS.
 - **One-Tap Smart MCP Paste & Offline Demo Mode**: Paste the full prompt text copied from the CANDYSIGN app to auto-extract your `/sse` endpoint, or enable Demo Mode to explore every view offline without hardware.
 - **Home & Lock Screen Widgets + Redesigned Apple Watch App**: Circular load rings, LED meters, 3-page Digital Crown watchOS app, and 4 watch face complications.
-- **Xcode Cloud Ready**: Includes `ci_scripts/ci_post_clone.sh` — see [docs/XCODE_CLOUD.md](docs/XCODE_CLOUD.md).
+- **Xcode Cloud Ready**: Uses the repository's shared `ci_scripts/ci_post_clone.sh`, see [docs/XCODE_CLOUD.md](../../docs/XCODE_CLOUD.md).
 
 ## Requirements
 
@@ -40,19 +40,23 @@ Free on the App Store and 100% open source under the MIT License. Powered by the
 
 ## Build from Source
 
+The iOS app, its widgets, and the Apple Watch app all live in the single root `SugarWatt.xcodeproj`:
+
 ```bash
 git clone https://github.com/LeiZiKang/SugarWatt.git
-cd SugarWatt/Apps/iOS
+cd SugarWatt
 brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
 
-Fill in your `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig` (ensure your developer account has App Groups `group.<prefix>.kangcharge` and `group.<prefix>.kangcharge.watch`), then generate and open the project (resolves `../../Packages/KangChargeCore` locally):
+Fill in `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig` (your developer account needs the App Groups `group.<prefix>.kangcharge` and `group.<prefix>.kangcharge.watch`), then generate and open the project:
 
 ```bash
 xcodegen generate
-open KangChargeiOS.xcodeproj
+open SugarWatt.xcodeproj
 ```
+
+Use the `KangChargeiOS` scheme (it embeds the iOS widget and the Watch app) or `KangChargeWatch` for the watch app alone. Sources: `Apps/iOS/App`, `Apps/iOS/Widget`, `Apps/watchOS/App`, `Apps/watchOS/Widget`, plus shared resources in `Apps/Shared/Mobile`.
 
 ## Privacy & Security
 

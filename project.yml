@@ -99,8 +99,8 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Apps/iOS/iOS/App
-      - Apps/iOS/Shared/Mobile
+      - Apps/iOS/App
+      - Apps/Shared/Mobile
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -113,7 +113,7 @@ targets:
       - target: KangChargeWatch
         embed: true
     info:
-      path: Apps/iOS/iOS/App/Info.plist
+      path: Apps/iOS/App/Info.plist
       properties:
         CFBundleDisplayName: SugarWatt
         INAlternativeAppNames:
@@ -135,7 +135,7 @@ targets:
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
         ITSAppUsesNonExemptEncryption: false
     entitlements:
-      path: Apps/iOS/iOS/App/KangCharge.entitlements
+      path: Apps/iOS/App/KangCharge.entitlements
       properties:
         com.apple.security.application-groups: [group.$(BUNDLE_ID_PREFIX).kangcharge]
     settings:
@@ -153,8 +153,8 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Apps/iOS/Widgets/iOS
-      - Apps/iOS/Shared/Mobile
+      - Apps/iOS/Widget
+      - Apps/Shared/Mobile
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -163,7 +163,7 @@ targets:
       - package: KangChargeCore
         product: KangChargeWidgetUI
     info:
-      path: Apps/iOS/Widgets/iOS/Info.plist
+      path: Apps/iOS/Widget/Info.plist
       properties:
         CFBundleDisplayName: SugarWatt
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -173,7 +173,7 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: Apps/iOS/Widgets/iOS/KangChargeWidget.entitlements
+      path: Apps/iOS/Widget/KangChargeWidget.entitlements
       properties:
         com.apple.security.application-groups: [group.$(BUNDLE_ID_PREFIX).kangcharge]
     settings:
@@ -192,8 +192,8 @@ targets:
     type: application
     platform: watchOS
     sources:
-      - Apps/iOS/watchOS/App
-      - Apps/iOS/Shared/Mobile
+      - Apps/watchOS/App
+      - Apps/Shared/Mobile
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
@@ -202,7 +202,7 @@ targets:
       - target: KangChargeWatchWidget
         embed: true
     info:
-      path: Apps/iOS/watchOS/App/Info.plist
+      path: Apps/watchOS/App/Info.plist
       properties:
         CFBundleDisplayName: SugarWatt
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -213,7 +213,7 @@ targets:
         WKCompanionAppBundleIdentifier: $(BUNDLE_ID_PREFIX).kangcharge
         WKApplication: true
     entitlements:
-      path: Apps/iOS/watchOS/App/KangChargeWatch.entitlements
+      path: Apps/watchOS/App/KangChargeWatch.entitlements
       properties:
         com.apple.security.application-groups: [group.$(BUNDLE_ID_PREFIX).kangcharge.watch]
     settings:
@@ -229,15 +229,15 @@ targets:
     type: app-extension
     platform: watchOS
     sources:
-      - Apps/iOS/Widgets/watchOS
-      - Apps/iOS/Shared/Mobile
+      - Apps/watchOS/Widget
+      - Apps/Shared/Mobile
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
       - package: KangChargeCore
         product: KangChargeUI
     info:
-      path: Apps/iOS/Widgets/watchOS/Info.plist
+      path: Apps/watchOS/Widget/Info.plist
       properties:
         CFBundleDisplayName: SugarWatt
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -248,7 +248,7 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: Apps/iOS/Widgets/watchOS/KangChargeWatchWidget.entitlements
+      path: Apps/watchOS/Widget/KangChargeWatchWidget.entitlements
       properties:
         com.apple.security.application-groups: [group.$(BUNDLE_ID_PREFIX).kangcharge.watch]
     settings:

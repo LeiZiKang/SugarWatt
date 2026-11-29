@@ -52,8 +52,11 @@ Click any directory below to jump straight into its source code and documentatio
 | Directory / Repo | Platform / Role | Highlights |
 | --- | --- | --- |
 | [**`Apps/macOS/`**](Apps/macOS) | macOS 14+ App & Desktop Widgets | Menu bar & Dock presence, live Swift Charts load curve, safe per-port switches, Shortcuts App Intents, Desktop WidgetKit suite |
-| [**`Apps/iOS/`**](Apps/iOS) | iOS 17+ & watchOS 10+ Apps & Widgets | Modular `1×1` / `2×1` Widget Board, StandBy-style Landscape Desk Dashboard, Home/Lock Screen widgets, 3-page Digital Crown Watch app |
-| [**`Packages/KangChargeCore/`**](Packages/KangChargeCore) | Shared Swift Package (`KangChargeCore` + `KangChargeUI`) | HTTP+SSE `ionbridge-mcp` client, typed USB-PD models, `EnergyLedger`, offline Demo simulator, shared SwiftUI components & unit tests |
+| [**`Apps/iOS/`**](Apps/iOS) | iOS 17+ App & Widgets | Modular `1×1` / `2×1` Widget Board, StandBy-style Landscape Desk Dashboard, Home/Lock Screen widgets |
+| [**`Apps/watchOS/`**](Apps/watchOS) | watchOS 10+ App & Complications | 3-page Digital Crown Watch app and watch face complications |
+| [**`Apps/Shared/Mobile/`**](Apps/Shared/Mobile) | iOS + watchOS shared resources | String Catalog and privacy manifest |
+| [**`SugarWatt.xcodeproj`**](project.yml) | Single XcodeGen project | One `project.yml` → 6 targets, schemes `KangCharge` (macOS), `KangChargeiOS` (iOS + Watch), `KangChargeWatch` |
+| [**`Packages/KangChargeCore/`**](Packages/KangChargeCore) | Shared Swift Package (`KangChargeCore` + `KangChargeUI` + `KangChargeWidgetUI`) | HTTP+SSE `ionbridge-mcp` client, typed USB-PD models, `EnergyLedger`, offline Demo simulator, shared SwiftUI components, cross-platform widget board, WidgetKit views & unit tests |
 | [**`ARCHITECTURE.md`**](ARCHITECTURE.md) | System Architecture & How It Works | End-to-end Mermaid diagram, data-flow walkthrough, App Group & optional iCloud KVS sync model |
 | [**`sugarwatt-equivalents`**](https://github.com/LeiZiKang/sugarwatt-equivalents) | Community JSON Catalog (Public PRs) | Read-only `equivalents.json` turning raw `kWh` into intuitive comparisons (iPhone charges, espresso cups, EV km) with bundled offline fallback |
 
@@ -63,17 +66,17 @@ Click any directory below to jump straight into its source code and documentatio
 
 ```mermaid
 flowchart TB
-    MCP["CANDYSIGN Charger<br/>Official ionbridge-mcp (HTTP + SSE)"] <-->|"Direct HTTPS/SSE<br/>(Keychain token)"| CORE["Packages/KangChargeCore<br/>(KangChargeCore + KangChargeUI)"]
+    MCP["CANDYSIGN Charger<br/>Official ionbridge-mcp (HTTP + SSE)"] <-->|"Direct HTTPS/SSE<br/>(Keychain token)"| CORE["Packages/KangChargeCore<br/>(KangChargeCore + KangChargeUI + KangChargeWidgetUI)"]
     EQ["Read-Only Static JSON<br/>sugarwatt-equivalents"] -.->|"Optional GET + offline fallback"| CORE
     CORE --> MAC["Apps/macOS<br/>macOS 14+ · Menu Bar · Widgets"]
-    CORE --> IOS["Apps/iOS<br/>iOS 17+ · watchOS 10+ · StandBy Desk · Widgets"]
+    CORE --> IOS["Apps/iOS + Apps/watchOS<br/>iOS 17+ · watchOS 10+ · StandBy Desk · Widgets"]
     MAC <--> SYNC["Apple Keychain · App Groups · Optional Private iCloud KVS"]
     IOS <--> SYNC
 ```
 
 - **Zero relay backend**: Paste your charger's MCP URL once; SugarWatt stores it strictly in your local **Apple Keychain** and polls your device directly over HTTP+SSE.
 - **Instant offline Demo Mode**: No physical charger on hand? Toggle **Demo Mode** to explore realistic live multi-port wattage, charts, and widgets completely offline.
-- **Single local Swift Package**: Both [`Apps/macOS`](Apps/macOS) and [`Apps/iOS`](Apps/iOS) depend directly on [`Packages/KangChargeCore`](Packages/KangChargeCore) via relative path — edit shared code once and both platforms update immediately.
+- **One project, one local Swift Package**: [`Apps/macOS`](Apps/macOS), [`Apps/iOS`](Apps/iOS) and [`Apps/watchOS`](Apps/watchOS) are all targets of a single XcodeGen-generated `SugarWatt.xcodeproj` and depend on [`Packages/KangChargeCore`](Packages/KangChargeCore) via relative path. Edit shared code once and every platform updates.
 
 Read the full walkthrough in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
@@ -90,16 +93,12 @@ cd SugarWatt
 # 1. Run shared Swift Package unit tests
 swift test --package-path Packages/KangChargeCore
 
-# 2. Generate & open macOS app
-cd Apps/macOS
+# 2. Configure signing, then generate & open the single project
 cp Config/Local.xcconfig.example Config/Local.xcconfig
-xcodegen generate && open KangCharge.xcodeproj
-
-# 3. Generate & open iOS & watchOS app
-cd ../iOS
-cp Config/Local.xcconfig.example Config/Local.xcconfig
-xcodegen generate && open KangChargeiOS.xcodeproj
+xcodegen generate && open SugarWatt.xcodeproj
 ```
+
+Schemes: `KangCharge` (macOS app + desktop widgets), `KangChargeiOS` (iOS app + widget + embedded Apple Watch app), `KangChargeWatch` (watch app only). Xcode Cloud setup: [docs/XCODE_CLOUD.md](docs/XCODE_CLOUD.md).
 
 > Fill in your Apple Developer `DEVELOPMENT_TEAM` (a free personal team works) and `BUNDLE_ID_PREFIX` inside `Config/Local.xcconfig` before running on physical hardware.
 
