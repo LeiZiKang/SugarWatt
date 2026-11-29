@@ -27,6 +27,8 @@ final class AppModel: ObservableObject {
     @Published var toast: String?
     @Published var connecting = false
     @Published var controlling = false
+    /// Charger status-screen settings; nil until loaded (Controls tab).
+    @Published var display: DisplayConfig?
 
     private var polling: Task<Void, Never>?
     private var lastReload = Date.distantPast
@@ -37,7 +39,11 @@ final class AppModel: ObservableObject {
     // Written once on the main actor; read only in deinit, when no other references remain.
     nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
 
+    /// Xcode Preview model: in-memory sample data, never touches the network.
+    let isPreviewDemo: Bool
+
     init(previewDemo: Bool = false) {
+        isPreviewDemo = previewDemo
         if previewDemo || ChargerSource.isDemo {
             snapshot = previewDemo ? KCDemo.snapshot() : (SnapshotStore.load() ?? KCDemo.snapshot())
             energySummary = KCDemo.energySummary(weeks: 14)
@@ -48,6 +54,7 @@ final class AppModel: ObservableObject {
                 isOnline = true
                 strategy = .fast
                 thermal = .power
+                display = ChargerSource.demoDisplay
                 return
             }
         }
@@ -190,6 +197,44 @@ final class AppModel: ObservableObject {
         }
     }
 
+    // MARK: Status display
+
+    func loadDisplayIfNeeded(force: Bool = false) async {
+        guard isConfigured, force || display == nil else { return }
+        if let config = try? await ChargerSource.displayConfig() { display = config }
+    }
+
+    func setDisplayLevel(_ level: DisplayLevel) async {
+        await updateDisplay({ $0.level = level.rawValue }) { try await ChargerSource.setDisplayLevel(level) }
+    }
+
+    func setStatusDisplayMode(_ mode: StatusDisplayMode) async {
+        await updateDisplay({ $0.displayMode = mode.rawValue }) { try await ChargerSource.setStatusDisplayMode(mode) }
+    }
+
+    func setIdleDisplay(_ idle: IdleDisplay) async {
+        await updateDisplay({ $0.idleDisplay = idle.rawValue }) { try await ChargerSource.setIdleDisplay(idle) }
+    }
+
+    func setHourlyChime(_ enabled: Bool) async {
+        await updateDisplay({ $0.hourlyChime = enabled }) { try await ChargerSource.setHourlyChime(enabled) }
+    }
+
+    /// Optimistic update: apply locally first, roll back if the charger rejects it.
+    private func updateDisplay(_ change: (inout DisplayConfig) -> Void, send: () async throws -> Void) async {
+        guard var next = display else { return }
+        let previous = next
+        change(&next)
+        display = next
+        guard !isPreviewDemo else { return }
+        do {
+            try await send()
+        } catch {
+            display = previous
+            failed(error)
+        }
+    }
+
     func connect(urlString: String, nickname: String) async {
         guard !connecting else { return }
         connecting = true
@@ -275,6 +320,7 @@ final class AppModel: ObservableObject {
         toast = nil
         strategy = nil
         thermal = .power
+        display = nil // the next charger loads its own status-screen settings
         reload(force: true)
         WatchSync.shared.push()
     }

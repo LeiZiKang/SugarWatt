@@ -2074,6 +2074,86 @@
           }
         }
       }
+    },
+    "Status Display" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态屏"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕亮度"
+          }
+        }
+      }
+    },
+    "Screen Priority" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏显优先"
+          }
+        }
+      }
+    },
+    "Shows idle animations on the charger screen whenever possible." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先在充电器屏幕上展示待机动画。"
+          }
+        }
+      }
+    },
+    "Keeps live wattage and port readings front and center." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终优先展示实时功率与端口读数。"
+          }
+        }
+      }
+    },
+    "Idle Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机屏保"
+          }
+        }
+      }
+    },
+    "Hourly Chime" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整点报时"
+          }
+        }
+      }
+    },
+    "Plays a gentle tone on the charger at the top of every hour." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每逢整点，充电器发出轻柔提示音报时。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

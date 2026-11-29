@@ -57,6 +57,33 @@ enum ChargerSource {
         }
     }
 
+    // MARK: Status display (brightness, priority, idle screen, hourly chime)
+
+    /// Sample config used in Demo Mode (matches the Mac sample data).
+    static let demoDisplay = DisplayConfig(level: DisplayLevel.medium.rawValue, displayMode: StatusDisplayMode.power.rawValue,
+                                           idleDisplay: IdleDisplay.clock.rawValue, hourlyChime: true)
+
+    static func displayConfig() async throws -> DisplayConfig {
+        if isDemo { return demoDisplay }
+        return try await ChargerAPI.current().displayConfig()
+    }
+
+    static func setDisplayLevel(_ level: DisplayLevel) async throws {
+        if !isDemo { try await ChargerAPI.current().setDisplayLevel(level) }
+    }
+
+    static func setStatusDisplayMode(_ mode: StatusDisplayMode) async throws {
+        if !isDemo { try await ChargerAPI.current().setStatusDisplayMode(mode) }
+    }
+
+    static func setIdleDisplay(_ display: IdleDisplay) async throws {
+        if !isDemo { try await ChargerAPI.current().setIdleDisplay(display) }
+    }
+
+    static func setHourlyChime(_ enabled: Bool) async throws {
+        if !isDemo { try await ChargerAPI.current().setHourlyChime(enabled) }
+    }
+
     static func withTimeout<T: Sendable>(seconds: Double, _ body: @escaping @Sendable () async throws -> T) async throws -> T {
         try await withThrowingTaskGroup(of: T.self) { group in
             group.addTask { try await body() }

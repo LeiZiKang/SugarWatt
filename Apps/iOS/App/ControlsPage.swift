@@ -16,11 +16,16 @@ struct ControlsPage: View {
             VStack(spacing: 14) {
                 modeCard
                 thermalCard
+                displayCard
             }
             .padding(16)
         }
         .background(KCStyle.canvasBackground(for: colorScheme).ignoresSafeArea())
-        .refreshable { await model.refresh() }
+        .task { await model.loadDisplayIfNeeded() }
+        .refreshable {
+            await model.refresh()
+            await model.loadDisplayIfNeeded(force: true)
+        }
         .alert(
             "Change charging mode?",
             isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })
@@ -127,6 +132,110 @@ struct ControlsPage: View {
         }
         .padding(14)
         .background(cardBackground)
+    }
+
+    // MARK: Status display (mirrors the Mac Controls "Status Display" card)
+
+    /// Priority, idle screen and hourly chime only exist on extended-display models (CP02S family).
+    private var supportsExtendedDisplay: Bool {
+        SnapshotStore.loadFacts()?.supportsExtendedDisplay ?? (ChargerSource.isDemo || model.isPreviewDemo)
+    }
+
+    private var displayCard: some View {
+        let level = DisplayLevel(rawValue: model.display?.level ?? "") ?? .medium
+        let priority = StatusDisplayMode(rawValue: model.display?.displayMode ?? "") ?? .power
+        let idle = IdleDisplay(rawValue: model.display?.idleDisplay ?? "") ?? .clock
+
+        return VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Label("Status Display", systemImage: "display")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if model.display == nil { ProgressView().controlSize(.small) }
+                Text(level.localizedName)
+                    .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(IndustrialBrightnessSlider.color(for: level).opacity(0.18), in: Capsule())
+                    .foregroundStyle(IndustrialBrightnessSlider.color(for: level))
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Brightness")
+                    .font(.subheadline.weight(.medium))
+                IndustrialBrightnessSlider(level: Binding(
+                    get: { level },
+                    set: { value in Task { await model.setDisplayLevel(value) } }
+                ))
+            }
+
+            if supportsExtendedDisplay {
+                Divider().opacity(0.45)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Screen Priority")
+                        .font(.subheadline.weight(.medium))
+                    Picker("Screen Priority", selection: Binding(
+                        get: { priority },
+                        set: { value in Task { await model.setStatusDisplayMode(value) } }
+                    )) {
+                        ForEach(StatusDisplayMode.allCases) { Text($0.localizedName).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    Text(priority == .animation
+                         ? "Shows idle animations on the charger screen whenever possible."
+                         : "Keeps live wattage and port readings front and center.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Idle Screen")
+                        .font(.subheadline.weight(.medium))
+                    HStack(spacing: 8) {
+                        ForEach(IdleDisplay.allCases) { item in
+                            IdleScreenTile(item: item, accentColor: Self.idleAccent(item), tip: item.localizedName,
+                                           isSelected: idle == item) {
+                                UISelectionFeedbackGenerator().selectionChanged()
+                                Task { await model.setIdleDisplay(item) }
+                            }
+                        }
+                    }
+                }
+
+                Divider().opacity(0.45)
+
+                Toggle(isOn: Binding(
+                    get: { model.display?.hourlyChime ?? false },
+                    set: { value in Task { await model.setHourlyChime(value) } }
+                )) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Hourly Chime")
+                            .font(.subheadline.weight(.medium))
+                        Text("Plays a gentle tone on the charger at the top of every hour.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .tint(KCStyle.accent)
+            }
+        }
+        .padding(14)
+        .background(cardBackground)
+        .disabled(model.display == nil)
+        .opacity(model.display == nil ? 0.5 : 1)
+        .animation(.spring(response: 0.26, dampingFraction: 0.86), value: model.display)
+    }
+
+    static func idleAccent(_ item: IdleDisplay) -> Color {
+        switch item {
+        case .meteor: return .indigo
+        case .petals: return .pink
+        case .life: return .mint
+        case .clock: return .orange
+        }
     }
 
     private var cardBackground: some View {
