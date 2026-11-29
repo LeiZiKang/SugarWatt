@@ -33,7 +33,7 @@ struct PhoneSplitDock: View {
     static let featuredModes: [ChargingStrategy] = [.fast, .slow, .highPerformance]
 
     var body: some View {
-        stack(spacing: 10) {
+        (stack(spacing: 10)) {
             modeIsland
             toolIsland
         }
@@ -70,7 +70,7 @@ struct PhoneSplitDock: View {
                             .lineLimit(1)
                         Image(systemName: "chevron.up.chevron.down")
                             .font(.system(size: 9.5, weight: .bold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(.secondaryLabel))
                     }
                     .padding(.horizontal, 14)
                     .frame(height: 44)
@@ -83,12 +83,14 @@ struct PhoneSplitDock: View {
             }
             .contentShape(Capsule())
         }
+        // Menu tints its label with the accent color; keep text neutral so only the mode icon is orange.
+        .tint(.primary)
         .kcGlassCapsule()
         .accessibilityLabel("Charging Mode: \(mode.localizedName)")
     }
 
     private var modeSegments: some View {
-        stack(spacing: 2) {
+        (stack(spacing: 2)) {
             ForEach(Self.featuredModes) { strategy in
                 Button {
                     withAnimation(.spring(response: 0.26, dampingFraction: 0.82)) { mode = strategy }
@@ -105,15 +107,15 @@ struct PhoneSplitDock: View {
     }
 
     private var toolIsland: some View {
-        stack(spacing: 2) {
-            Button(action: onOpenStore) {
+        (stack(spacing: 2)) {
+            Button { onOpenStore() } label: {
                 KCDockIconLabel(symbol: "plus", isActive: storeOpen)
                     .frame(width: 36, height: 36)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Open Widget Store")
 
-            Button(action: onOpenSettings) {
+            Button { onOpenSettings() } label: {
                 KCDockIconLabel(symbol: "gearshape")
                     .frame(width: 36, height: 36)
             }
@@ -124,13 +126,9 @@ struct PhoneSplitDock: View {
         .kcGlassCapsule()
     }
 
-    @ViewBuilder
-    private func stack<Content: View>(spacing: CGFloat, @ViewBuilder content: () -> Content) -> some View {
-        if axis == .horizontal {
-            HStack(spacing: spacing, content: content)
-        } else {
-            VStack(spacing: spacing, content: content)
-        }
+    /// Horizontal in portrait, vertical on the landscape rail.
+    private func stack(spacing: CGFloat) -> AnyLayout {
+        axis == .horizontal ? AnyLayout(HStackLayout(spacing: spacing)) : AnyLayout(VStackLayout(spacing: spacing))
     }
 }
 
@@ -230,15 +228,26 @@ struct PhoneHomeDockPrototype: View {
         }
     }
 
+    /// Packs tiles into rows the same way the real board does (1×1 = 1 column, 2×1 = 2 columns).
+    /// `columns` is 1 for the iPhone single-column board and 2 for the landscape double-column board.
     private func board(columns: Int) -> some View {
-        let grid = Array(repeating: GridItem(.flexible(), spacing: 12), count: columns * 2)
-        return LazyVGrid(columns: grid, spacing: 12) {
-            ForEach(tiles, id: \.0) { kind, span in
-                KCWidgetTileContent(kind: kind, span: span, platform: .phone, data: data)
-                    .padding(14)
-                    .frame(maxWidth: .infinity, minHeight: span == .compact ? 156 : nil, alignment: .topLeading)
-                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
-                    .gridCellColumns(span == .compact ? 1 : 2)
+        let preset = tiles.map { KCWidgetItem(module: $0.0, enabled: true, span: $0.1) }
+        let rows = KCWidgetLayoutStore(platform: .phone, preset: preset).packedRows(columns: columns * 2)
+        return Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+            // Invisible sizing row so every grid column gets an equal width.
+            GridRow {
+                ForEach(0..<(columns * 2), id: \.self) { _ in Color.clear.frame(height: 0) }
+            }
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                GridRow(alignment: .top) {
+                    ForEach(row) { item in
+                        KCWidgetTileContent(kind: item.module, span: item.span, platform: .phone, data: data)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, minHeight: item.span == .compact ? 156 : nil, alignment: .topLeading)
+                            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+                            .gridCellColumns(item.span.columns)
+                    }
+                }
             }
         }
     }

@@ -181,9 +181,6 @@
     "%lldW" : {
 
     },
-    "≈ %@" : {
-
-    },
     "≈ %@ %@" : {
       "localizations" : {
         "en" : {
@@ -418,6 +415,9 @@
           }
         }
       }
+    },
+    "Charging Mode: %@" : {
+
     },
     "Charging will stop for the connected device." : {
       "extractionState" : "stale",
@@ -890,6 +890,9 @@
         }
       }
     },
+    "Mode Island" : {
+
+    },
     "Model" : {
       "localizations" : {
         "zh-Hans" : {
@@ -912,6 +915,9 @@
       }
     },
     "More Options & Settings" : {
+
+    },
+    "Navigation" : {
 
     },
     "Nickname (optional)" : {
@@ -974,9 +980,6 @@
           }
         }
       }
-    },
-    "Offline" : {
-
     },
     "Offline · Updated %@" : {
       "extractionState" : "stale",
