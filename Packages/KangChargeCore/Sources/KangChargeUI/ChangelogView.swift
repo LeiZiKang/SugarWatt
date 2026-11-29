@@ -4,11 +4,12 @@ import KangChargeCore
 /// Shared, bilingual in-app What's New / Changelog screen for both iOS and macOS Settings.
 public struct ChangelogView: View {
     public let platform: AppPlatform
-    private var releases: [AppChangelogRelease] { AppMetadataStore.changelog(for: platform) }
+    @State private var releases: [AppChangelogRelease]
     private var zh: Bool { Locale.kcPrefersChinese }
 
     public init(platform: AppPlatform) {
         self.platform = platform
+        _releases = State(initialValue: AppMetadataStore.changelog(for: platform))
     }
 
     public var body: some View {
@@ -93,6 +94,13 @@ public struct ChangelogView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .task {
+            if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1" {
+                if await AppMetadataStore.refreshChangelogIfAvailable() {
+                    releases = AppMetadataStore.changelog(for: platform)
+                }
+            }
+        }
     }
 }
 

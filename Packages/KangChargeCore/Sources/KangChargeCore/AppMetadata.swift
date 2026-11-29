@@ -198,9 +198,53 @@ public enum AppMetadataStore {
         }
     }()
 
+    /// Primary remote changelog JSON hosted in the public SugarWatt repository.
+    public static let changelogRemoteURL = URL(string: "https://raw.githubusercontent.com/LeiZiKang/SugarWatt/main/changelog.json")!
+    /// Secondary mirror fallback used when the primary GitHub raw endpoint is unreachable.
+    public static let changelogFallbackURL = URL(string: "https://sugarwatt.levicraft.app/api/changelog.json")!
+    public static let changelogRemoteURLs: [URL] = [changelogRemoteURL, changelogFallbackURL]
+    private static let changelogCacheKey = "sugarwatt.changelog.cache.v1"
+
+    /// Active changelog entries: cached remote JSON if available, otherwise bundled offline entries.
+    public static func activeChangelog() -> [AppChangelogRelease] {
+        if let data = AppConfig.defaults.data(forKey: changelogCacheKey),
+           let decoded = try? JSONDecoder().decode([AppChangelogRelease].self, from: data),
+           !decoded.isEmpty {
+            return decoded
+        }
+        return current.changelog
+    }
+
+    /// Fetches the latest remote changelog.json (GitHub primary -> secondary mirror fallback).
+    /// Returns true if fresh entries were fetched and cached.
+    @discardableResult
+    public static func refreshChangelogIfAvailable() async -> Bool {
+        for url in changelogRemoteURLs {
+            var request = URLRequest(url: url)
+            request.timeoutInterval = 6
+            request.cachePolicy = .reloadIgnoringLocalCacheData
+            do {
+                let (data, response) = try await URLSession.shared.data(for: request)
+                guard let http = response as? HTTPURLResponse,
+                      http.statusCode == 200,
+                      data.count <= 65_536 else { continue }
+                let decoded = try JSONDecoder().decode([AppChangelogRelease].self, from: data)
+                let sanitized = Array(decoded.prefix(40)).filter { !$0.id.isEmpty && !$0.version.isEmpty }
+                guard !sanitized.isEmpty else { continue }
+                if let encoded = try? JSONEncoder().encode(sanitized) {
+                    AppConfig.defaults.set(encoded, forKey: changelogCacheKey)
+                }
+                return true
+            } catch {
+                continue
+            }
+        }
+        return false
+    }
+
     /// Returns release entries relevant to the requested platform (iOS includes watchOS).
     public static func changelog(for platform: AppPlatform) -> [AppChangelogRelease] {
-        current.changelog.filter { release in
+        activeChangelog().filter { release in
             switch platform {
             case .macOS:
                 return release.platforms.contains(.macOS)

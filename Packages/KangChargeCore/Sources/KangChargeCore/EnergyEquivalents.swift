@@ -86,6 +86,10 @@ public enum EnergyEquivalentsCatalog {
         EnergyEquivalentRule(id: "ac_hour", symbol: "snowflake", kwhPerUnit: 1.1, titleEn: "Hours of summer AC", titleZh: "小时夏日空调续命", unitEn: "hrs", unitZh: "小时", minKwh: 0.80, maxKwh: nil),
         EnergyEquivalentRule(id: "highspeed_rail", symbol: "tram.fill", kwhPerUnit: 2.2, titleEn: "Passenger-km on high-speed rail", titleZh: "人·公里高铁疾驰", unitEn: "km", unitZh: "公里", minKwh: 1.5, maxKwh: nil),
         EnergyEquivalentRule(id: "hot_shower", symbol: "shower.fill", kwhPerUnit: 3.5, titleEn: "Hot electric showers", titleZh: "次酣畅热水澡", unitEn: "showers", unitZh: "次", minKwh: 2.0, maxKwh: nil),
+        EnergyEquivalentRule(id: "vision_pro_charge", symbol: "visionpro", kwhPerUnit: 0.035, titleEn: "Apple Vision Pro full charges", titleZh: "次 Apple Vision Pro 满充", unitEn: "charges", unitZh: "次", minKwh: 0.02, maxKwh: 60),
+        EnergyEquivalentRule(id: "moon_rover_km", symbol: "moon.stars.fill", kwhPerUnit: 0.25, titleEn: "km driven by Apollo Lunar Rover", titleZh: "公里阿波罗月球车巡航", unitEn: "km", unitZh: "公里", minKwh: 0.15, maxKwh: nil),
+        EnergyEquivalentRule(id: "starlink_day", symbol: "antenna.radiowaves.left.and.right", kwhPerUnit: 1.2, titleEn: "Days of Starlink satellite Wi-Fi", titleZh: "天星链卫星高速上网", unitEn: "days", unitZh: "天", minKwh: 0.6, maxKwh: nil),
+        EnergyEquivalentRule(id: "tesla_model3_full", symbol: "bolt.car.fill", kwhPerUnit: 60.0, titleEn: "Tesla Model 3 full charges", titleZh: "辆特斯拉 Model 3 充满电", unitEn: "cars", unitZh: "辆", minKwh: 3.0, maxKwh: nil),
     ]
 
     public static func activeRules() -> [EnergyEquivalentRule] {

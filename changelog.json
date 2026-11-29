@@ -1,0 +1,86 @@
+[
+  {
+    "id": "macos-2.1.0",
+    "version": "2.1.0",
+    "build": "7",
+    "date": "2026-11-29",
+    "platforms": ["macOS"],
+    "titleEn": "Tactile Controls, All-5 Dock, Matrix Widget & Live Heatmap",
+    "titleZh": "触控式设备面板、5 模式 Dock、工业矩阵小组件与热力图悬浮",
+    "highlightsEn": [
+      "Redesigned bottom Floating Control Dock with all 5 charging modes (including Small Appliance & C1 Only), clear active pill highlight, distinct thermal chip, and instant floating hover tips.",
+      "Upgraded Large & Medium Desktop Widgets with active charging mode badge, device-aware icons, USB-PD battery progress rings, session Wh, and 6-segment industrial LED pressure meters.",
+      "Upgraded Daily Energy Heatmap with bold cell highlight ring and instant floating tooltip pill next to the cursor.",
+      "Expanded Energy Equivalents to 22 fun real-world items (including Tesla Model 3, Vision Pro, Starlink) with a Shuffle button and GitHub-first + mirror fallback.",
+      "Added in-app What's New changelog powered by a unified remote changelog.json."
+    ],
+    "highlightsZh": [
+      "全新底部快捷控制 Dock：完整展示全部 5 种充电模式（含小家电与独享 C1）、明确高亮当前模式、独立温控芯片，并支持零延迟悬浮说明气泡。",
+      "升级中/大号桌面小组件：新增当前充电模式徽章、识别设备图标 + USB-PD 电量进度环、本次已充 Wh 读数，以及 6 格工业风 LED 点阵压力条。",
+      "升级每日用电热力图：鼠标悬浮立刻高亮格子边框并在光标旁浮出日期与精确 Wh 气泡。",
+      "趣味道具换算扩充至 22 项（含特斯拉 Model 3 满充、Vision Pro、星链等），支持一键「换一组」及 GitHub 优先 + 镜像容灾。",
+      "新增应用内「更新日志」，由统一的远程 changelog.json 驱动。"
+    ]
+  },
+  {
+    "id": "ios-1.2.0",
+    "version": "1.2.0",
+    "build": "6",
+    "date": "2026-11-29",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Siri Voice Modes, Watch Crown Cards & Widget Mode Badges",
+    "titleZh": "Siri 语音切模式、表冠翻页卡片与小组件模式徽章",
+    "highlightsEn": [
+      "Added native Siri voice shortcuts to switch charging modes hands-free (e.g. \"Switch SugarWatt to Small Appliance mode\" or Chinese alias \"小电拼\").",
+      "Added Apple Watch Digital Crown vertical paging mode cards from the Overview power ring pill.",
+      "Added active charging mode badges to Medium & Large Home Screen widgets.",
+      "Redesigned iOS navigation bar with frosted + & ••• controls, Widget Store gallery, SpringBoard jiggle edit mode, and safe detail-only port switching.",
+      "Expanded Energy Equivalents to 22 fun items with Shuffle button and added unified in-app What's New changelog."
+    ],
+    "highlightsZh": [
+      "新增原生 Siri 语音快捷指令：可直接说「把小电拼切换为小家电模式」，后台通过 MCP 自动切换并语音播报结果。",
+      "Apple Watch 新增表冠切模式：首页圆环下方点击模式胶囊，即可用数码表冠上下翻页切换 5 种充电模式。",
+      "中/大号桌面小组件新增当前充电模式徽章。",
+      "重构 iOS 首页磨砂导航栏、小组件商店画廊、SpringBoard 抖动编辑动效与安全防误触端口开关。",
+      "趣味道具换算扩充至 22 项并支持「换一组」，新增应用内统一更新日志。"
+    ]
+  },
+  {
+    "id": "macos-2.0.0",
+    "version": "2.0.0",
+    "build": "1",
+    "date": "2026-11-27",
+    "platforms": ["macOS"],
+    "titleEn": "SugarWatt for Mac Initial Release",
+    "titleZh": "SugarWatt for Mac 首个正式版",
+    "highlightsEn": [
+      "Real-time CANDYSIGN CoCan MCP telemetry with live load sparkline and 5-port LED pressure meters.",
+      "Daily Energy GitHub-style contribution heatmap with private iCloud Key-Value Store sync.",
+      "Menu bar popover, interactive Desktop Widgets, and offline Sample Data mode."
+    ],
+    "highlightsZh": [
+      "基于官方 MCP 协议的实时功率监控、负载曲线与 5 口工业风 LED 压力条。",
+      "GitHub 风格每日用电热力图，支持私有 iCloud 跨设备自动合并同步。",
+      "原生菜单栏面板、可交互桌面小组件与免硬件示例体验模式。"
+    ]
+  },
+  {
+    "id": "ios-1.1.0",
+    "version": "1.1.0",
+    "build": "1",
+    "date": "2026-11-27",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "SugarWatt for iOS & Apple Watch Initial Release",
+    "titleZh": "SugarWatt iOS 与 Apple Watch 首个正式版",
+    "highlightsEn": [
+      "Modular iPhone dashboard with live per-port wattage, PD protocol telemetry, and StandBy landscape desk mode.",
+      "Apple Watch companion app with sculpted power ring, 5-port cards, and daily energy strip.",
+      "Home Screen & Watch complications with iCloud daily energy sync."
+    ],
+    "highlightsZh": [
+      "模块化 iPhone 看板，支持单口实时功率、PD 协议详情与横屏桌搭 StandBy 模式。",
+      "Apple Watch 独立伴侣应用：标志性环形功率表、5 口状态卡片与每日用电柱状图。",
+      "支持桌面 / 表盘小组件与 iCloud 每日用电同步。"
+    ]
+  }
+]
