@@ -32,7 +32,7 @@ public struct KCEnergyHeatmapWidget: View {
         let summary = trimmed(weeks: variant.heatmapWeeks.medium)
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label(L("Daily Energy", "每日用电"), systemImage: "bolt.fill")
+                Label(String(localized: "Daily Energy", bundle: .module), systemImage: "bolt.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                 Spacer()
@@ -53,9 +53,9 @@ public struct KCEnergyHeatmapWidget: View {
                 showAxisLabels: false
             )
             HStack {
-                Text(L("7d \(KCFormat.energy(wattHours: summary.last7DaysWattHours))", "近 7 天 \(KCFormat.energy(wattHours: summary.last7DaysWattHours))"))
+                Text(String(localized: "7d \(KCFormat.energy(wattHours: summary.last7DaysWattHours))", bundle: .module))
                 Spacer()
-                Text(L("Total \(KCFormat.energy(wattHours: summary.totalWattHours))", "合计 \(KCFormat.energy(wattHours: summary.totalWattHours))"))
+                Text(String(localized: "Total \(KCFormat.energy(wattHours: summary.totalWattHours))", bundle: .module))
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
@@ -68,7 +68,7 @@ public struct KCEnergyHeatmapWidget: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Daily Energy", "每日用电量")).font(.headline)
+                    Text(String(localized: "Daily Energy", bundle: .module)).font(.headline)
                     Text(entry.snapshot.deviceName).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -77,7 +77,7 @@ public struct KCEnergyHeatmapWidget: View {
                         .font(.title3.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(KCStyle.charging)
-                    Text(L("Today", "今日")).font(.caption2).foregroundStyle(.secondary)
+                    Text(String(localized: "Today", bundle: .module)).font(.caption2).foregroundStyle(.secondary)
                 }
             }
             EnergyHeatmapView(
@@ -93,11 +93,11 @@ public struct KCEnergyHeatmapWidget: View {
             )
             Divider().opacity(0.6)
             HStack {
-                stat(L("Last 7 Days", "近 7 天"), KCFormat.energy(wattHours: summary.last7DaysWattHours), alignment: .leading)
+                stat(String(localized: "Last 7 Days", bundle: .module), KCFormat.energy(wattHours: summary.last7DaysWattHours), alignment: .leading)
                 Spacer()
-                stat(L("Peak Day", "单日峰值"), KCFormat.energy(wattHours: summary.peakWattHours), alignment: .leading)
+                stat(String(localized: "Peak Day", bundle: .module), KCFormat.energy(wattHours: summary.peakWattHours), alignment: .leading)
                 Spacer()
-                stat(L("Streak", "连续记录"), L("\(summary.currentStreak) days", "\(summary.currentStreak) 天"), alignment: .trailing)
+                stat(String(localized: "Streak", bundle: .module), String(localized: "\(summary.currentStreak) days", bundle: .module), alignment: .trailing)
             }
         }
     }

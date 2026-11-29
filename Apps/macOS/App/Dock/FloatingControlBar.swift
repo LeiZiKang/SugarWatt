@@ -72,7 +72,7 @@ struct FloatingControlBar: View {
                             HStack(spacing: 7) {
                                 Image(systemName: strategy.symbol)
                                     .foregroundStyle(KCStyle.accent)
-                                Text(L("Switch to \(strategy.localizedName)?", "切换到「\(strategy.localizedName)」？"))
+                                Text(String(localized: "Switch to \(strategy.localizedName)?"))
                                     .font(.callout.weight(.semibold))
                             }
                             Text(strategy.localizedSummary)
@@ -81,10 +81,10 @@ struct FloatingControlBar: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             HStack {
                                 Spacer()
-                                Button(L("Cancel", "取消")) { confirmingStrategy = nil }
+                                Button(String(localized: "Cancel")) { confirmingStrategy = nil }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)
-                                Button(L("Switch Mode", "确认切换")) {
+                                Button(String(localized: "Switch Mode")) {
                                     store.setStrategy(strategy)
                                     confirmingStrategy = nil
                                 }
@@ -143,7 +143,7 @@ struct FloatingControlBar: View {
                     symbol: hovered.symbol,
                     tint: KCStyle.accent,
                     title: hovered.localizedName,
-                    badge: hovered.needsConfirmation ? L("Reconnects", "断电重连") : nil,
+                    badge: hovered.needsConfirmation ? String(localized: "Reconnects") : nil,
                     detail: hovered.localizedSummary
                 )
             } else if confirmingStrategy == nil, hoveredThermal, let thermal = store.temperatureMode {

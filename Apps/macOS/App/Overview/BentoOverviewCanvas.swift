@@ -31,7 +31,7 @@ struct BentoOverviewCanvas: View {
         var parts = [store.facts.localizedName]
         if let version = store.info?.appVersion { parts.append("Firmware \(version)") }
         if let updated = store.lastUpdated {
-            parts.append(L("Updated \(updated.formatted(date: .omitted, time: .shortened))", "更新于 \(updated.formatted(date: .omitted, time: .shortened))"))
+            parts.append(String(localized: "Updated \(updated.formatted(date: .omitted, time: .shortened))"))
         }
         return parts.joined(separator: " · ")
     }
@@ -45,9 +45,9 @@ struct BentoOverviewCanvas: View {
 
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Overview", "总览"))
+                        Text(String(localized: "Overview"))
                             .font(.system(size: 26, weight: .bold))
-                        Text(isEditing ? L("Drag to reorder · − to remove · 1×1 / 2×1 to resize", "拖动排序 · − 移除 · 1×1 / 2×1 调整尺寸") : subtitle)
+                        Text(isEditing ? String(localized: "Drag to reorder · − to remove · 1×1 / 2×1 to resize") : subtitle)
                             .font(.caption)
                             .foregroundStyle(isEditing ? AnyShapeStyle(KCStyle.accent) : AnyShapeStyle(.secondary))
                             .contentTransition(.opacity)
@@ -86,7 +86,7 @@ struct BentoOverviewCanvas: View {
     /// ✓ Done: the way out of edit mode (Esc works too).
     private var doneButton: some View {
         Button(action: finishEditing) {
-            Label(L("Done", "完成"), systemImage: "checkmark")
+            Label(String(localized: "Done"), systemImage: "checkmark")
                 .font(.callout.weight(.semibold))
                 .padding(.horizontal, 4)
         }
@@ -94,7 +94,7 @@ struct BentoOverviewCanvas: View {
         .tint(KCStyle.accent)
         .controlSize(.large)
         .keyboardShortcut(.cancelAction)
-        .help(L("Finish editing (Esc)", "完成编辑（Esc）"))
+        .help(String(localized: "Finish editing (Esc)"))
         .transition(.scale(scale: 0.9).combined(with: .opacity))
     }
 

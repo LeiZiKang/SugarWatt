@@ -3,10 +3,6 @@ import WidgetKit
 import KangChargeCore
 import KangChargeUI
 
-/// Package-internal bilingual helper.
-func L(_ en: String, _ zh: String) -> String {
-    Locale.kcPrefersChinese ? zh : en
-}
 
 /// Warm ceramic widget surface with a faint vermilion corner glow.
 public struct KCWidgetSurface: View {
@@ -39,7 +35,7 @@ public struct KCWidgetSetupPrompt: View {
             Spacer(minLength: 0)
             Text("SugarWatt")
                 .font(.callout.weight(.semibold))
-            Text(L("Open SugarWatt to connect your charger.", "打开 SugarWatt 粘贴 MCP 地址完成连接。"))
+            Text(String(localized: "Open SugarWatt to connect your charger.", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -76,7 +72,7 @@ struct KCWidgetStatus: View {
             if entry.isStale {
                 Text(entry.snapshot.fetchedAt, style: .relative)
             } else {
-                Text(L("Live", "在线")).foregroundStyle(KCStyle.charging)
+                Text(String(localized: "Live", bundle: .module)).foregroundStyle(KCStyle.charging)
             }
         }
         .font(.caption2.weight(.medium))

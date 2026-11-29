@@ -17,17 +17,20 @@ let package = Package(
     targets: [
         .target(
             name: "KangChargeCore",
-            path: "Sources/KangChargeCore"
+            path: "Sources/KangChargeCore",
+            resources: [.process("Resources")]
         ),
         .target(
             name: "KangChargeUI",
             dependencies: ["KangChargeCore"],
-            path: "Sources/KangChargeUI"
+            path: "Sources/KangChargeUI",
+            resources: [.process("Resources")]
         ),
         .target(
             name: "KangChargeWidgetUI",
             dependencies: ["KangChargeCore", "KangChargeUI"],
-            path: "Sources/KangChargeWidgetUI"
+            path: "Sources/KangChargeWidgetUI",
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "KangChargeUITests",

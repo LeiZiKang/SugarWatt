@@ -50,7 +50,7 @@ struct FloatingPillView: View {
             FloatingPillController.shared.contentSizeChanged(size)
         }
         .animation(.snappy(duration: 0.25), value: store.totalPower)
-        .help(L("Click to open SugarWatt · drag to move", "点击打开 SugarWatt · 拖动可移动位置"))
+        .help(String(localized: "Click to open SugarWatt · drag to move"))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
     }
@@ -84,9 +84,9 @@ private final class PillHostingView<Content: View>: NSHostingView<Content> {
 
     override func menu(for event: NSEvent) -> NSMenu? {
         let menu = NSMenu()
-        let open = NSMenuItem(title: L("Open SugarWatt", "打开 SugarWatt"), action: #selector(openFromMenu), keyEquivalent: "")
+        let open = NSMenuItem(title: String(localized: "Open SugarWatt"), action: #selector(openFromMenu), keyEquivalent: "")
         open.target = self
-        let hide = NSMenuItem(title: L("Hide Floating Pill", "隐藏悬浮胶囊"), action: #selector(hideFromMenu), keyEquivalent: "")
+        let hide = NSMenuItem(title: String(localized: "Hide Floating Pill"), action: #selector(hideFromMenu), keyEquivalent: "")
         hide.target = self
         menu.items = [open, .separator(), hide]
         return menu

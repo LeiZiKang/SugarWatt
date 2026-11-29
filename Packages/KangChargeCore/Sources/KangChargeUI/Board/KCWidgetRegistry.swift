@@ -48,8 +48,8 @@ public struct KCWidgetDescriptor: Identifiable, Sendable {
     public let phoneSpans: [KCWidgetSpan]
 
     public var id: String { kind.rawValue }
-    public var title: String { L(titleEn, titleZh) }
-    public var summary: String { L(summaryEn, summaryZh) }
+    public var title: String { localizedPick(titleEn, titleZh) }
+    public var summary: String { localizedPick(summaryEn, summaryZh) }
 
     public func spans(on platform: KCWidgetPlatform) -> [KCWidgetSpan] {
         platform == .mac ? macSpans : phoneSpans

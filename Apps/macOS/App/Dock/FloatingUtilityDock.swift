@@ -12,9 +12,9 @@ struct FloatingUtilityDock: View {
 
         var title: String {
             switch self {
-            case .refresh: return L("Refresh", "刷新")
-            case .store: return L("Widget Store", "组件商店")
-            case .settings: return L("Settings", "设置")
+            case .refresh: return String(localized: "Refresh")
+            case .store: return String(localized: "Widget Store")
+            case .settings: return String(localized: "Settings")
             }
         }
 
@@ -53,7 +53,7 @@ struct FloatingUtilityDock: View {
             .buttonStyle(.plain)
             .keyboardShortcut("r", modifiers: .command)
             .onHover(perform: hover(.refresh))
-            .accessibilityLabel(L("Refresh", "刷新"))
+            .accessibilityLabel(String(localized: "Refresh"))
 
             if let isStoreOpen {
                 divider
@@ -65,7 +65,7 @@ struct FloatingUtilityDock: View {
                 .buttonStyle(.plain)
                 .keyboardShortcut("k", modifiers: .command)
                 .onHover(perform: hover(.store))
-                .accessibilityLabel(L("Widget Store", "组件商店"))
+                .accessibilityLabel(String(localized: "Widget Store"))
             }
 
             divider
@@ -75,7 +75,7 @@ struct FloatingUtilityDock: View {
             }
             .buttonStyle(.plain)
             .onHover(perform: hover(.settings))
-            .accessibilityLabel(L("Settings", "设置"))
+            .accessibilityLabel(String(localized: "Settings"))
         }
         .padding(.horizontal, 6)
         .padding(.vertical, 5)

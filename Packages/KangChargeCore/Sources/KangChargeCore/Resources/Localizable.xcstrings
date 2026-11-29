@@ -1,0 +1,279 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "C1 Only" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独享 C1"
+          }
+        }
+      }
+    },
+    "C4 behaves like a USB-A port for low-draw accessories. Ports reconnect when switching." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C4 模拟 USB-A 兼容小风扇、台灯，切换将断电重连。"
+          }
+        }
+      }
+    },
+    "CoCan Mirror" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小电拼 Mirror"
+          }
+        }
+      }
+    },
+    "Cool" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "凉爽"
+          }
+        }
+      }
+    },
+    "Cool First" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "温度优先"
+          }
+        }
+      }
+    },
+    "Couldn't read the charger's response (%@)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法解析返回数据（%@）"
+          }
+        }
+      }
+    },
+    "Desk Charger" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "书桌小电拼"
+          }
+        }
+      }
+    },
+    "Gentle output on every port. Cool and quiet overnight." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个端口温和输出，安静低温，适合夜间。"
+          }
+        }
+      }
+    },
+    "Higher thermal ceiling for sustained full power." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许更高温度，换取更强输出"
+          }
+        }
+      }
+    },
+    "Hot" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏热"
+          }
+        }
+      }
+    },
+    "Lost the connection to the charger." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与 MCP 服务器的连接已断开"
+          }
+        }
+      }
+    },
+    "Maximum charging efficiency for a quick top-up." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大化充电效率，适合紧急补电。"
+          }
+        }
+      }
+    },
+    "Only C1 delivers power, up to 140 W. Other ports turn off." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅 C1 输出最高 140 W，其他端口会被关闭。"
+          }
+        }
+      }
+    },
+    "Open Kang Charge to connect your charger." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有设置 MCP 地址，请打开 Kang Charge 完成连接"
+          }
+        }
+      }
+    },
+    "Performance" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无线损"
+          }
+        }
+      }
+    },
+    "Power First" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率优先"
+          }
+        }
+      }
+    },
+    "Power follows each device dynamically. Best for everyday use." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多设备按需定供，不断连、无分配，日常首选。"
+          }
+        }
+      }
+    },
+    "Proactive thermal throttling to keep the charger cool." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主动温控，保持机身凉爽"
+          }
+        }
+      }
+    },
+    "Server error: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器错误：%@"
+          }
+        }
+      }
+    },
+    "Sleep" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠充"
+          }
+        }
+      }
+    },
+    "Small Appliance" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小家电"
+          }
+        }
+      }
+    },
+    "Smart" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由流"
+          }
+        }
+      }
+    },
+    "That MCP server address doesn't look right." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 服务器地址无效"
+          }
+        }
+      }
+    },
+    "The charger didn't respond in time." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请求超时，充电器没有及时响应"
+          }
+        }
+      }
+    },
+    "The charger reported an error: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备返回错误：%@"
+          }
+        }
+      }
+    },
+    "The server returned HTTP %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器返回 HTTP %@"
+          }
+        }
+      }
+    },
+    "The server returned HTTP %lld." : {
+
+    },
+    "Warm" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "温和"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

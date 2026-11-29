@@ -98,10 +98,10 @@ struct DashboardView: View {
         .sheet(isPresented: $showChangelog) {
             VStack(spacing: 0) {
                 HStack {
-                    Text(L("What's New", "更新日志"))
+                    Text(String(localized: "What's New"))
                         .font(.headline)
                     Spacer()
-                    Button(L("Done", "完成")) { showChangelog = false }
+                    Button(String(localized: "Done")) { showChangelog = false }
                         .keyboardShortcut(.cancelAction)
                 }
                 .padding(.horizontal, 16)
@@ -120,7 +120,7 @@ struct DashboardView: View {
             Section {
                 NavigationLink(value: SidebarDestination.overview) {
                     Label {
-                        Text(L("Overview", "总览"))
+                        Text(String(localized: "Overview"))
                     } icon: {
                         Image(systemName: "bolt.circle").foregroundStyle(.secondary)
                     }
@@ -128,7 +128,7 @@ struct DashboardView: View {
                 NavigationLink(value: SidebarDestination.energy) {
                     HStack {
                         Label {
-                            Text(L("Daily Energy", "每日用电"))
+                            Text(String(localized: "Daily Energy"))
                         } icon: {
                             Image(systemName: "calendar").foregroundStyle(.secondary)
                         }
@@ -141,21 +141,21 @@ struct DashboardView: View {
                 }
                 NavigationLink(value: SidebarDestination.controls) {
                     Label {
-                        Text(L("Controls", "设备控制"))
+                        Text(String(localized: "Controls"))
                     } icon: {
                         Image(systemName: "slider.horizontal.3").foregroundStyle(.secondary)
                     }
                 }
                 NavigationLink(value: SidebarDestination.device) {
                     Label {
-                        Text(L("Hardware", "硬件信息"))
+                        Text(String(localized: "Hardware"))
                     } icon: {
                         Image(systemName: "cpu").foregroundStyle(.secondary)
                     }
                 }
             }
 
-            Section(L("Ports", "端口")) {
+            Section(String(localized: "Ports")) {
                 ForEach(store.ports) { port in
                     NavigationLink(value: SidebarDestination.port(port.index)) {
                         HStack(spacing: 8) {
@@ -187,7 +187,7 @@ struct DashboardView: View {
                                     .fill(KCStyle.charging)
                                     .frame(width: 5, height: 5)
                             } else if !port.enabled {
-                                Text(L("Off", "关"))
+                                Text(String(localized: "Off"))
                                     .font(.caption2)
                                     .foregroundStyle(.tertiary)
                             }
@@ -210,7 +210,7 @@ struct DashboardView: View {
                     Text(store.facts.localizedName)
                     if store.isDemo {
                         Text("·")
-                        Text(L("Sample", "示例"))
+                        Text(String(localized: "Sample"))
                     }
                 }
                 .font(.caption2)
@@ -240,7 +240,7 @@ struct DashboardView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help(L("View What's New & Changelog", "点击查看更新日志"))
+            .help(String(localized: "View What's New & Changelog"))
         }
     }
 

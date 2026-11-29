@@ -10,7 +10,7 @@ struct ConnectionForm: View {
     @State private var connecting = false
     @State private var error: String?
     @State private var extractedHint: String?
-    var submitTitle = L("Connect", "连接")
+    var submitTitle = String(localized: "Connect")
 
     private var url: URL? { AppConfig.validatedServerURL(address) }
 
@@ -18,22 +18,22 @@ struct ConnectionForm: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
-                    Text(L("MCP Server URL", "MCP 服务器地址"))
+                    Text(String(localized: "MCP Server URL"))
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                     Spacer()
                     Button {
                         pasteFromClipboard()
                     } label: {
-                        Label(L("Paste", "粘贴"), systemImage: "doc.on.clipboard")
+                        Label(String(localized: "Paste"), systemImage: "doc.on.clipboard")
                             .font(.caption.weight(.medium))
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                    .help(L("Paste and auto-extract the MCP server URL from your clipboard", "从剪贴板粘贴并自动提取 MCP 服务器地址"))
+                    .help(String(localized: "Paste and auto-extract the MCP server URL from your clipboard"))
                 }
 
-                TextField(L("Paste CANDYSIGN MCP text or https://…/sse", "粘贴制糖工厂复制的整段文本或 https://…/sse"), text: $address, axis: .vertical)
+                TextField(String(localized: "Paste CANDYSIGN MCP text or https://…/sse"), text: $address, axis: .vertical)
                     .lineLimit(2...3)
                     .textFieldStyle(.roundedBorder)
                     .font(.system(.callout, design: .monospaced))
@@ -45,7 +45,7 @@ struct ConnectionForm: View {
                                let suggested = extracted.suggestedNickname {
                                 nickname = suggested
                             }
-                            extractedHint = L("Extracted MCP server URL automatically.", "已自动从复制内容中提取 MCP 地址。")
+                            extractedHint = String(localized: "Extracted MCP server URL automatically.")
                             error = nil
                         }
                     }
@@ -58,10 +58,10 @@ struct ConnectionForm: View {
             }
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(L("Nickname (optional)", "设备名称（可选）"))
+                Text(String(localized: "Nickname (optional)"))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
-                TextField(L("e.g. Desk Charger", "例如：书桌小电拼"), text: $nickname)
+                TextField(String(localized: "e.g. Desk Charger"), text: $nickname)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("nickname")
             }
@@ -82,7 +82,7 @@ struct ConnectionForm: View {
                         defer { connecting = false }
                         do {
                             try await store.connect(to: url, nickname: nickname)
-                            store.show(L("Connected to \(store.deviceName)", "已连接到 \(store.deviceName)"), isError: false)
+                            store.show(String(localized: "Connected to \(store.deviceName)"), isError: false)
                         } catch {
                             self.error = error.localizedDescription
                         }
@@ -90,7 +90,7 @@ struct ConnectionForm: View {
                 } label: {
                     HStack(spacing: 6) {
                         if connecting { ProgressView().controlSize(.small) }
-                        Text(connecting ? L("Connecting…", "正在连接…") : submitTitle)
+                        Text(connecting ? String(localized: "Connecting…") : submitTitle)
                     }
                 }
                 .buttonStyle(.borderedProminent)
@@ -105,7 +105,7 @@ struct ConnectionForm: View {
     private func pasteFromClipboard() {
         guard let raw = NSPasteboard.general.string(forType: .string),
               !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            error = L("Clipboard is empty.", "剪贴板为空，请先复制 MCP 内容。")
+            error = String(localized: "Clipboard is empty.")
             extractedHint = nil
             return
         }
@@ -116,13 +116,13 @@ struct ConnectionForm: View {
                 nickname = suggested
             }
             extractedHint = extracted.extractedFromText
-                ? L("Extracted MCP server URL from copied text.", "已自动从复制内容中提取 MCP 地址。")
-                : L("Pasted MCP server URL.", "已粘贴 MCP 地址。")
+                ? String(localized: "Extracted MCP server URL from copied text.")
+                : String(localized: "Pasted MCP server URL.")
             error = nil
         } else {
             address = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             extractedHint = nil
-            error = L("Couldn't find an MCP server URL ending in /sse in the clipboard.", "未在剪贴板内容中找到以 /sse 结尾的 MCP 服务器地址。")
+            error = String(localized: "Couldn't find an MCP server URL ending in /sse in the clipboard.")
         }
     }
 }
@@ -141,16 +141,16 @@ struct SetupView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("SugarWatt")
                             .font(.title.weight(.semibold))
-                        Text(L("Connect your CANDYSIGN CoCan charger over MCP.", "通过官方 MCP 地址连接你的制糖工厂小电拼。"))
+                        Text(String(localized: "Connect your CANDYSIGN CoCan charger over MCP."))
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    SetupStepRow(index: 1, text: L("Open the CANDYSIGN app and locate your charger's MCP settings.", "打开 CANDYSIGN App，进入充电器的 MCP / AI 接入设置。"))
-                    SetupStepRow(index: 2, text: L("Tap Copy in the MCP panel — you can copy the entire prompt text as-is.", "在 MCP 页面点复制——直接复制整段文案即可，无需手动截取。"))
-                    SetupStepRow(index: 3, text: L("Click Paste below. SugarWatt extracts the /sse URL automatically and verifies once.", "点击下方「粘贴」，SugarWatt 会自动提取 /sse 地址并完成校验。"))
+                    SetupStepRow(index: 1, text: String(localized: "Open the CANDYSIGN app and locate your charger's MCP settings."))
+                    SetupStepRow(index: 2, text: String(localized: "Tap Copy in the MCP panel — you can copy the entire prompt text as-is."))
+                    SetupStepRow(index: 3, text: String(localized: "Click Paste below. SugarWatt extracts the /sse URL automatically and verifies once."))
                 }
 
                 ConnectionForm()
@@ -158,11 +158,11 @@ struct SetupView: View {
                 Divider()
 
                 HStack {
-                    Label(L("Stored locally only. Never uploaded.", "仅保存在本机，不会上传到任何服务器。"), systemImage: "lock.fill")
+                    Label(String(localized: "Stored locally only. Never uploaded."), systemImage: "lock.fill")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button(L("Try Sample Data", "体验示例数据")) {
+                    Button(String(localized: "Try Sample Data")) {
                         store.loadDemo()
                     }
                     .buttonStyle(.link)

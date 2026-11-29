@@ -49,18 +49,18 @@ public struct EnergyTimePatternChart: View {
         switch mode {
         case .hourly:
             guard let peak = analytics.peakHour else {
-                return zh ? "累计充电数据后将自动识别高峰时段。" : "Charge across the day to discover your peak hour."
+                return String(localized: "Charge across the day to discover your peak hour.", bundle: .module)
             }
             let hourText = formatHour(peak)
-            return zh ? "最常用电高峰在 \(hourText) 左右" : "Peak charging time is around \(hourText)"
+            return String(localized: "Peak charging time is around \(hourText)", bundle: .module)
         case .weekday:
             guard let peak = analytics.peakWeekday else {
-                return zh ? "累计多日充电后将自动识别最活跃星期。" : "Charge over a week to discover your busiest day."
+                return String(localized: "Charge over a week to discover your busiest day.", bundle: .module)
             }
             let fullNames = zh
                 ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
                 : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-            return zh ? "每周 \(fullNames[peak]) 用电最多" : "Most active day of the week is \(fullNames[peak])"
+            return String(localized: "Most active day of the week is \(fullNames[peak])", bundle: .module)
         }
     }
 
@@ -84,17 +84,17 @@ public struct EnergyTimePatternChart: View {
 
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center) {
-                Text(zh ? "用电时段分布" : "Charging Rhythm")
+                Text(String(localized: "Charging Rhythm", bundle: .module))
                     .font(.headline)
 
                 Spacer()
 
                 // Segmented switcher (By Hour / By Weekday)
                 HStack(spacing: 2) {
-                    segmentButton(zh ? "按时段" : "By Hour", selected: mode == .hourly) {
+                    segmentButton(String(localized: "By Hour", bundle: .module), selected: mode == .hourly) {
                         withAnimation(.easeInOut(duration: 0.2)) { mode = .hourly }
                     }
-                    segmentButton(zh ? "按星期" : "By Weekday", selected: mode == .weekday) {
+                    segmentButton(String(localized: "By Weekday", bundle: .module), selected: mode == .weekday) {
                         withAnimation(.easeInOut(duration: 0.2)) { mode = .weekday }
                     }
                 }
@@ -192,7 +192,7 @@ public struct EnergyTimePatternChart: View {
                     .foregroundStyle(.primary)
                 Spacer()
                 if averageWh > 0 {
-                    Text(zh ? "虚线为均值" : "Dashed = avg")
+                    Text(String(localized: "Dashed = avg", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }

@@ -21,24 +21,21 @@ public struct PortEnergyDonutChart: View {
         self.shares = shares
     }
 
-    private var zh: Bool { Locale.kcPrefersChinese }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(zh ? "端口用电占比" : "Energy by Port")
+                Text(String(localized: "Energy by Port", bundle: .module))
                     .font(.headline)
                 if let top = shares.first {
-                    Text(zh
-                         ? "\(top.name) 占比最高（\(Int((top.fraction * 100).rounded()))%）"
-                         : "\(top.name) leads at \(Int((top.fraction * 100).rounded()))%")
+                    Text(String(localized: "\(top.name) leads at \(Int((top.fraction * 100).rounded()))%", bundle: .module))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             if shares.isEmpty {
-                Text(zh ? "开始充电后将自动统计各端口用电占比。" : "Charge devices to build per-port energy breakdown.")
+                Text(String(localized: "Charge devices to build per-port energy breakdown.", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity, minHeight: 150, alignment: .center)

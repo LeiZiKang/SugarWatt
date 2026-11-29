@@ -13,9 +13,9 @@ enum AllocationPreset: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .laptop: return L("Laptop Priority", "笔记本优先")
-        case .even: return L("Split Evenly", "5 口均分")
-        case .trio: return L("Desk Trio", "桌搭三口")
+        case .laptop: return String(localized: "Laptop Priority")
+        case .even: return String(localized: "Split Evenly")
+        case .trio: return String(localized: "Desk Trio")
         }
     }
 
@@ -29,9 +29,9 @@ enum AllocationPreset: String, CaseIterable, Identifiable {
 
     var tip: String {
         switch self {
-        case .laptop: return L("Dedicates 100 W to C1 for MacBook fast charging, sharing the remaining 60 W with other ports.", "优先给 C1 分配 100 W 供笔记本快充，剩余 60 W 分配给其他端口。")
-        case .even: return L("Divides the full 160 W budget equally (32 W each) across all 5 ports.", "将 160 W 总功率平均分配给全部 5 个接口（每口 32 W）。")
-        case .trio: return L("Optimized for 3-device desks: 65 W (C1) + 45 W (C2) + 32 W (C3/C4), leaving unused ports off.", "专为三设备桌搭优化：65 W + 45 W + 32 W，闲置接口关闭。")
+        case .laptop: return String(localized: "Dedicates 100 W to C1 for MacBook fast charging, sharing the remaining 60 W with other ports.")
+        case .even: return String(localized: "Divides the full 160 W budget equally (32 W each) across all 5 ports.")
+        case .trio: return String(localized: "Optimized for 3-device desks: 65 W (C1) + 45 W (C2) + 32 W (C3/C4), leaving unused ports off.")
         }
     }
 }
@@ -73,13 +73,13 @@ struct ControlsCanvas: View {
                 // 1. Tactile 5-Card Charging Mode Deck (3 + 2 Bento Grid)
                 VStack(alignment: .leading, spacing: 11) {
                     HStack {
-                        Text(L("Charging Mode", "充电策略"))
+                        Text(String(localized: "Charging Mode"))
                             .font(.headline)
                         Spacer()
                         if store.busy.contains("strategy") {
                             HStack(spacing: 6) {
                                 ProgressView().controlSize(.mini)
-                                Text(L("Applying…", "下发中…"))
+                                Text(String(localized: "Applying…"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -131,9 +131,9 @@ struct ControlsCanvas: View {
     var headerSection: some View {
         HStack(alignment: .bottom, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(L("Controls", "设备控制"))
+                Text(String(localized: "Controls"))
                     .font(.system(size: 28, weight: .bold))
-                Text(L("Charging strategy, thermal policy, status display, and temporary wattage caps.", "充电策略、温控模式、状态屏与临时功率分配。"))
+                Text(String(localized: "Charging strategy, thermal policy, status display, and temporary wattage caps."))
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

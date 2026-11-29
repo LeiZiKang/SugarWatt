@@ -98,13 +98,13 @@ public struct KCPortRow<Accessory: View>: View {
 
     private var macSubtitle: String {
         guard port.isCharging else {
-            return L("Idle · Up to \(Int(port.maxPower)) W", "空闲 · 最高 \(Int(port.maxPower)) W")
+            return String(localized: "Idle · Up to \(Int(port.maxPower)) W", bundle: .module)
         }
         var parts: [String] = []
         if let tag = KCFormat.protocolTag(port.protocolName) { parts.append(tag) }
         if port.voltage > 0 { parts.append(KCFormat.volts(port.voltage)) }
         if port.current > 0 { parts.append(KCFormat.amps(port.current)) }
-        if parts.isEmpty { parts.append(L("Ready · Up to \(Int(port.maxPower)) W", "就绪 · 最高 \(Int(port.maxPower)) W")) }
+        if parts.isEmpty { parts.append(String(localized: "Ready · Up to \(Int(port.maxPower)) W", bundle: .module)) }
         return parts.joined(separator: " · ")
     }
 
@@ -208,10 +208,10 @@ public struct KCPortRow<Accessory: View>: View {
             if port.isCharging {
                 PortSwitch(isOn: Binding(get: { true }, set: { if !$0 { confirmOff = true } }))
                     .disabled(isBusy)
-                    .accessibilityLabel(L("Cut power to \(name)", "断开 \(name) 供电"))
+                    .accessibilityLabel(String(localized: "Cut power to \(name)", bundle: .module))
             } else {
                 Button { setPower(true) } label: {
-                    Text(hovering ? L("Wake", "通电") : L("Idle", "空闲"))
+                    Text(hovering ? String(localized: "Wake", bundle: .module) : String(localized: "Idle", bundle: .module))
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(hovering ? .primary : .tertiary)
                         .frame(width: 36, height: 20)
@@ -219,17 +219,14 @@ public struct KCPortRow<Accessory: View>: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isBusy)
-                .help(L("Send turn-on command to \(name)", "向 \(name) 发送通电指令"))
+                .help(String(localized: "Send turn-on command to \(name)", bundle: .module))
             }
         }
-        .confirmationDialog(L("Turn off \(name)?", "关闭 \(name) 口？"), isPresented: $confirmOff) {
-            Button(L("Turn Off", "关闭端口"), role: .destructive) { setPower(false) }
-            Button(L("Cancel", "取消"), role: .cancel) {}
+        .confirmationDialog(String(localized: "Turn off \(name)?", bundle: .module), isPresented: $confirmOff) {
+            Button(String(localized: "Turn Off", bundle: .module), role: .destructive) { setPower(false) }
+            Button(String(localized: "Cancel", bundle: .module), role: .cancel) {}
         } message: {
-            Text(L(
-                "\(port.deviceName ?? "The connected device") is drawing \(KCFormat.watts(port.power)) W and will lose power immediately.",
-                "\(port.deviceName ?? "该端口设备")正在以 \(KCFormat.watts(port.power)) W 充电，关闭后将立即断电。"
-            ))
+            Text(String(localized: "\(port.deviceName ?? String(localized: "The connected device", bundle: .module)) is drawing \(KCFormat.watts(port.power)) W and will lose power immediately.", bundle: .module))
         }
     }
 
@@ -256,14 +253,14 @@ public struct KCPortRow<Accessory: View>: View {
                     }
                     Text(port.isCharging
                          ? "\(KCFormat.volts(port.voltage)) · \(KCFormat.amps(port.current))"
-                         : L("Idle · Up to \(Int(port.maxPower)) W", "空闲 · 最高 \(Int(port.maxPower)) W"))
+                         : String(localized: "Idle · Up to \(Int(port.maxPower)) W", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text(port.isCharging ? "\(KCFormat.watts(port.power)) W" : (port.enabled ? L("Idle", "空闲") : L("Off", "关闭")))
+                    Text(port.isCharging ? "\(KCFormat.watts(port.power)) W" : (port.enabled ? String(localized: "Idle", bundle: .module) : String(localized: "Off", bundle: .module)))
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(port.isCharging ? .primary : .tertiary)
@@ -294,7 +291,7 @@ public struct KCPortRow<Accessory: View>: View {
     private var widgetTitle: String {
         if let name = port.deviceName { return name }
         if !port.enabled { return KCFormat.portDisplayName(port) }
-        return KCFormat.protocolTag(port.protocolName) ?? L("Idle", "待机")
+        return KCFormat.protocolTag(port.protocolName) ?? String(localized: "Idle", bundle: .module)
     }
 
     private var widgetRow: some View {
@@ -351,7 +348,7 @@ public struct KCPortRow<Accessory: View>: View {
                     } else if let proto = KCFormat.protocolTag(port.protocolName), port.isCharging {
                         Text(proto).foregroundStyle(.secondary)
                     } else {
-                        Text(port.enabled ? L("Standby", "待机中") : L("Off", "已关闭"))
+                        Text(port.enabled ? String(localized: "Standby", bundle: .module) : String(localized: "Off", bundle: .module))
                             .foregroundStyle(.tertiary)
                     }
                 }

@@ -96,7 +96,7 @@ public struct KCWidgetTileContent: View {
 
     private var phonePowerRing: some View {
         VStack(alignment: .leading, spacing: 8) {
-            tileHeader(L("Power", "功率"), symbol: "bolt.fill", tint: KCStyle.accent) {
+            tileHeader(String(localized: "Power", bundle: .module), symbol: "bolt.fill", tint: KCStyle.accent) {
                 Circle()
                     .fill(data.isOnline ? KCStyle.charging : .secondary)
                     .frame(width: 6, height: 6)
@@ -111,14 +111,14 @@ public struct KCWidgetTileContent: View {
                         .minimumScaleFactor(0.75)
                         .lineLimit(1)
                         .contentTransition(.numericText(value: snapshot.totalPower))
-                    Text(L("\(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W free", "余量 \(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W"))
+                    Text(String(localized: "\(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W free", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
             }
             Spacer(minLength: 0)
-            Text(L("\(snapshot.chargingCount) of \(snapshot.ports.count) ports charging", "\(snapshot.chargingCount) / \(snapshot.ports.count) 口充电中"))
+            Text(String(localized: "\(snapshot.chargingCount) of \(snapshot.ports.count) ports charging", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -133,12 +133,12 @@ public struct KCWidgetTileContent: View {
         let isWide = span == .wide
 
         return VStack(alignment: .leading, spacing: 14) {
-            tileHeader(L("Live Power", "实时功率"), symbol: "bolt.fill", tint: KCStyle.accent) {
+            tileHeader(String(localized: "Live Power", bundle: .module), symbol: "bolt.fill", tint: KCStyle.accent) {
                 HStack(spacing: 5) {
                     Circle()
                         .fill(data.isOnline ? KCStyle.charging : .secondary)
                         .frame(width: 6, height: 6)
-                    Text(data.isOnline ? L("Live", "在线") : L("Offline", "离线"))
+                    Text(data.isOnline ? String(localized: "Live", bundle: .module) : String(localized: "Offline", bundle: .module))
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(data.isOnline ? KCStyle.charging : .secondary)
                 }
@@ -159,7 +159,7 @@ public struct KCWidgetTileContent: View {
                             .font(.callout.weight(.medium))
                             .foregroundStyle(.secondary)
                     }
-                    Text(L("\(KCFormat.watts(headroom)) W headroom free", "剩余可用余量 \(KCFormat.watts(headroom)) W"))
+                    Text(String(localized: "\(KCFormat.watts(headroom)) W headroom free", bundle: .module))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -184,19 +184,19 @@ public struct KCWidgetTileContent: View {
             // Bottom telemetry strip
             HStack(spacing: 0) {
                 EditorialStat(
-                    label: L("Charging", "充电中"),
+                    label: String(localized: "Charging", bundle: .module),
                     value: "\(snapshot.chargingCount) / \(snapshot.ports.count)"
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 EditorialStat(
-                    label: L("Session", "本次累计"),
+                    label: String(localized: "Session", bundle: .module),
                     value: sessionMwh > 0 ? KCFormat.energy(mWh: sessionMwh) : "—"
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 EditorialStat(
-                    label: L("Today", "今日用电"),
+                    label: String(localized: "Today", bundle: .module),
                     value: KCFormat.energy(wattHours: data.energySummary.todayWattHours)
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -206,8 +206,8 @@ public struct KCWidgetTileContent: View {
 
     private var todayEnergy: some View {
         VStack(alignment: .leading, spacing: 6) {
-            tileHeader(L("Today", "今日"), symbol: "flame.fill", tint: KCStyle.charging) {
-                Text(L("\(data.energySummary.currentStreak)d streak", "连续 \(data.energySummary.currentStreak) 天"))
+            tileHeader(String(localized: "Today", bundle: .module), symbol: "flame.fill", tint: KCStyle.charging) {
+                Text(String(localized: "\(data.energySummary.currentStreak)d streak", bundle: .module))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -218,12 +218,12 @@ public struct KCWidgetTileContent: View {
                 .monospacedDigit()
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
-            Text(L("7d · \(KCFormat.energy(wattHours: data.energySummary.last7DaysWattHours))", "近 7 天 · \(KCFormat.energy(wattHours: data.energySummary.last7DaysWattHours))"))
+            Text(String(localized: "7d · \(KCFormat.energy(wattHours: data.energySummary.last7DaysWattHours))", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
             Spacer(minLength: 0)
-            Text(L("Total \(KCFormat.energy(wattHours: data.energySummary.totalWattHours))", "累计 \(KCFormat.energy(wattHours: data.energySummary.totalWattHours))"))
+            Text(String(localized: "Total \(KCFormat.energy(wattHours: data.energySummary.totalWattHours))", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .monospacedDigit()
@@ -240,7 +240,7 @@ public struct KCWidgetTileContent: View {
             Text(eq.map { "≈ \($0.formattedAmount)" } ?? "—")
                 .font(.system(size: 26, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-            Text(eq?.title ?? L("Energy Equivalent", "趣味换算"))
+            Text(eq?.title ?? String(localized: "Energy Equivalent", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
@@ -262,8 +262,7 @@ public struct KCWidgetTileContent: View {
                             .contentTransition(.numericText(value: snapshot.totalPower))
                         Text("W").font(.title3.weight(.medium)).foregroundStyle(.secondary)
                     }
-                    Text(L("\(snapshot.chargingCount) charging · \(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W free",
-                           "\(snapshot.chargingCount) 口充电 · 余量 \(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W"))
+                    Text(String(localized: "\(snapshot.chargingCount) charging · \(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W free", bundle: .module))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -271,7 +270,7 @@ public struct KCWidgetTileContent: View {
                 Spacer(minLength: 4)
                 HStack(spacing: 4) {
                     Circle().fill(data.isOnline ? KCStyle.charging : .secondary).frame(width: 6, height: 6)
-                    Text(data.isOnline ? L("Live", "在线") : L("Offline", "离线"))
+                    Text(data.isOnline ? String(localized: "Live", bundle: .module) : String(localized: "Offline", bundle: .module))
                 }
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(data.isOnline ? KCStyle.charging : .secondary)
@@ -305,8 +304,8 @@ public struct KCWidgetTileContent: View {
 
     private var ports: some View {
         VStack(alignment: .leading, spacing: platform == .mac ? 4 : 10) {
-            tileHeader(L("Ports", "端口"), symbol: "cable.connector", tint: .secondary) {
-                Text(L("\(snapshot.chargingCount) / \(snapshot.ports.count) charging", "\(snapshot.chargingCount) / \(snapshot.ports.count) 充电中"))
+            tileHeader(String(localized: "Ports", bundle: .module), symbol: "cable.connector", tint: .secondary) {
+                Text(String(localized: "\(snapshot.chargingCount) / \(snapshot.ports.count) charging", bundle: .module))
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
                     .monospacedDigit()
@@ -333,14 +332,14 @@ public struct KCWidgetTileContent: View {
         let weeks = platform == .mac ? 30 : 26
         let trimmed = EnergySummary(days: Array(data.energySummary.days.suffix(weeks * 7)), todayKey: data.energySummary.days.last?.dayKey ?? "")
         return VStack(alignment: .leading, spacing: 10) {
-            tileHeader(L("Daily Energy", "每日用电"), symbol: "calendar", tint: .secondary) {
+            tileHeader(String(localized: "Daily Energy", bundle: .module), symbol: "calendar", tint: .secondary) {
                 if let open = actions.onOpenAnalytics {
-                    Button(L("Charts ›", "图表 ›"), action: open)
+                    Button(String(localized: "Charts ›", bundle: .module), action: open)
                         .buttonStyle(.plain)
                         .font(.caption.weight(.medium))
                         .foregroundStyle(KCStyle.accent)
                 } else {
-                    Text(L("Today \(KCFormat.energy(wattHours: trimmed.todayWattHours))", "今日 \(KCFormat.energy(wattHours: trimmed.todayWattHours))"))
+                    Text(String(localized: "Today \(KCFormat.energy(wattHours: trimmed.todayWattHours))", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
@@ -362,8 +361,8 @@ public struct KCWidgetTileContent: View {
 
     private var controls: some View {
         VStack(alignment: .leading, spacing: 10) {
-            tileHeader(L("Charging Mode", "充电模式"), symbol: "slider.horizontal.3", tint: .secondary) {
-                Text(data.strategy?.localizedName ?? L("Smart", "自由流"))
+            tileHeader(String(localized: "Charging Mode", bundle: .module), symbol: "slider.horizontal.3", tint: .secondary) {
+                Text(data.strategy?.localizedName ?? String(localized: "Smart", bundle: .module))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(KCStyle.accent)
             }
@@ -386,7 +385,7 @@ public struct KCWidgetTileContent: View {
         #if os(watchOS)
         Text(data.thermal?.localizedName ?? "—").font(.caption)
         #else
-        Picker(L("Thermal", "温控"), selection: Binding(
+        Picker(String(localized: "Thermal", bundle: .module), selection: Binding(
             get: { data.thermal ?? .power },
             set: { actions.onSetThermal?($0) }
         )) {

@@ -86,11 +86,11 @@ public struct PowerBudgetDonut: View {
                         .font(.system(size: 10, weight: .bold, design: .monospaced))
                         .foregroundStyle(KCStyle.hot)
                 } else if freeWatts > 0 {
-                    Text(L("\(Int(freeWatts))W free", "余 \(Int(freeWatts))W"))
+                    Text(String(localized: "\(Int(freeWatts))W free", bundle: .module))
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .foregroundStyle(.secondary)
                 } else {
-                    Text(L("100% full", "满额分配"))
+                    Text(String(localized: "100% full", bundle: .module))
                         .font(.system(size: 10, weight: .semibold, design: .monospaced))
                         .foregroundStyle(.secondary)
                 }

@@ -10,11 +10,11 @@ extension ControlsCanvas {
     }
 
     var appliedModeLabel: String {
-        appliedPreset?.title ?? L("Custom", "自定义")
+        appliedPreset?.title ?? String(localized: "Custom")
     }
 
     var draftModeLabel: String {
-        draftPreset?.title ?? L("Custom", "自定义")
+        draftPreset?.title ?? String(localized: "Custom")
     }
 
     var powerAllocationCard: some View {
@@ -25,7 +25,7 @@ extension ControlsCanvas {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
-                        Label(L("Temporary Power Allocation", "临时功率分配"), systemImage: "chart.pie.fill")
+                        Label(String(localized: "Temporary Power Allocation"), systemImage: "chart.pie.fill")
                             .font(.headline)
 
                         // Clear hardware-active vs unapplied-preview status badge
@@ -33,12 +33,12 @@ extension ControlsCanvas {
                             Circle()
                                 .fill(Color.green)
                                 .frame(width: 6, height: 6)
-                            Text(L("Active: \(appliedModeLabel)", "当前生效：\(appliedModeLabel)"))
+                            Text(String(localized: "Active: \(appliedModeLabel)"))
                                 .font(.system(size: 10.5, weight: .semibold))
                             if hasPendingAllocationChanges {
                                 Text("→")
                                     .foregroundStyle(.tertiary)
-                                Text(L("Previewing: \(draftModeLabel)", "预览中：\(draftModeLabel)"))
+                                Text(String(localized: "Previewing: \(draftModeLabel)"))
                                     .font(.system(size: 10.5, weight: .bold))
                                     .foregroundStyle(KCStyle.accent)
                             }
@@ -54,7 +54,7 @@ extension ControlsCanvas {
                                 )
                         )
                     }
-                    Text(L("Cap each port's max wattage within the \(Int(budget)) W total charger budget (active ports ≥ 18 W).", "在 \(Int(budget)) W 总功率上限内为每个接口分配最大功率（开启口 ≥ 18 W）。"))
+                    Text(String(localized: "Cap each port's max wattage within the \(Int(budget)) W total charger budget (active ports ≥ 18 W)."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -85,7 +85,7 @@ extension ControlsCanvas {
                                         .font(.system(size: 11))
                                         .foregroundStyle(isPreviewing ? Color.white : Color.green)
                                 } else if isPreviewing {
-                                    Text(L("Preview", "预览"))
+                                    Text(String(localized: "Preview"))
                                         .font(.system(size: 9.5, weight: .bold))
                                         .padding(.horizontal, 5)
                                         .padding(.vertical, 1.5)
@@ -143,7 +143,7 @@ extension ControlsCanvas {
                             draftPreset = appliedPreset
                         }
                     } label: {
-                        Label(L("Reset", "恢复当前"), systemImage: "arrow.counterclockwise")
+                        Label(String(localized: "Reset"), systemImage: "arrow.counterclockwise")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(hasPendingAllocationChanges ? Color.primary : Color.secondary.opacity(0.45))
                             .padding(.horizontal, 10)
@@ -158,7 +158,7 @@ extension ControlsCanvas {
 
                     Spacer()
 
-                    Button(L("Apply Allocation", "应用分配")) {
+                    Button(String(localized: "Apply Allocation")) {
                         let watts = sortedPorts.map { Int(allocationValues[$0.index] ?? 0) }
                         store.applyAllocation(watts)
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.84)) {
@@ -186,7 +186,7 @@ extension ControlsCanvas {
                         Image(systemName: "exclamationmark.circle")
                             .font(.caption2)
                             .foregroundStyle(KCStyle.accent)
-                        Text(L("Previewing \(draftModeLabel) — click \"Apply Allocation\" to send to charger, or Reset to revert.", "正在预览「\(draftModeLabel)」——点击「应用分配」下发到小电拼，或点「恢复当前」撤销。"))
+                        Text(String(localized: "Previewing \(draftModeLabel) — click \"Apply Allocation\" to send to charger, or Reset to revert."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -237,7 +237,7 @@ extension ControlsCanvas {
                             ), in: 0...port.power)
                             .tint(tint)
 
-                            Text(value == 0 ? L("Off", "关") : "\(Int(value)) W")
+                            Text(value == 0 ? String(localized: "Off") : "\(Int(value)) W")
                                 .font(.callout.weight(.semibold))
                                 .monospacedDigit()
                                 .foregroundStyle(value == 0 ? .tertiary : .primary)

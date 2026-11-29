@@ -43,16 +43,15 @@ public struct KCWidgetStoreView: View {
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("Widget Store", "组件商店"))
+                Text(String(localized: "Widget Store", bundle: .module))
                     .font(.headline)
-                Text(L("\(layout.items.filter(\.enabled).count) of \(layout.items.count) on your board · drag to reorder",
-                       "已添加 \(layout.items.filter(\.enabled).count) / \(layout.items.count) · 拖动排序"))
+                Text(String(localized: "\(layout.items.filter(\.enabled).count) of \(layout.items.count) on your board · drag to reorder", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             Spacer()
             if let onDone {
-                Button(L("Done", "完成"), action: onDone)
+                Button(String(localized: "Done", bundle: .module), action: onDone)
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -93,7 +92,7 @@ public struct KCWidgetStoreView: View {
                         .background(Capsule().fill(Color.primary.opacity(0.07)))
                 }
                 .buttonStyle(.plain)
-                .help(L("Toggle 1×1 / 2×1", "切换 1×1 / 2×1"))
+                .help(String(localized: "Toggle 1×1 / 2×1", bundle: .module))
             }
 
             Button { layout.toggle(item.module) } label: {
@@ -103,7 +102,7 @@ public struct KCWidgetStoreView: View {
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(.plain)
-            .help(item.enabled ? L("Remove from board", "从面板移除") : L("Add to board", "添加到面板"))
+            .help(item.enabled ? String(localized: "Remove from board", bundle: .module) : String(localized: "Add to board", bundle: .module))
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
@@ -112,12 +111,12 @@ public struct KCWidgetStoreView: View {
     private var footer: some View {
         HStack {
             Button(role: .destructive) { layout.reset() } label: {
-                Label(L("Reset Layout", "恢复默认"), systemImage: "arrow.counterclockwise")
+                Label(String(localized: "Reset Layout", bundle: .module), systemImage: "arrow.counterclockwise")
             }
             .buttonStyle(.borderless)
             Spacer()
             Toggle(isOn: $isEditingBoard) {
-                Label(L("Edit on Board", "在面板上编辑"), systemImage: "square.grid.2x2")
+                Label(String(localized: "Edit on Board", bundle: .module), systemImage: "square.grid.2x2")
             }
             .toggleStyle(.button)
         }

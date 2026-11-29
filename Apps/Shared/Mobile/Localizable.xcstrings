@@ -159,6 +159,7 @@
       }
     },
     "%lld W · %lld charging · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {

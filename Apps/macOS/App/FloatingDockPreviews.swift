@@ -236,7 +236,7 @@ private struct DockOptionB: View {
                     Text(currentStrategy.localizedName)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text(L("Active", "当前"))
+                    Text(String(localized: "Active"))
                         .font(.system(size: 9.5, weight: .semibold))
                         .foregroundStyle(KCStyle.accent)
                         .padding(.horizontal, 5)
@@ -257,7 +257,7 @@ private struct DockOptionB: View {
             .buttonStyle(.plain)
             .popover(isPresented: $showPicker, arrowEdge: .top) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(L("Charging Mode", "切换充电模式"))
+                    Text(String(localized: "Charging Mode"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 6)
@@ -287,7 +287,7 @@ private struct DockOptionB: View {
                                                 .font(.callout.weight(isActive ? .semibold : .medium))
                                                 .foregroundStyle(.primary)
                                             if strategy.needsConfirmation {
-                                                Text(L("Reconnects", "断电重连"))
+                                                Text(String(localized: "Reconnects"))
                                                     .font(.system(size: 9, weight: .medium))
                                                     .foregroundStyle(KCStyle.caution)
                                                     .padding(.horizontal, 5)
@@ -317,14 +317,14 @@ private struct DockOptionB: View {
 
                             if isPending {
                                 HStack(spacing: 8) {
-                                    Text(L("Ports will briefly reconnect.", "切换将短暂断电重连。"))
+                                    Text(String(localized: "Ports will briefly reconnect."))
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                     Spacer()
-                                    Button(L("Cancel", "取消")) { pendingConfirm = nil }
+                                    Button(String(localized: "Cancel")) { pendingConfirm = nil }
                                         .buttonStyle(.bordered)
                                         .controlSize(.mini)
-                                    Button(L("Switch", "确认")) {
+                                    Button(String(localized: "Switch")) {
                                         store.setStrategy(strategy)
                                         pendingConfirm = nil
                                         showPicker = false
@@ -496,7 +496,7 @@ private struct DockThermalChip: View {
                 )
             }
             .buttonStyle(.plain)
-            .help(L("Click to toggle thermal policy", "点击切换温控优先策略"))
+            .help(String(localized: "Click to toggle thermal policy"))
         }
     }
 }
@@ -511,7 +511,7 @@ private struct DockConfirmPopover: View {
             HStack(spacing: 7) {
                 Image(systemName: strategy.symbol)
                     .foregroundStyle(KCStyle.accent)
-                Text(L("Switch to \(strategy.localizedName)?", "切换到「\(strategy.localizedName)」？"))
+                Text(String(localized: "Switch to \(strategy.localizedName)?"))
                     .font(.callout.weight(.semibold))
             }
             Text(strategy.localizedSummary)
@@ -520,10 +520,10 @@ private struct DockConfirmPopover: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
-                Button(L("Cancel", "取消"), action: onCancel)
+                Button(String(localized: "Cancel"), action: onCancel)
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                Button(L("Switch Mode", "确认切换"), action: onConfirm)
+                Button(String(localized: "Switch Mode"), action: onConfirm)
                     .buttonStyle(.borderedProminent)
                     .tint(KCStyle.accent)
                     .controlSize(.small)

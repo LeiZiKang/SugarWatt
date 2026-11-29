@@ -12,8 +12,8 @@ public enum KCPowerGaugeStyle: String, CaseIterable, Identifiable, Sendable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .speedometer: return L("Speedometer", "速度表")
-        case .tachometer: return L("Tachometer", "转速表")
+        case .speedometer: return String(localized: "Speedometer", bundle: .module)
+        case .tachometer: return String(localized: "Tachometer", bundle: .module)
         }
     }
 

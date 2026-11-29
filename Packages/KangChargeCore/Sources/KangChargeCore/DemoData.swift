@@ -5,7 +5,6 @@ public enum KCDemo {
     public static let basePower: [Int: Double] = [1: 4.8, 2: 61.4, 3: 18.2, 4: 0, 5: 6.1]
 
     public static func snapshot(date: Date = Date()) -> ChargerSnapshot {
-        let zh = Locale.kcPrefersChinese
         let ports = [
             PortSnapshot(index: 1, name: "A", connector: "A", maxPower: 60, enabled: true, power: 4.8, voltage: 5.0, current: 0.96, protocolName: "Apple 2.4A", deviceName: "AirPods Pro", temperature: "cool", sessionChargeMwh: 2_400),
             PortSnapshot(index: 2, name: "C1", connector: "C", maxPower: 140, enabled: true, power: 61.4, voltage: 20.0, current: 3.07, protocolName: "PD Fixed 20V", deviceName: "MacBook Pro", temperature: "moderate", sessionChargeMwh: 41_800),
@@ -21,8 +20,8 @@ public enum KCDemo {
             )
         }
         return ChargerSnapshot(
-            deviceName: zh ? "书桌小电拼" : "Desk Charger",
-            modelName: zh ? "小电拼 Mirror" : "CoCan Mirror",
+            deviceName: String(localized: "Desk Charger", bundle: .module),
+            modelName: String(localized: "CoCan Mirror", bundle: .module),
             maxPower: 160,
             ports: ports,
             temperatureMode: 0,

@@ -14,16 +14,13 @@ public struct EnergyEquivalentsCard: View {
         self.totalWattHours = totalWattHours
     }
 
-    private var zh: Bool { Locale.kcPrefersChinese }
 
     public var body: some View {
         let items = EnergyEquivalentsCatalog.equivalents(forTotalWattHours: totalWattHours, limit: 3, page: page)
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(zh
-                         ? "累计 \(KCFormat.energy(wattHours: totalWattHours)) 相当于"
-                         : "\(KCFormat.energy(wattHours: totalWattHours)) in real life")
+                    Text(String(localized: "\(KCFormat.energy(wattHours: totalWattHours)) in real life", bundle: .module))
                         .font(.headline)
                     Spacer()
                     Button {
@@ -31,7 +28,7 @@ public struct EnergyEquivalentsCard: View {
                             page += 1
                         }
                     } label: {
-                        Label(zh ? "换一组" : "Shuffle", systemImage: "shuffle")
+                        Label(String(localized: "Shuffle", bundle: .module), systemImage: "shuffle")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 8)

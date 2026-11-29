@@ -119,7 +119,8 @@ public enum AppMetadataStore {
             "Desktop-density Live Power card with a live load chart (Y/X axes on wide cards, hover readout) and a Charging / Session / Today stat strip.",
             "Under the hood: one shared widget board for Mac and iPhone, Swift 6 strict concurrency, and a single unified Xcode project.",
             "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere.",
-            "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move."
+            "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move.",
+            "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English."
           ],
           "highlightsZh": [
             "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
@@ -129,7 +130,8 @@ public enum AppMetadataStore {
             "桌面级实时功率卡片：实时负载曲线（宽卡片显示坐标轴，悬停读数）以及「充电中 / 本次 / 今日」数据条。",
             "底层升级：Mac 与 iPhone 共用同一套组件看板，全面启用 Swift 6 严格并发，并合并为单一 Xcode 工程。",
             "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。",
-            "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。"
+            "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。",
+            "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。"
           ]
         },
         {

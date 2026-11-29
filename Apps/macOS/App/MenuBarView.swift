@@ -25,22 +25,22 @@ struct MenuBarPanel: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("SugarWatt")
                         .font(.headline)
-                    Text(L("Not connected yet", "尚未连接充电器"))
+                    Text(String(localized: "Not connected yet"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            Text(L("Open the main window and paste your CANDYSIGN MCP address to get started.", "打开主窗口并粘贴 CANDYSIGN 的 MCP 地址即可开始。"))
+            Text(String(localized: "Open the main window and paste your CANDYSIGN MCP address to get started."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack {
-                Button(L("Set Up", "开始设置")) {
+                Button(String(localized: "Set Up")) {
                     openMainWindow()
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
                 Spacer()
-                Button(L("Quit", "退出")) { NSApp.terminate(nil) }
+                Button(String(localized: "Quit")) { NSApp.terminate(nil) }
                     .controlSize(.small)
             }
         }
@@ -59,10 +59,7 @@ struct MenuBarPanel: View {
                             .font(.headline)
                             .lineLimit(1)
                     }
-                    Text(L(
-                        "\(store.snapshot?.chargingCount ?? 0) charging · Today \(KCFormat.energy(wattHours: store.energySummary.todayWattHours))",
-                        "\(store.snapshot?.chargingCount ?? 0) 口充电中 · 今日 \(KCFormat.energy(wattHours: store.energySummary.todayWattHours))"
-                    ))
+                    Text(String(localized: "\(store.snapshot?.chargingCount ?? 0) charging · Today \(KCFormat.energy(wattHours: store.energySummary.todayWattHours))"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -108,7 +105,7 @@ struct MenuBarPanel: View {
                             ), style: .control(scale: 0.88))
                             .disabled(store.busy.contains("port-\(port.index)"))
                         } else {
-                            Button(L("Idle", "空闲")) {
+                            Button(String(localized: "Idle")) {
                                 store.setPort(port.index, on: true)
                             }
                             .font(.caption2.weight(.medium))
@@ -149,7 +146,7 @@ struct MenuBarPanel: View {
 
             // Footer actions
             HStack(spacing: 8) {
-                Button(L("Open SugarWatt", "打开主窗口")) {
+                Button(String(localized: "Open SugarWatt")) {
                     openMainWindow()
                 }
                 .buttonStyle(.borderedProminent)
@@ -167,7 +164,7 @@ struct MenuBarPanel: View {
                         .frame(width: 24, height: 24)
                 }
                 .buttonStyle(.plain)
-                .help(L("Refresh", "刷新"))
+                .help(String(localized: "Refresh"))
 
                 Button {
                     NSApp.terminate(nil)
@@ -178,7 +175,7 @@ struct MenuBarPanel: View {
                         .frame(width: 24, height: 24)
                 }
                 .buttonStyle(.plain)
-                .help(L("Quit SugarWatt", "退出 SugarWatt"))
+                .help(String(localized: "Quit SugarWatt"))
             }
 
             if let toast = store.toast {
@@ -216,22 +213,22 @@ struct SettingsView: View {
     var body: some View {
         TabView {
             generalTab
-                .tabItem { Label(L("General", "通用"), systemImage: "gearshape") }
+                .tabItem { Label(String(localized: "General"), systemImage: "gearshape") }
 
             connectionTab
-                .tabItem { Label(L("Connection", "连接"), systemImage: "bolt.horizontal") }
+                .tabItem { Label(String(localized: "Connection"), systemImage: "bolt.horizontal") }
 
             aboutTab
-                .tabItem { Label(L("About", "关于"), systemImage: "info.circle") }
+                .tabItem { Label(String(localized: "About"), systemImage: "info.circle") }
         }
         .frame(width: 480, height: 440)
         .sheet(isPresented: $showChangelog) {
             VStack(spacing: 0) {
                 HStack {
-                    Text(L("What's New", "更新日志"))
+                    Text(String(localized: "What's New"))
                         .font(.headline)
                     Spacer()
-                    Button(L("Done", "完成")) { showChangelog = false }
+                    Button(String(localized: "Done")) { showChangelog = false }
                         .keyboardShortcut(.cancelAction)
                 }
                 .padding(.horizontal, 16)
@@ -245,24 +242,20 @@ struct SettingsView: View {
 
     private var generalTab: some View {
         Form {
-            Section(L("App Presence", "显示方式")) {
-                Toggle(L("Keep in Dock", "在 Dock 栏常驻"), isOn: $visibility.showInDock)
+            Section(String(localized: "App Presence")) {
+                Toggle(String(localized: "Keep in Dock"), isOn: $visibility.showInDock)
                     .disabled(!visibility.showInMenuBar)
-                Toggle(L("Show in Menu Bar", "在菜单栏显示"), isOn: $visibility.showInMenuBar)
+                Toggle(String(localized: "Show in Menu Bar"), isOn: $visibility.showInMenuBar)
                     .disabled(!visibility.showInDock)
                 Toggle(isOn: $visibility.showFloatingPill) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Floating power pill", "屏幕悬浮胶囊"))
-                        Text(L("Shows watts and the current mode at the top of the screen. Click it to open SugarWatt, drag to move.",
-                               "在屏幕顶部显示功率与当前模式，点击打开 SugarWatt，拖动可移动位置。"))
+                        Text(String(localized: "Floating power pill"))
+                        Text(String(localized: "Shows watts and the current mode at the top of the screen. Click it to open SugarWatt, drag to move."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
-                Text(L(
-                    "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background.",
-                    "Dock 与菜单栏至少保留一项，防止无法找回窗口。关闭主窗口后程序会在后台继续记录用电量。"
-                ))
+                Text(String(localized: "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
@@ -270,15 +263,15 @@ struct SettingsView: View {
             Section {
                 KCPowerGaugeStylePicker { _ in WidgetCenter.shared.reloadAllTimelines() }
             } header: {
-                Text(L("Power Gauge Style", "功率仪表盘样式"))
+                Text(String(localized: "Power Gauge Style"))
             } footer: {
-                Text(L("Used on the Overview and in desktop widgets.", "用于总览页和桌面小组件。"))
+                Text(String(localized: "Used on the Overview and in desktop widgets."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Section(L("Daily Energy History", "每日用电量记录")) {
-                Toggle(L("Sync daily energy via iCloud", "通过 iCloud 同步每日用电量"), isOn: Binding(
+            Section(String(localized: "Daily Energy History")) {
+                Toggle(String(localized: "Sync daily energy via iCloud"), isOn: Binding(
                     get: { iCloudSync },
                     set: { newValue in
                         iCloudSync = newValue
@@ -290,38 +283,35 @@ struct SettingsView: View {
                     }
                 ))
                 if !EnergyLedger.shared.isCloudAvailable {
-                    Text(L(
-                        "Local-only in this unsigned/personal build. Signed builds with iCloud KVS enabled sync automatically with SugarWatt for iOS.",
-                        "当前本地构建仅保存在本机。开启 iCloud KVS 签名的构建会自动与 iOS 版同步热力图数据。"
-                    ))
+                    Text(String(localized: "Local-only in this unsigned/personal build. Signed builds with iCloud KVS enabled sync automatically with SugarWatt for iOS."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 }
-                Button(L("Clear Energy History…", "清除历史用电记录…"), role: .destructive) {
+                Button(String(localized: "Clear Energy History…"), role: .destructive) {
                     confirmResetEnergy = true
                 }
             }
         }
         .formStyle(.grouped)
-        .confirmationDialog(L("Clear daily energy history?", "清除所有每日用电量记录？"), isPresented: $confirmResetEnergy) {
-            Button(L("Clear History", "确认清除"), role: .destructive) { store.resetEnergyHistory() }
-            Button(L("Cancel", "取消"), role: .cancel) {}
+        .confirmationDialog(String(localized: "Clear daily energy history?"), isPresented: $confirmResetEnergy) {
+            Button(String(localized: "Clear History"), role: .destructive) { store.resetEnergyHistory() }
+            Button(String(localized: "Cancel"), role: .cancel) {}
         }
     }
 
     private var connectionTab: some View {
         Form {
-            Section(L("Charger MCP Endpoint", "充电器 MCP 地址")) {
-                ConnectionForm(submitTitle: L("Save & Reconnect", "保存并重连"))
+            Section(String(localized: "Charger MCP Endpoint")) {
+                ConnectionForm(submitTitle: String(localized: "Save & Reconnect"))
             }
 
             Section {
                 HStack {
-                    Text(L("Stored locally on this Mac only.", "地址仅保存在本机，不上传任何第三方服务器。"))
+                    Text(String(localized: "Stored locally on this Mac only."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button(L("Disconnect…", "断开连接…"), role: .destructive) {
+                    Button(String(localized: "Disconnect…"), role: .destructive) {
                         confirmDisconnect = true
                     }
                     .disabled(!store.isConfigured)
@@ -329,33 +319,33 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .confirmationDialog(L("Disconnect this charger?", "断开充电器连接？"), isPresented: $confirmDisconnect) {
-            Button(L("Disconnect & Clear", "断开并清除"), role: .destructive) { store.disconnect() }
-            Button(L("Cancel", "取消"), role: .cancel) {}
+        .confirmationDialog(String(localized: "Disconnect this charger?"), isPresented: $confirmDisconnect) {
+            Button(String(localized: "Disconnect & Clear"), role: .destructive) { store.disconnect() }
+            Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(L("Removes the saved MCP URL and cached readings from this Mac.", "将删除本机保存的 MCP 地址与缓存数据。"))
+            Text(String(localized: "Removes the saved MCP URL and cached readings from this Mac."))
         }
     }
 
     private var aboutTab: some View {
         Form {
-            Section(L("Version & Release Notes", "版本与更新日志")) {
-                LabeledContent(L("Current Version", "当前版本"), value: AppMetadataStore.formattedAppVersion(fallback: updater.currentVersion))
+            Section(String(localized: "Version & Release Notes")) {
+                LabeledContent(String(localized: "Current Version"), value: AppMetadataStore.formattedAppVersion(fallback: updater.currentVersion))
 
                 HStack {
                     Button {
                         showChangelog = true
                     } label: {
-                        Label(L("What's New…", "查看更新日志…"), systemImage: "sparkles")
+                        Label(String(localized: "What's New…"), systemImage: "sparkles")
                     }
                     Spacer()
                 }
 
                 #if !APP_STORE
-                Toggle(L("Automatically check for updates", "自动检查更新"), isOn: $updater.autoCheckEnabled)
+                Toggle(String(localized: "Automatically check for updates"), isOn: $updater.autoCheckEnabled)
 
                 HStack {
-                    Button(L("Check Now", "立即检查")) {
+                    Button(String(localized: "Check Now")) {
                         Task { await updater.checkNow(silent: false) }
                     }
                     .disabled(updater.status == .checking)
@@ -368,14 +358,14 @@ struct SettingsView: View {
                     case .checking:
                         ProgressView().controlSize(.small)
                     case .upToDate:
-                        Label(L("Up to date", "已是最新版本"), systemImage: "checkmark.circle.fill")
+                        Label(String(localized: "Up to date"), systemImage: "checkmark.circle.fill")
                             .font(.caption)
                             .foregroundStyle(KCStyle.charging)
                     case .available(let version, let url, _):
-                        Link(L("Download v\(version)", "下载 v\(version)"), destination: url)
+                        Link(String(localized: "Download v\(version)"), destination: url)
                             .font(.caption.weight(.semibold))
                     case .failed:
-                        Text(L("Couldn't reach GitHub", "无法检查更新"))
+                        Text(String(localized: "Couldn't reach GitHub"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -389,9 +379,9 @@ struct SettingsView: View {
                         Label(link.localizedTitle, systemImage: link.symbol)
                     }
                 }
-                LabeledContent(L("License", "开源协议"), value: AppMetadataStore.current.license)
+                LabeledContent(String(localized: "License"), value: AppMetadataStore.current.license)
             } header: {
-                Text(L("Open Source", "开源信息"))
+                Text(String(localized: "Open Source"))
             } footer: {
                 Text(AppMetadataStore.current.localizedDisclaimer)
                     .font(.caption)

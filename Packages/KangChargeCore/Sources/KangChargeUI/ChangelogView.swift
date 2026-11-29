@@ -5,7 +5,6 @@ import KangChargeCore
 public struct ChangelogView: View {
     public let platform: AppPlatform
     @State private var releases: [AppChangelogRelease]
-    private var zh: Bool { Locale.kcPrefersChinese }
 
     public init(platform: AppPlatform) {
         self.platform = platform
@@ -79,7 +78,7 @@ public struct ChangelogView: View {
                     Spacer()
                     Link(destination: AppMetadataStore.current.releasesURL) {
                         Label(
-                            zh ? "在 GitHub 查看完整发布历史" : "View full release history on GitHub",
+                            String(localized: "View full release history on GitHub", bundle: .module),
                             systemImage: "arrow.up.right.square"
                         )
                         .font(.caption.weight(.medium))
@@ -90,7 +89,7 @@ public struct ChangelogView: View {
             }
             .padding(16)
         }
-        .navigationTitle(zh ? "更新日志" : "What's New")
+        .navigationTitle(String(localized: "What's New", bundle: .module))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

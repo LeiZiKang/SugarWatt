@@ -30,7 +30,7 @@ public struct KCSmallPowerWidget: View {
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.secondary)
                     }
-                    Text(L("of \(Int(snapshot.maxPower))W", "共 \(Int(snapshot.maxPower))W"))
+                    Text(String(localized: "of \(Int(snapshot.maxPower))W", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
@@ -45,7 +45,7 @@ public struct KCSmallPowerWidget: View {
                 }
             }
             HStack {
-                Text(L("\(snapshot.chargingCount) charging", "\(snapshot.chargingCount) 口充电"))
+                Text(String(localized: "\(snapshot.chargingCount) charging", bundle: .module))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 4)
                 KCWidgetStatus(entry: entry)
@@ -81,7 +81,7 @@ public struct KCMediumPowerWidget: View {
                                 .widgetAccentable()
                             Text("W").font(.caption2).foregroundStyle(.secondary)
                         }
-                        Text(L("\(snapshot.chargingCount) charging", "\(snapshot.chargingCount) 口充电"))
+                        Text(String(localized: "\(snapshot.chargingCount) charging", bundle: .module))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -115,7 +115,7 @@ public struct KCMediumPowerWidget: View {
                             animated: false
                         )
                         Spacer(minLength: 2)
-                        Text(port.isCharging ? "\(KCFormat.watts(port.power))W" : (port.enabled ? "—" : L("Off", "关")))
+                        Text(port.isCharging ? "\(KCFormat.watts(port.power))W" : (port.enabled ? "—" : String(localized: "Off", bundle: .module)))
                             .font(.caption2.weight(.medium))
                             .monospacedDigit()
                             .foregroundStyle(port.isCharging ? .primary : .tertiary)
@@ -170,8 +170,7 @@ public struct KCLargePowerWidget<Refresh: View, PortAccessory: View>: View {
                             .widgetAccentable()
                         Text("W").font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     }
-                    Text(L("\(snapshot.chargingCount) charging · Today \(KCFormat.energy(wattHours: entry.energySummary.todayWattHours))",
-                           "\(snapshot.chargingCount) 口充电 · 今日 \(KCFormat.energy(wattHours: entry.energySummary.todayWattHours))"))
+                    Text(String(localized: "\(snapshot.chargingCount) charging · Today \(KCFormat.energy(wattHours: entry.energySummary.todayWattHours))", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()

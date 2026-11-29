@@ -32,7 +32,7 @@ struct OverviewBody: View {
             // Editorial page title
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Overview", "总览"))
+                    Text(String(localized: "Overview"))
                         .font(.system(size: 26, weight: .bold))
                     Text(overviewSubtitle)
                         .font(.caption)
@@ -59,10 +59,7 @@ struct OverviewBody: View {
                                         .font(.system(size: 20, weight: .regular, design: .rounded))
                                         .foregroundStyle(.secondary)
                                 }
-                                Text(L(
-                                    "\(KCFormat.watts(max(store.maxPower - store.totalPower, 0))) W headroom free",
-                                    "剩余可用余量 \(KCFormat.watts(max(store.maxPower - store.totalPower, 0))) W"
-                                ))
+                                Text(String(localized: "\(KCFormat.watts(max(store.maxPower - store.totalPower, 0))) W headroom free"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
@@ -70,9 +67,9 @@ struct OverviewBody: View {
                         }
 
                         HStack(spacing: 22) {
-                            EditorialStat(label: L("Charging", "充电中"), value: "\(store.snapshot?.chargingCount ?? 0) of \(store.facts.ports.count)")
-                            EditorialStat(label: L("Session", "本次累计"), value: store.sessionEnergyMwh > 0 ? KCFormat.energy(mWh: store.sessionEnergyMwh) : "—")
-                            EditorialStat(label: L("Today", "今日用电"), value: KCFormat.energy(wattHours: store.energySummary.todayWattHours))
+                            EditorialStat(label: String(localized: "Charging"), value: "\(store.snapshot?.chargingCount ?? 0) of \(store.facts.ports.count)")
+                            EditorialStat(label: String(localized: "Session"), value: store.sessionEnergyMwh > 0 ? KCFormat.energy(mWh: store.sessionEnergyMwh) : "—")
+                            EditorialStat(label: String(localized: "Today"), value: KCFormat.energy(wattHours: store.energySummary.todayWattHours))
                         }
                     }
                     .frame(width: 316, alignment: .leading)
@@ -104,15 +101,15 @@ struct OverviewBody: View {
                 // Daily Energy Heatmap integrated cleanly on canvas
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(L("Daily Energy", "每日用电量"))
+                        Text(String(localized: "Daily Energy"))
                             .font(.title3.weight(.semibold))
                         Spacer()
                         if EnergyLedger.shared.isCloudAvailable && AppConfig.iCloudEnergySyncEnabled {
-                            Label(L("Synced via iCloud", "iCloud 同步"), systemImage: "icloud")
+                            Label(String(localized: "Synced via iCloud"), systemImage: "icloud")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         } else {
-                            Text(L("Last 46 weeks", "近 46 周"))
+                            Text(String(localized: "Last 46 weeks"))
                                 .font(.caption)
                                 .foregroundStyle(.tertiary)
                         }
@@ -143,10 +140,10 @@ struct OverviewBody: View {
     private var portsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(L("Ports", "端口"))
+                Text(String(localized: "Ports"))
                     .font(.title3.weight(.semibold))
                 Spacer()
-                Text(L("Select a port for PD & cable telemetry", "点按任意端口查看 PD 协议与线材详情"))
+                Text(String(localized: "Select a port for PD & cable telemetry"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -170,7 +167,7 @@ struct OverviewBody: View {
         var parts = [store.facts.localizedName]
         if let version = store.info?.appVersion { parts.append("Firmware \(version)") }
         if let updated = store.lastUpdated {
-            parts.append(L("Updated \(updated.formatted(date: .omitted, time: .shortened))", "更新于 \(updated.formatted(date: .omitted, time: .shortened))"))
+            parts.append(String(localized: "Updated \(updated.formatted(date: .omitted, time: .shortened))"))
         }
         return parts.joined(separator: " · ")
     }
@@ -179,12 +176,12 @@ struct OverviewBody: View {
     private var liveChart: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(L("Live Load", "实时曲线"))
+                Text(String(localized: "Live Load"))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                 Spacer()
                 if let peak = store.totalHistory.map(\.watts).max(), peak > 0 {
-                    Text(L("Peak \(KCFormat.watts(peak)) W", "峰值 \(KCFormat.watts(peak)) W"))
+                    Text(String(localized: "Peak \(KCFormat.watts(peak)) W"))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
@@ -226,7 +223,7 @@ struct OverviewBody: View {
                 }
                 .frame(height: 138)
             } else {
-                Text(L("Collecting live readings…", "正在采集数据…"))
+                Text(String(localized: "Collecting live readings…"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity)

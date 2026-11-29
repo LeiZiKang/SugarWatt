@@ -286,16 +286,14 @@ final class ChargerStore: ObservableObject {
             let mask = on ? status.statusBitmask | (1 << (index - 1)) : status.statusBitmask & ~(1 << (index - 1))
             self.status = ChargingStatus(statusBitmask: mask)
         }
-        let zh = Locale.kcPrefersChinese
-        let msg = zh ? "\(name) 口已\(on ? "开启" : "关闭")" : "\(name) turned \(on ? "on" : "off")"
+        let msg = on ? String(localized: "\(name) turned on") : String(localized: "\(name) turned off")
         run("port-\(index)", success: msg) { api in
             try await api.setPorts([index], on: on)
         }
     }
 
     func setStrategy(_ strategy: ChargingStrategy) {
-        let zh = Locale.kcPrefersChinese
-        let msg = zh ? "已切换到 \(strategy.localizedName)" : "Mode set to \(strategy.localizedName)"
+        let msg = String(localized: "Mode set to \(strategy.localizedName)")
         if isDemo { lastStrategy = strategy; show(msg, isError: false); return }
         run("strategy", success: msg) { api in
             try await api.setStrategy(strategy)
@@ -306,8 +304,7 @@ final class ChargerStore: ObservableObject {
     func setTemperature(_ mode: TemperatureMode) {
         let previous = temperatureMode
         temperatureMode = mode
-        let zh = Locale.kcPrefersChinese
-        let msg = zh ? "温控：\(mode.localizedName)" : "Thermal: \(mode.localizedName)"
+        let msg = String(localized: "Thermal: \(mode.localizedName)")
         run("temperature", success: msg) { api in
             do { try await api.setTemperatureMode(mode) } catch {
                 await MainActor.run { self.temperatureMode = previous }
@@ -318,39 +315,34 @@ final class ChargerStore: ObservableObject {
 
     func setDisplayLevel(_ level: DisplayLevel) {
         display?.level = level.rawValue
-        let zh = Locale.kcPrefersChinese
-        run("display-level", success: zh ? "亮度：\(level.localizedName)" : "Brightness: \(level.localizedName)") { api in
+        run("display-level", success: String(localized: "Brightness: \(level.localizedName)")) { api in
             try await api.setDisplayLevel(level)
         }
     }
 
     func setStatusDisplayMode(_ mode: StatusDisplayMode) {
         display?.displayMode = mode.rawValue
-        let zh = Locale.kcPrefersChinese
-        run("display-mode", success: zh ? "屏显：\(mode.localizedName)" : "Display: \(mode.localizedName)") { api in
+        run("display-mode", success: String(localized: "Display: \(mode.localizedName)")) { api in
             try await api.setStatusDisplayMode(mode)
         }
     }
 
     func setIdleDisplay(_ idle: IdleDisplay) {
         display?.idleDisplay = idle.rawValue
-        let zh = Locale.kcPrefersChinese
-        run("idle-display", success: zh ? "待机动画：\(idle.localizedName)" : "Idle screen: \(idle.localizedName)") { api in
+        run("idle-display", success: String(localized: "Idle screen: \(idle.localizedName)")) { api in
             try await api.setIdleDisplay(idle)
         }
     }
 
     func setHourlyChime(_ enabled: Bool) {
         display?.hourlyChime = enabled
-        let zh = Locale.kcPrefersChinese
-        run("hourly-chime", success: zh ? "整点报时已\(enabled ? "开启" : "关闭")" : "Hourly chime \(enabled ? "on" : "off")") { api in
+        run("hourly-chime", success: enabled ? String(localized: "Hourly chime on") : String(localized: "Hourly chime off")) { api in
             try await api.setHourlyChime(enabled)
         }
     }
 
     func applyAllocation(_ watts: [Int]) {
-        let zh = Locale.kcPrefersChinese
-        run("allocation", success: zh ? "临时功率分配已生效" : "Power allocation applied") { api in
+        run("allocation", success: String(localized: "Power allocation applied")) { api in
             try await api.setPowerAllocation(watts)
         }
     }

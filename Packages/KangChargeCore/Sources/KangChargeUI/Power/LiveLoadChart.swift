@@ -75,7 +75,7 @@ public struct LiveLoadChart: View {
         VStack(alignment: .leading, spacing: 6) {
             // Header row: switches smoothly to exact hovered coordinates when pointing
             HStack(spacing: 8) {
-                Text(L("Live Load", "实时曲线"))
+                Text(String(localized: "Live Load", bundle: .module))
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.tertiary)
 
@@ -100,7 +100,7 @@ public struct LiveLoadChart: View {
                     )
                     .transition(.opacity)
                 } else if peakWatts > 0 {
-                    Text(L("Peak \(KCFormat.watts(peakWatts)) W", "峰值 \(KCFormat.watts(peakWatts)) W"))
+                    Text(String(localized: "Peak \(KCFormat.watts(peakWatts)) W", bundle: .module))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                         .monospacedDigit()
@@ -112,7 +112,7 @@ public struct LiveLoadChart: View {
                 chartBody
                     .frame(height: effectiveShowAxes ? max(height, 108) : height)
             } else {
-                Text(L("Collecting live readings…", "正在采集数据…"))
+                Text(String(localized: "Collecting live readings…", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity)

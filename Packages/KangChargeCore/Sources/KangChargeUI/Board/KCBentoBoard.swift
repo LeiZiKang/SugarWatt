@@ -77,7 +77,7 @@ public struct KCWidgetTile: View {
                     .shadow(color: .black.opacity(0.22), radius: 3, y: 1)
                 }
                 .buttonStyle(.plain)
-                .help(L("Remove widget", "移除组件"))
+                .help(String(localized: "Remove widget", bundle: .module))
                 .offset(x: -7, y: -7)
 
                 if descriptor.supportsResize(on: platform) {

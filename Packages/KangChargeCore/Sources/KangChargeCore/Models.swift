@@ -348,13 +348,12 @@ public enum ChargingStrategy: Int, CaseIterable, Codable, Identifiable, Sendable
     public var id: Int { rawValue }
 
     public var localizedName: String {
-        let zh = Locale.kcPrefersChinese
         switch self {
-        case .fast: return zh ? "自由流" : "Smart"
-        case .slow: return zh ? "睡眠充" : "Sleep"
-        case .usbA: return zh ? "小家电" : "Small Appliance"
-        case .highPerformance: return zh ? "无线损" : "Performance"
-        case .singlePort: return zh ? "独享 C1" : "C1 Only"
+        case .fast: return String(localized: "Smart", bundle: .module)
+        case .slow: return String(localized: "Sleep", bundle: .module)
+        case .usbA: return String(localized: "Small Appliance", bundle: .module)
+        case .highPerformance: return String(localized: "Performance", bundle: .module)
+        case .singlePort: return String(localized: "C1 Only", bundle: .module)
         }
     }
 
@@ -366,18 +365,17 @@ public enum ChargingStrategy: Int, CaseIterable, Codable, Identifiable, Sendable
     }
 
     public var localizedSummary: String {
-        let zh = Locale.kcPrefersChinese
         switch self {
         case .fast:
-            return zh ? "多设备按需定供，不断连、无分配，日常首选。" : "Power follows each device dynamically. Best for everyday use."
+            return String(localized: "Power follows each device dynamically. Best for everyday use.", bundle: .module)
         case .slow:
-            return zh ? "每个端口温和输出，安静低温，适合夜间。" : "Gentle output on every port. Cool and quiet overnight."
+            return String(localized: "Gentle output on every port. Cool and quiet overnight.", bundle: .module)
         case .usbA:
-            return zh ? "C4 模拟 USB-A 兼容小风扇、台灯，切换将断电重连。" : "C4 behaves like a USB-A port for low-draw accessories. Ports reconnect when switching."
+            return String(localized: "C4 behaves like a USB-A port for low-draw accessories. Ports reconnect when switching.", bundle: .module)
         case .highPerformance:
-            return zh ? "最大化充电效率，适合紧急补电。" : "Maximum charging efficiency for a quick top-up."
+            return String(localized: "Maximum charging efficiency for a quick top-up.", bundle: .module)
         case .singlePort:
-            return zh ? "仅 C1 输出最高 140 W，其他端口会被关闭。" : "Only C1 delivers power, up to 140 W. Other ports turn off."
+            return String(localized: "Only C1 delivers power, up to 140 W. Other ports turn off.", bundle: .module)
         }
     }
 
@@ -401,15 +399,13 @@ public enum TemperatureMode: Int, CaseIterable, Identifiable, Sendable {
     public var id: Int { rawValue }
 
     public var localizedName: String {
-        let zh = Locale.kcPrefersChinese
-        return self == .power ? (zh ? "功率优先" : "Power First") : (zh ? "温度优先" : "Cool First")
+        return self == .power ? (String(localized: "Power First", bundle: .module)) : (String(localized: "Cool First", bundle: .module))
     }
 
     public var localizedDetail: String {
-        let zh = Locale.kcPrefersChinese
         return self == .power
-            ? (zh ? "允许更高温度，换取更强输出" : "Higher thermal ceiling for sustained full power.")
-            : (zh ? "主动温控，保持机身凉爽" : "Proactive thermal throttling to keep the charger cool.")
+            ? (String(localized: "Higher thermal ceiling for sustained full power.", bundle: .module))
+            : (String(localized: "Proactive thermal throttling to keep the charger cool.", bundle: .module))
     }
 
     public var symbol: String { self == .power ? "flame.fill" : "snowflake" }
@@ -468,11 +464,10 @@ public enum IdleDisplay: String, CaseIterable, Identifiable, Sendable {
 
 public enum PortTemperature {
     public static func localizedLabel(_ raw: String?) -> String? {
-        let zh = Locale.kcPrefersChinese
         switch raw?.lowercased() {
-        case "cool": return zh ? "凉爽" : "Cool"
-        case "moderate": return zh ? "温和" : "Warm"
-        case "warm": return zh ? "偏热" : "Hot"
+        case "cool": return String(localized: "Cool", bundle: .module)
+        case "moderate": return String(localized: "Warm", bundle: .module)
+        case "warm": return String(localized: "Hot", bundle: .module)
         case .some(let other) where !other.isEmpty: return other
         default: return nil
         }

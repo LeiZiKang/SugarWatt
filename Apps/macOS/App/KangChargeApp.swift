@@ -19,7 +19,7 @@ struct KangChargeApp: App {
         .windowToolbarStyle(.unified)
         .commands {
             CommandGroup(after: .toolbar) {
-                Button(L("Refresh", "刷新")) {
+                Button(String(localized: "Refresh")) {
                     Task { await store.refreshAll() }
                 }
                 .keyboardShortcut("r")
@@ -35,10 +35,6 @@ struct KangChargeApp: App {
     }
 }
 
-/// Concise bilingual helper (English-first, automatic Simplified Chinese).
-func L(_ en: String, _ zh: String) -> String {
-    Locale.kcPrefersChinese ? zh : en
-}
 
 struct MainRootView: View {
     @EnvironmentObject private var store: ChargerStore

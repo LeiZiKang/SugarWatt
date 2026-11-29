@@ -27,8 +27,8 @@ public struct StatusDot: View {
 
     private var label: String {
         switch state {
-        case .online: return L("Live via MCP", "MCP 在线")
-        case .connecting: return L("Connecting…", "连接中…")
+        case .online: return String(localized: "Live via MCP", bundle: .module)
+        case .connecting: return String(localized: "Connecting…", bundle: .module)
         case .offline(let msg): return msg
         }
     }
@@ -80,10 +80,10 @@ public struct UpdateBanner: View {
         HStack(spacing: 10) {
             Image(systemName: "arrow.down.circle.fill")
                 .foregroundStyle(KCStyle.accent)
-            Text(L("SugarWatt \(version) is available.", "发现新版本 SugarWatt \(version)。"))
+            Text(String(localized: "SugarWatt \(version) is available.", bundle: .module))
                 .font(.callout.weight(.medium))
             Spacer()
-            Link(L("Download", "前往下载"), destination: url)
+            Link(String(localized: "Download", bundle: .module), destination: url)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
         }

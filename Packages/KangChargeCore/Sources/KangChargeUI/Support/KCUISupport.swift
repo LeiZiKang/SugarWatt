@@ -1,9 +1,9 @@
 import SwiftUI
 import KangChargeCore
 
-/// Package-internal bilingual helper (English-first, automatic Simplified Chinese).
-/// Kept `internal` so it never clashes with the apps' own global `L(_:_:)`.
-func L(_ en: String, _ zh: String) -> String {
+/// Picks between two runtime values that carry their own English / Chinese text (registry
+/// descriptors, remote JSON). Fixed UI text belongs in the String Catalog instead.
+func localizedPick(_ en: String, _ zh: String) -> String {
     Locale.kcPrefersChinese ? zh : en
 }
 

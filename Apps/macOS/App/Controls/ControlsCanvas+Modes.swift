@@ -36,7 +36,7 @@ extension ControlsCanvas {
                     Image(systemName: strategy.symbol)
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(accent)
-                    Text(L("Switch to \(strategy.localizedName)?", "切换到「\(strategy.localizedName)」？"))
+                    Text(String(localized: "Switch to \(strategy.localizedName)?"))
                         .font(.headline)
                 }
                 Text(strategy.localizedSummary)
@@ -45,11 +45,11 @@ extension ControlsCanvas {
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Spacer()
-                    Button(L("Cancel", "取消")) {
+                    Button(String(localized: "Cancel")) {
                         confirmingStrategy = nil
                     }
                     .controlSize(.small)
-                    Button(L("Switch Mode", "确认切换")) {
+                    Button(String(localized: "Switch Mode")) {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
                             store.setStrategy(strategy)
                         }
@@ -86,7 +86,7 @@ extension ControlsCanvas {
                 .background(tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("Thermal Policy", "温控策略"))
+                Text(String(localized: "Thermal Policy"))
                     .font(.callout.weight(.semibold))
                 Text(activeMode.localizedDetail)
                     .font(.caption)

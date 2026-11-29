@@ -44,13 +44,12 @@ public struct EnergyHeatmapView: View {
 
     private var heatmapCells: [CalendarHeatmapCell] {
         let maxWh = scaleMaxWh
-        let zh = Locale.kcPrefersChinese
         return summary.days.enumerated().map { idx, day in
             let eq = day.wattHours >= 2
                 ? EnergyEquivalentsCatalog.equivalents(forTotalWattHours: day.wattHours, limit: 1, page: idx).first
                 : nil
             let eqText = eq.map { item in
-                zh ? "≈ \(item.formattedAmount) \(item.title)" : "≈ \(item.formattedAmount) \(item.title)"
+                String(localized: "≈ \(item.formattedAmount) \(item.title)", bundle: .module)
             }
             return CalendarHeatmapCell(
                 id: day.id,
@@ -98,21 +97,19 @@ public struct EnergyHeatmapView: View {
                     .monospacedDigit()
                     .foregroundStyle(.primary)
             } else {
-                let zh = Locale.kcPrefersChinese
-                Text(zh ? "今日 \(KCFormat.energy(wattHours: summary.todayWattHours))" : "Today \(KCFormat.energy(wattHours: summary.todayWattHours))")
+                Text(String(localized: "Today \(KCFormat.energy(wattHours: summary.todayWattHours))", bundle: .module))
                     .font(.caption.weight(.semibold))
                     .monospacedDigit()
                 Text("·")
                     .foregroundStyle(.tertiary)
-                Text(zh ? "近 7 天 \(KCFormat.energy(wattHours: summary.last7DaysWattHours))" : "7d \(KCFormat.energy(wattHours: summary.last7DaysWattHours))")
+                Text(String(localized: "7d \(KCFormat.energy(wattHours: summary.last7DaysWattHours))", bundle: .module))
                     .font(.caption)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
             if summary.activeDays > 0 {
-                let zh = Locale.kcPrefersChinese
-                Text(zh ? "\(summary.activeDays) 天活跃" : "\(summary.activeDays) active days")
+                Text(String(localized: "\(summary.activeDays) active days", bundle: .module))
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -122,13 +119,12 @@ public struct EnergyHeatmapView: View {
 
     private var legendRow: some View {
         HStack(spacing: 4) {
-            let zh = Locale.kcPrefersChinese
-            Text(zh ? "合计 \(KCFormat.energy(wattHours: summary.totalWattHours))" : "Total \(KCFormat.energy(wattHours: summary.totalWattHours))")
+            Text(String(localized: "Total \(KCFormat.energy(wattHours: summary.totalWattHours))", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
             Spacer()
-            Text(zh ? "少" : "Less")
+            Text(String(localized: "Less", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
             ForEach(0..<5, id: \.self) { level in
@@ -136,7 +132,7 @@ public struct EnergyHeatmapView: View {
                     .fill(KCStyle.heatmapColor(level: level, tint: tint, colorScheme: colorScheme))
                     .frame(width: 9, height: 9)
             }
-            Text(zh ? "多" : "More")
+            Text(String(localized: "More", bundle: .module))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }

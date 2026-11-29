@@ -12,18 +12,18 @@ struct EnergyCalendarCanvas: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(L("Daily Energy", "每日用电量"))
+                    Text(String(localized: "Daily Energy"))
                         .font(.system(size: 28, weight: .bold))
-                    Text(L("Hardware-metered charging energy accumulated per day.", "基于硬件会话电量精确累加的每日用电日历。"))
+                    Text(String(localized: "Hardware-metered charging energy accumulated per day."))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
 
                 HStack(spacing: 32) {
-                    EditorialHeroMetric(label: L("Today", "今日"), value: KCFormat.energy(wattHours: store.energySummary.todayWattHours), highlight: true)
-                    EditorialHeroMetric(label: L("Last 7 Days", "近 7 天"), value: KCFormat.energy(wattHours: store.energySummary.last7DaysWattHours))
-                    EditorialHeroMetric(label: L("Peak Day", "单日峰值"), value: KCFormat.energy(wattHours: store.energySummary.peakWattHours))
-                    EditorialHeroMetric(label: L("Active Streak", "连续天数"), value: L("\(store.energySummary.currentStreak) days", "\(store.energySummary.currentStreak) 天"))
+                    EditorialHeroMetric(label: String(localized: "Today"), value: KCFormat.energy(wattHours: store.energySummary.todayWattHours), highlight: true)
+                    EditorialHeroMetric(label: String(localized: "Last 7 Days"), value: KCFormat.energy(wattHours: store.energySummary.last7DaysWattHours))
+                    EditorialHeroMetric(label: String(localized: "Peak Day"), value: KCFormat.energy(wattHours: store.energySummary.peakWattHours))
+                    EditorialHeroMetric(label: String(localized: "Active Streak"), value: String(localized: "\(store.energySummary.currentStreak) days"))
                     Spacer()
                 }
 
@@ -62,8 +62,8 @@ struct EnergyCalendarCanvas: View {
                         .foregroundStyle(.secondary)
                     Text(
                         EnergyLedger.shared.isCloudAvailable && AppConfig.iCloudEnergySyncEnabled
-                            ? L("Daily totals stay synced across your Mac and iPhone through your private iCloud Key-Value Store.", "每日电量通过你的私有 iCloud 自动在 Mac 与 iPhone 间合并同步。")
-                            : L("Stored locally on this Mac. Enable iCloud Sync in signed builds to share this heatmap with iPhone.", "数据保存在本机。开启 iCloud 签名构建后可与 iPhone 同步热力图。")
+                            ? String(localized: "Daily totals stay synced across your Mac and iPhone through your private iCloud Key-Value Store.")
+                            : String(localized: "Stored locally on this Mac. Enable iCloud Sync in signed builds to share this heatmap with iPhone.")
                     )
                     .font(.caption)
                     .foregroundStyle(.secondary)

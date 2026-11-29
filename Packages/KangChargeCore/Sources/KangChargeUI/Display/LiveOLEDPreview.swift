@@ -90,7 +90,7 @@ public struct LiveOLEDPreview: View {
             .animation(.easeInOut(duration: 0.22), value: idle)
 
             if showsCaption {
-                Text(L("OLED Preview", "屏幕亮度预览"))
+                Text(String(localized: "OLED Preview", bundle: .module))
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.tertiary)
             }

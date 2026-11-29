@@ -17,18 +17,18 @@ public extension ChargingStrategy {
     /// Short spec descriptor shown as a badge (not a name).
     func specBadge(budget: Double) -> String {
         switch self {
-        case .fast: return L("Dynamic", "动态分配")
-        case .slow: return L("Quiet · Cool", "静音低温")
-        case .usbA: return L("C4 · USB-A", "C4 模拟 USB-A")
-        case .highPerformance: return L("Max \(Int(budget))W", "满载 \(Int(budget))W")
-        case .singlePort: return L("C1 140W Solo", "C1 独享")
+        case .fast: return String(localized: "Dynamic", bundle: .module)
+        case .slow: return String(localized: "Quiet · Cool", bundle: .module)
+        case .usbA: return String(localized: "C4 · USB-A", bundle: .module)
+        case .highPerformance: return String(localized: "Max \(Int(budget))W", bundle: .module)
+        case .singlePort: return String(localized: "C1 140W Solo", bundle: .module)
         }
     }
 
     var warningHint: String? {
         switch self {
-        case .usbA: return L("Ports reconnect briefly", "切换时端口会短时重连")
-        case .singlePort: return L("Turns off other ports", "会关闭除 C1 外所有端口")
+        case .usbA: return String(localized: "Ports reconnect briefly", bundle: .module)
+        case .singlePort: return String(localized: "Turns off other ports", bundle: .module)
         default: return nil
         }
     }

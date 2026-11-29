@@ -11,24 +11,23 @@ public enum MCPError: LocalizedError, Sendable {
     case decoding(String)
 
     public var errorDescription: String? {
-        let zh = Locale.kcPrefersChinese
         switch self {
         case .badURL:
-            return zh ? "MCP 服务器地址无效" : "That MCP server address doesn't look right."
+            return String(localized: "That MCP server address doesn't look right.", bundle: .module)
         case .notConfigured:
-            return zh ? "还没有设置 MCP 地址，请打开 Kang Charge 完成连接" : "Open Kang Charge to connect your charger."
+            return String(localized: "Open Kang Charge to connect your charger.", bundle: .module)
         case .timeout:
-            return zh ? "请求超时，充电器没有及时响应" : "The charger didn't respond in time."
+            return String(localized: "The charger didn't respond in time.", bundle: .module)
         case .disconnected:
-            return zh ? "与 MCP 服务器的连接已断开" : "Lost the connection to the charger."
+            return String(localized: "Lost the connection to the charger.", bundle: .module)
         case .http(let code):
-            return zh ? "服务器返回 HTTP \(code)" : "The server returned HTTP \(code)."
+            return String(localized: "The server returned HTTP \(code).", bundle: .module)
         case .server(let message):
-            return zh ? "服务器错误：\(message)" : "Server error: \(message)"
+            return String(localized: "Server error: \(message)", bundle: .module)
         case .tool(let message):
-            return zh ? "设备返回错误：\(message)" : "The charger reported an error: \(message)"
+            return String(localized: "The charger reported an error: \(message)", bundle: .module)
         case .decoding(let what):
-            return zh ? "无法解析返回数据（\(what)）" : "Couldn't read the charger's response (\(what))."
+            return String(localized: "Couldn't read the charger's response (\(what)).", bundle: .module)
         }
     }
 }

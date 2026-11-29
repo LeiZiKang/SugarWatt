@@ -141,7 +141,7 @@ struct PreviewUtilityDock: View {
 
     private func utilityHoverTip(for target: UtilityHoverTarget) -> some View {
         HStack(spacing: 6) {
-            Text(target == .refresh ? L("Refresh", "刷新") : L("Settings", "设置"))
+            Text(target == .refresh ? String(localized: "Refresh") : String(localized: "Settings"))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
             Text(target == .refresh ? "⌘R" : "⌘,")
