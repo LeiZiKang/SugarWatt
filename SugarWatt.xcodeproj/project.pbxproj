@@ -15,7 +15,7 @@
 		53E68DB6BCFFC31F3713C057 /* KangChargeUI in Frameworks */ = {isa = PBXBuildFile; productRef = C18100C4431F3D59580E9913 /* KangChargeUI */; };
 		543E97B7F3A1085A224B7179 /* KangChargeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2401F0ED2BAA283FC15AAA18 /* KangChargeCore */; };
 		5FE3CCBB63D4335DDE332E96 /* KangChargeCore in Frameworks */ = {isa = PBXBuildFile; productRef = B07BA18FC823386CD9FD5052 /* KangChargeCore */; };
-		5FEA09E948E1BB6AF0269BD2 /* KangChargeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 278F24810CDAE70EC1EE711D /* KangChargeWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5FEA09E948E1BB6AF0269BD2 /* SugarWatt.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 278F24810CDAE70EC1EE711D /* SugarWatt.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6526F723441D369FCEA044DF /* KangChargeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BA2A69B9B3D6DCB3E2E3066 /* KangChargeWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6726CAA803BFAFFAB0B881FF /* KangChargeWidgetUI in Frameworks */ = {isa = PBXBuildFile; productRef = 71F37DCC705E9B89A524207D /* KangChargeWidgetUI */; };
 		7B52A3A87C1F0BE75F71A798 /* KangChargeWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4B5160CB817EEDD68BBFFA1 /* KangChargeWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -25,7 +25,7 @@
 		C53A7EA1832ABD56BF1D979D /* KangChargeCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1AE9D56E50420E7F04963B4 /* KangChargeCore */; };
 		E0CBA7B5B360CDC566B272F2 /* KangChargeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 28C70FEE12F85E10CFFC71C0 /* KangChargeUI */; };
 		E238397283D17B8101FA35E4 /* KangChargeWidgetUI in Frameworks */ = {isa = PBXBuildFile; productRef = A8F80E25DB95CA494D284A48 /* KangChargeWidgetUI */; };
-		E63BF2B1D7ECD31C26CF7C9A /* KangChargeiOSWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C51D76BD8297C43CDF96F425 /* KangChargeiOSWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E63BF2B1D7ECD31C26CF7C9A /* KangChargeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C51D76BD8297C43CDF96F425 /* KangChargeWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E9E1F5E998D39878F8BFB88A /* KangChargeUI in Frameworks */ = {isa = PBXBuildFile; productRef = D4C542E071EA89D3EEA69D54 /* KangChargeUI */; };
 /* End PBXBuildFile section */
 
@@ -67,7 +67,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				E63BF2B1D7ECD31C26CF7C9A /* KangChargeiOSWidget.appex in Embed Foundation Extensions */,
+				E63BF2B1D7ECD31C26CF7C9A /* KangChargeWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -100,7 +100,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				5FEA09E948E1BB6AF0269BD2 /* KangChargeWatch.app in Embed Watch Content */,
+				5FEA09E948E1BB6AF0269BD2 /* SugarWatt.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -109,52 +109,52 @@
 
 /* Begin PBXFileReference section */
 		0BA2A69B9B3D6DCB3E2E3066 /* KangChargeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KangChargeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		278F24810CDAE70EC1EE711D /* KangChargeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KangChargeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3238010FF7E9C66EA70B6A02 /* KangCharge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KangCharge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		278F24810CDAE70EC1EE711D /* SugarWatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SugarWatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3238010FF7E9C66EA70B6A02 /* SugarWatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SugarWatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		36BF650B2EBF437228B91064 /* KangChargeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KangChargeCore; path = Packages/KangChargeCore; sourceTree = SOURCE_ROOT; };
 		47640E9E1DCEAEB28EDD79A3 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
-		754137447D23ACD1B41F79B2 /* KangChargeiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KangChargeiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C51D76BD8297C43CDF96F425 /* KangChargeiOSWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KangChargeiOSWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		754137447D23ACD1B41F79B2 /* SugarWatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SugarWatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C51D76BD8297C43CDF96F425 /* KangChargeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KangChargeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F4B5160CB817EEDD68BBFFA1 /* KangChargeWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KangChargeWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		33950B6BD13EBED666BF5238 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		33950B6BD13EBED666BF5238 /* Exceptions for "Widget" folder in "KangChargeWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = D7B92EA0CF064C63D1B07FE9 /* KangChargeWidget */;
 		};
-		7957EB26F30404A86C22923E /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		7957EB26F30404A86C22923E /* Exceptions for "App" folder in "KangChargeiOS" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = E0E42248474264792C8431E0 /* KangChargeiOS */;
 		};
-		A453938FA8B07F4BD4AFEB81 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		A453938FA8B07F4BD4AFEB81 /* Exceptions for "Widget" folder in "KangChargeiOSWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = 73599C920ED0544C743DAA0C /* KangChargeiOSWidget */;
 		};
-		DD6538463AD356B1CF3BE430 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		DD6538463AD356B1CF3BE430 /* Exceptions for "Widget" folder in "KangChargeWatchWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = 1B68F577EC0EE203C743B3AF /* KangChargeWatchWidget */;
 		};
-		EB9D7C765B0666A9657F4938 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		EB9D7C765B0666A9657F4938 /* Exceptions for "App" folder in "KangCharge" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
 			target = 76E133AF6328C702006ECEC3 /* KangCharge */;
 		};
-		F726D09D311D79B53FBC7EC4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		F726D09D311D79B53FBC7EC4 /* Exceptions for "App" folder in "KangChargeWatch" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -167,98 +167,58 @@
 		12339DAC48001265742B167B /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				7957EB26F30404A86C22923E /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				7957EB26F30404A86C22923E /* Exceptions for "App" folder in "KangChargeiOS" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
 		21419D56C7E9066B9BEC3ABD /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				EB9D7C765B0666A9657F4938 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				EB9D7C765B0666A9657F4938 /* Exceptions for "App" folder in "KangCharge" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
 		243358C2A50EE53CAF3B0DF4 /* Widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A453938FA8B07F4BD4AFEB81 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				A453938FA8B07F4BD4AFEB81 /* Exceptions for "Widget" folder in "KangChargeiOSWidget" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = Widget;
 			path = Widget;
 			sourceTree = "<group>";
 		};
 		2DC8950D048ACB25E704C98A /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				F726D09D311D79B53FBC7EC4 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				F726D09D311D79B53FBC7EC4 /* Exceptions for "App" folder in "KangChargeWatch" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
 		5693BCB2C7E8EDC505F3DC2E /* Widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				DD6538463AD356B1CF3BE430 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				DD6538463AD356B1CF3BE430 /* Exceptions for "Widget" folder in "KangChargeWatchWidget" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = Widget;
 			path = Widget;
 			sourceTree = "<group>";
 		};
 		7AAD8DFE5C4F1FCBDB686DF5 /* Mobile */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = Mobile;
 			path = Mobile;
 			sourceTree = "<group>";
 		};
 		8D121F68E7D8A3F65F40D774 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = Shared;
 			path = Shared;
 			sourceTree = "<group>";
 		};
 		D9F6AC683C9F6DF450ABCE27 /* Widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				33950B6BD13EBED666BF5238 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				33950B6BD13EBED666BF5238 /* Exceptions for "Widget" folder in "KangChargeWidget" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			name = Widget;
 			path = Widget;
 			sourceTree = "<group>";
 		};
@@ -402,10 +362,10 @@
 		EE2798DCE4FB04BF19921A71 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3238010FF7E9C66EA70B6A02 /* KangCharge.app */,
-				754137447D23ACD1B41F79B2 /* KangChargeiOS.app */,
-				C51D76BD8297C43CDF96F425 /* KangChargeiOSWidget.appex */,
-				278F24810CDAE70EC1EE711D /* KangChargeWatch.app */,
+				3238010FF7E9C66EA70B6A02 /* SugarWatt.app */,
+				754137447D23ACD1B41F79B2 /* SugarWatt.app */,
+				C51D76BD8297C43CDF96F425 /* KangChargeWidget.appex */,
+				278F24810CDAE70EC1EE711D /* SugarWatt.app */,
 				F4B5160CB817EEDD68BBFFA1 /* KangChargeWatchWidget.appex */,
 				0BA2A69B9B3D6DCB3E2E3066 /* KangChargeWidget.appex */,
 			);
@@ -428,8 +388,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7AAD8DFE5C4F1FCBDB686DF5 /* Mobile */,
 				5693BCB2C7E8EDC505F3DC2E /* Widget */,
+				7AAD8DFE5C4F1FCBDB686DF5 /* Mobile */,
 			);
 			name = KangChargeWatchWidget;
 			packageProductDependencies = (
@@ -453,8 +413,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7AAD8DFE5C4F1FCBDB686DF5 /* Mobile */,
 				243358C2A50EE53CAF3B0DF4 /* Widget */,
+				7AAD8DFE5C4F1FCBDB686DF5 /* Mobile */,
 			);
 			name = KangChargeiOSWidget;
 			packageProductDependencies = (
@@ -463,7 +423,7 @@
 				A8F80E25DB95CA494D284A48 /* KangChargeWidgetUI */,
 			);
 			productName = KangChargeiOSWidget;
-			productReference = C51D76BD8297C43CDF96F425 /* KangChargeiOSWidget.appex */;
+			productReference = C51D76BD8297C43CDF96F425 /* KangChargeWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		76E133AF6328C702006ECEC3 /* KangCharge */ = {
@@ -491,7 +451,7 @@
 				01B7074DBF91FC5FD9E57DA1 /* KangChargeWidgetUI */,
 			);
 			productName = KangCharge;
-			productReference = 3238010FF7E9C66EA70B6A02 /* KangCharge.app */;
+			productReference = 3238010FF7E9C66EA70B6A02 /* SugarWatt.app */;
 			productType = "com.apple.product-type.application";
 		};
 		AA3BF28F9E439120991A4555 /* KangChargeWatch */ = {
@@ -518,7 +478,7 @@
 				28C70FEE12F85E10CFFC71C0 /* KangChargeUI */,
 			);
 			productName = KangChargeWatch;
-			productReference = 278F24810CDAE70EC1EE711D /* KangChargeWatch.app */;
+			productReference = 278F24810CDAE70EC1EE711D /* SugarWatt.app */;
 			productType = "com.apple.product-type.application";
 		};
 		D7B92EA0CF064C63D1B07FE9 /* KangChargeWidget */ = {
@@ -574,7 +534,7 @@
 				AEDEAB15E37787735BE2A9CE /* KangChargeWidgetUI */,
 			);
 			productName = KangChargeiOS;
-			productReference = 754137447D23ACD1B41F79B2 /* KangChargeiOS.app */;
+			productReference = 754137447D23ACD1B41F79B2 /* SugarWatt.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
