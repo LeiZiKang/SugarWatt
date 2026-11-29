@@ -77,7 +77,16 @@ public struct KCWidgetTileContent: View {
 
     // MARK: - 1×1 widgets
 
+    @ViewBuilder
     private var powerRing: some View {
+        if platform == .mac {
+            macPowerCard
+        } else {
+            phonePowerRing
+        }
+    }
+
+    private var phonePowerRing: some View {
         VStack(alignment: .leading, spacing: 8) {
             tileHeader(L("Power", "功率"), symbol: "bolt.fill", tint: KCStyle.accent) {
                 Circle()
@@ -104,6 +113,96 @@ public struct KCWidgetTileContent: View {
             Text(L("\(snapshot.chargingCount) of \(snapshot.ports.count) ports charging", "\(snapshot.chargingCount) / \(snapshot.ports.count) 口充电中"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    /// Desktop-density Power instrument tile for macOS Bento:
+    /// large budget ring + live wattage + peak-labeled sparkline + 3-stat telemetry strip.
+    private var macPowerCard: some View {
+        let sessionMwh = snapshot.ports.compactMap(\.sessionChargeMwh).reduce(0, +)
+        let historyWatts = Array(snapshot.history.suffix(60).map(\.watts))
+        let peakWatts = historyWatts.max() ?? 0
+        let headroom = max(snapshot.maxPower - snapshot.totalPower, 0)
+
+        return VStack(alignment: .leading, spacing: 14) {
+            tileHeader(L("Live Power", "实时功率"), symbol: "bolt.fill", tint: KCStyle.accent) {
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(data.isOnline ? KCStyle.charging : .secondary)
+                        .frame(width: 6, height: 6)
+                    Text(data.isOnline ? L("Live", "在线") : L("Offline", "离线"))
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(data.isOnline ? KCStyle.charging : .secondary)
+                }
+            }
+
+            // Hero ring + large desktop wattage readout
+            HStack(alignment: .center, spacing: 16) {
+                ring(size: 74, lineWidth: 6.5, showsBudget: true)
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(KCFormat.watts(snapshot.totalPower))
+                            .font(.system(size: 38, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                            .minimumScaleFactor(0.75)
+                            .lineLimit(1)
+                            .contentTransition(.numericText(value: snapshot.totalPower))
+                        Text("W")
+                            .font(.callout.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
+                    Text(L("\(KCFormat.watts(headroom)) W headroom free", "剩余可用余量 \(KCFormat.watts(headroom)) W"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+            }
+
+            // Live load trend curve (fills the desktop vertical height with real telemetry)
+            if historyWatts.count >= 2 {
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(L("Live Load", "实时曲线"))
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.tertiary)
+                        Spacer()
+                        if peakWatts > 0 {
+                            Text(L("Peak \(KCFormat.watts(peakWatts)) W", "峰值 \(KCFormat.watts(peakWatts)) W"))
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                                .monospacedDigit()
+                        }
+                    }
+                    Sparkline(values: historyWatts, color: KCStyle.accent, lineWidth: 2)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: 54, maxHeight: 74)
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            Divider().opacity(0.45)
+
+            // Bottom telemetry strip
+            HStack(spacing: 0) {
+                EditorialStat(
+                    label: L("Charging", "充电中"),
+                    value: "\(snapshot.chargingCount) / \(snapshot.ports.count)"
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                EditorialStat(
+                    label: L("Session", "本次累计"),
+                    value: sessionMwh > 0 ? KCFormat.energy(mWh: sessionMwh) : "—"
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                EditorialStat(
+                    label: L("Today", "今日用电"),
+                    value: KCFormat.energy(wattHours: data.energySummary.todayWattHours)
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
