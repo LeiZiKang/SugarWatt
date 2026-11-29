@@ -1,0 +1,212 @@
+import SwiftUI
+import Charts
+import KangChargeCore
+
+/// Interactive live wattage curve with optional Y/X axes (for wide desktop tiles)
+/// and hover crosshair readout showing the exact timestamp and wattage under the pointer.
+public struct LiveLoadChart: View {
+    public let points: [PowerPoint]
+    public var color: Color
+    public var showAxes: Bool
+    public var height: CGFloat
+
+    @State private var hoveredPoint: PowerPoint?
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(
+        points: [PowerPoint],
+        color: Color = KCStyle.accent,
+        showAxes: Bool = true,
+        height: CGFloat = 116
+    ) {
+        self.points = points
+        self.color = color
+        self.showAxes = showAxes
+        self.height = height
+    }
+
+    private var peakWatts: Double {
+        points.map(\.watts).max() ?? 0
+    }
+
+    private var yUpperBound: Double {
+        let raw = max(peakWatts * 1.22, 20)
+        // Round up to a clean 10 W or 25 W step so axis labels look crisp
+        let step: Double = raw > 100 ? 25 : 10
+        return ceil(raw / step) * step
+    }
+
+    private func nearestPoint(to date: Date) -> PowerPoint? {
+        points.min(by: { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) })
+    }
+
+    private func formatTime(_ date: Date) -> String {
+        date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).second(.twoDigits))
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            // Header row: switches smoothly to exact hovered coordinates when pointing
+            HStack(spacing: 8) {
+                Text(L("Live Load", "实时曲线"))
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.tertiary)
+
+                Spacer()
+
+                if let hovered = hoveredPoint {
+                    HStack(spacing: 6) {
+                        Text(formatTime(hovered.date))
+                            .font(.system(size: 10.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                        Text("\(KCFormat.watts(hovered.watts)) W")
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(color)
+                    }
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(
+                        Capsule()
+                            .fill(color.opacity(colorScheme == .dark ? 0.16 : 0.10))
+                            .overlay(Capsule().strokeBorder(color.opacity(0.32), lineWidth: 0.75))
+                    )
+                    .transition(.opacity)
+                } else if peakWatts > 0 {
+                    Text(L("Peak \(KCFormat.watts(peakWatts)) W", "峰值 \(KCFormat.watts(peakWatts)) W"))
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .monospacedDigit()
+                }
+            }
+            .animation(.easeOut(duration: 0.12), value: hoveredPoint?.date)
+
+            if points.count >= 2 {
+                chartBody
+                    .frame(height: height)
+            } else {
+                Text(L("Collecting live readings…", "正在采集数据…"))
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: height)
+            }
+        }
+    }
+
+    private var chartBody: some View {
+        Chart {
+            ForEach(points, id: \.date) { point in
+                AreaMark(
+                    x: .value("Time", point.date),
+                    y: .value("Watts", point.watts)
+                )
+                .interpolationMethod(.catmullRom)
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [color.opacity(0.24), color.opacity(0.01)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+
+                LineMark(
+                    x: .value("Time", point.date),
+                    y: .value("Watts", point.watts)
+                )
+                .interpolationMethod(.catmullRom)
+                .foregroundStyle(color)
+                .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
+            }
+
+            if let hovered = hoveredPoint {
+                RuleMark(x: .value("Hovered", hovered.date))
+                    .foregroundStyle(color.opacity(0.45))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+
+                PointMark(
+                    x: .value("Hovered", hovered.date),
+                    y: .value("Watts", hovered.watts)
+                )
+                .symbolSize(46)
+                .foregroundStyle(color)
+
+                PointMark(
+                    x: .value("Hovered", hovered.date),
+                    y: .value("Watts", hovered.watts)
+                )
+                .symbolSize(16)
+                .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+            }
+        }
+        .chartYScale(domain: 0...yUpperBound)
+        .chartYAxis(showAxes ? .visible : .hidden)
+        .chartXAxis(showAxes ? .visible : .hidden)
+        .chartYAxis {
+            AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { value in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [3, 3]))
+                    .foregroundStyle(Color.primary.opacity(0.09))
+                AxisValueLabel {
+                    if let watts = value.as(Double.self) {
+                        Text("\(Int(watts)) W")
+                            .font(.system(size: 9.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+            }
+        }
+        .chartXAxis {
+            AxisMarks(values: .automatic(desiredCount: 4)) { value in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
+                    .foregroundStyle(Color.primary.opacity(0.05))
+                AxisValueLabel {
+                    if let date = value.as(Date.self) {
+                        Text(date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits)))
+                            .font(.system(size: 9.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+            }
+        }
+        .chartOverlay { proxy in
+            GeometryReader { geo in
+                #if !os(watchOS)
+                Rectangle()
+                    .fill(.clear)
+                    .contentShape(Rectangle())
+                    .onContinuousHover { phase in
+                        switch phase {
+                        case .active(let location):
+                            guard let plotFrame = proxy.plotFrame else { return }
+                            let origin = geo[plotFrame].origin
+                            let xInPlot = location.x - origin.x
+                            guard xInPlot >= 0, xInPlot <= geo[plotFrame].width,
+                                  let date: Date = proxy.value(atX: xInPlot) else {
+                                hoveredPoint = nil
+                                return
+                            }
+                            hoveredPoint = nearestPoint(to: date)
+                        case .ended:
+                            hoveredPoint = nil
+                        }
+                    }
+                #else
+                Color.clear
+                #endif
+            }
+        }
+    }
+}
+
+#Preview("LiveLoadChart · Wide with Axes") {
+    LiveLoadChart(points: Array(KCDemo.snapshot().history.suffix(60)), showAxes: true, height: 120)
+        .frame(width: 560)
+        .padding(24)
+        .preferredColorScheme(.dark)
+}
+
+#Preview("LiveLoadChart · Compact (No Axes)") {
+    LiveLoadChart(points: Array(KCDemo.snapshot().history.suffix(60)), showAxes: false, height: 70)
+        .frame(width: 280)
+        .padding(24)
+}

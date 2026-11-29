@@ -117,12 +117,12 @@ public struct KCWidgetTileContent: View {
     }
 
     /// Desktop-density Power instrument tile for macOS Bento:
-    /// large budget ring + live wattage + peak-labeled sparkline + 3-stat telemetry strip.
+    /// large budget ring + live wattage + interactive load chart (axes when wide, hover readout always) + 3-stat strip.
     private var macPowerCard: some View {
         let sessionMwh = snapshot.ports.compactMap(\.sessionChargeMwh).reduce(0, +)
-        let historyWatts = Array(snapshot.history.suffix(60).map(\.watts))
-        let peakWatts = historyWatts.max() ?? 0
+        let historyPoints = Array(snapshot.history.suffix(60))
         let headroom = max(snapshot.maxPower - snapshot.totalPower, 0)
+        let isWide = span == .wide
 
         return VStack(alignment: .leading, spacing: 14) {
             tileHeader(L("Live Power", "实时功率"), symbol: "bolt.fill", tint: KCStyle.accent) {
@@ -158,25 +158,14 @@ public struct KCWidgetTileContent: View {
                 }
             }
 
-            // Live load trend curve (fills the desktop vertical height with real telemetry)
-            if historyWatts.count >= 2 {
-                VStack(alignment: .leading, spacing: 5) {
-                    HStack {
-                        Text(L("Live Load", "实时曲线"))
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(.tertiary)
-                        Spacer()
-                        if peakWatts > 0 {
-                            Text(L("Peak \(KCFormat.watts(peakWatts)) W", "峰值 \(KCFormat.watts(peakWatts)) W"))
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
-                                .monospacedDigit()
-                        }
-                    }
-                    Sparkline(values: historyWatts, color: KCStyle.accent, lineWidth: 2)
-                        .frame(maxWidth: .infinity)
-                        .frame(minHeight: 54, maxHeight: 74)
-                }
+            // Live load trend curve — shows full Y/X axes when expanded to 2×1 wide, hover readout in all sizes
+            if historyPoints.count >= 2 {
+                LiveLoadChart(
+                    points: historyPoints,
+                    color: KCStyle.accent,
+                    showAxes: isWide,
+                    height: isWide ? 116 : 68
+                )
             }
 
             Spacer(minLength: 0)
@@ -280,18 +269,27 @@ public struct KCWidgetTileContent: View {
             }
 
             if snapshot.history.count >= 2 {
-                Chart(Array(snapshot.history.suffix(60)), id: \.date) { point in
-                    AreaMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(LinearGradient(colors: [KCStyle.accent.opacity(0.24), KCStyle.accent.opacity(0.01)], startPoint: .top, endPoint: .bottom))
-                    LineMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(KCStyle.accent)
-                        .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
+                if platform == .mac {
+                    LiveLoadChart(
+                        points: Array(snapshot.history.suffix(60)),
+                        color: KCStyle.accent,
+                        showAxes: true,
+                        height: 108
+                    )
+                } else {
+                    Chart(Array(snapshot.history.suffix(60)), id: \.date) { point in
+                        AreaMark(x: .value("Time", point.date), y: .value("Power", point.watts))
+                            .interpolationMethod(.catmullRom)
+                            .foregroundStyle(LinearGradient(colors: [KCStyle.accent.opacity(0.24), KCStyle.accent.opacity(0.01)], startPoint: .top, endPoint: .bottom))
+                        LineMark(x: .value("Time", point.date), y: .value("Power", point.watts))
+                            .interpolationMethod(.catmullRom)
+                            .foregroundStyle(KCStyle.accent)
+                            .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
+                    }
+                    .chartXAxis(.hidden)
+                    .chartYAxis(.hidden)
+                    .frame(height: 54)
                 }
-                .chartXAxis(.hidden)
-                .chartYAxis(.hidden)
-                .frame(height: platform == .mac ? 72 : 54)
             }
         }
     }
