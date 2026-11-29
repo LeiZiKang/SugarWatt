@@ -67,6 +67,7 @@
 		79305BC642BB854A0F0BBAEA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 56DA2B98A371572A0C85A5DE /* PrivacyInfo.xcprivacy */; };
 		7B52A3A87C1F0BE75F71A798 /* KangChargeWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F4B5160CB817EEDD68BBFFA1 /* KangChargeWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7E274798FBC6D7FF8DA44773 /* Previews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770343B056B6A649DF324036 /* Previews.swift */; };
+		7FE788240AFF512FB752BE40 /* HomeTabBarPrototype.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B12DB6A80641C2F226BF2FA /* HomeTabBarPrototype.swift */; };
 		80C418DC055D3D3880AB34E7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 56DA2B98A371572A0C85A5DE /* PrivacyInfo.xcprivacy */; };
 		8A2A8A2D01EE49822ABBCAFA /* KangChargeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2E431398D4C3A891F56204AA /* KangChargeUI */; };
 		8C45DED9E79D2C513CB1A72B /* KangChargeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 619D8CF108408F3632BCF791 /* KangChargeCore */; };
@@ -192,6 +193,7 @@
 		063E13BCA991F5E6A50B5E32 /* ChargerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargerStore.swift; sourceTree = "<group>"; };
 		0743AA2256B8A9EDF3DC93DD /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		091CEBE27BB321BA81155567 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0B12DB6A80641C2F226BF2FA /* HomeTabBarPrototype.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTabBarPrototype.swift; sourceTree = "<group>"; };
 		0BA2A69B9B3D6DCB3E2E3066 /* KangChargeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KangChargeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		15536F5F93BFD7389F87C196 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		17DBEED4C2FA02A3F3C6AB1E /* KangCharge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KangCharge.entitlements; sourceTree = "<group>"; };
@@ -470,6 +472,7 @@
 				90AD47E7E379684B8B616082 /* HomeDockPrototype.swift */,
 				8B98A04776E93E32599767FA /* HomeInteractionPreviews.swift */,
 				A20B508C810460D775FEE04A /* HomeLayout.swift */,
+				0B12DB6A80641C2F226BF2FA /* HomeTabBarPrototype.swift */,
 				820FC376B6292C44260BFE04 /* HomeView.swift */,
 				FC6C65FA93FDB810546FF66F /* HomeView+Hero.swift */,
 				21ECB32E2389451EF00BCACB /* Info.plist */,
@@ -930,6 +933,7 @@
 				D67B9311804D2BA0429F3A2A /* HomeDockPrototype.swift in Sources */,
 				737AE92922E1FD8AC433070D /* HomeInteractionPreviews.swift in Sources */,
 				F6AB4C5500347E50D79098E0 /* HomeLayout.swift in Sources */,
+				7FE788240AFF512FB752BE40 /* HomeTabBarPrototype.swift in Sources */,
 				7851C0E92459D01A7E2BE249 /* HomeView+Hero.swift in Sources */,
 				04BBDB1F9907A6FC9169ED7E /* HomeView.swift in Sources */,
 				DACDB1A42583F2A2FD3BD1F5 /* Intents.swift in Sources */,
