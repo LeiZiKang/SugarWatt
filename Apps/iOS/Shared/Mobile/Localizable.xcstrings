@@ -4,6 +4,39 @@
     "" : {
 
     },
+    "–" : {
+
+    },
+    "—" : {
+
+    },
+    "·" : {
+
+    },
+    "· Sample" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· 示例"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ License · Free on App Store" : {
+
+    },
     "%@ W" : {
       "localizations" : {
         "zh-Hans" : {
@@ -37,16 +70,6 @@
         }
       }
     },
-    "%@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
     "%@W" : {
 
     },
@@ -60,32 +83,12 @@
         }
       }
     },
-    "%lld W" : {
+    "%lld active ports · %lldW max" : {
       "localizations" : {
-        "zh-Hans" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W"
-          }
-        }
-      }
-    },
-    "%lld W · %lld charging" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W · %lld 个正在充电"
-          }
-        }
-      }
-    },
-    "%lld W · %lld charging · %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W · %lld 个端口充电中 · %@前"
+            "state" : "new",
+            "value" : "%1$lld active ports · %2$lldW max"
           }
         }
       }
@@ -120,21 +123,41 @@
         }
       }
     },
-    "%lld charging · Today %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld charging · Today %2$@"
-          }
-        }
-      }
-    },
     "%lld ports active" : {
 
     },
     "%lld samples" : {
 
+    },
+    "%lld W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W"
+          }
+        }
+      }
+    },
+    "%lld W · %lld charging" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W · %lld 个正在充电"
+          }
+        }
+      }
+    },
+    "%lld W · %lld charging · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W · %lld 个端口充电中 · %@前"
+          }
+        }
+      }
     },
     "%lld%%" : {
 
@@ -149,14 +172,40 @@
         }
       }
     },
-    "%lldW" : {
-
-    },
     "%lldd" : {
 
     },
     "%lldd streak" : {
 
+    },
+    "%lldW" : {
+
+    },
+    "≈ %@" : {
+
+    },
+    "≈ %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "≈ %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "≈ 8.7 iPhone 16 Pro charges" : {
+
+    },
+    "⚡︎ %@ W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡︎ %@ W"
+          }
+        }
+      }
     },
     "1×1" : {
 
@@ -167,19 +216,19 @@
     "2×1" : {
 
     },
-    "2×1 Full Width" : {
+    "2×1 Wide" : {
 
     },
     "7 Days" : {
 
     },
-    "7d %@" : {
-
-    },
     "7d · %@" : {
 
     },
-    "AWAKE" : {
+    "7d %@" : {
+
+    },
+    "148" : {
 
     },
     "About" : {
@@ -192,10 +241,10 @@
         }
       }
     },
-    "Add" : {
+    "Active" : {
 
     },
-    "Add Widget" : {
+    "Add" : {
 
     },
     "Add the Kang Charge widget to your Home Screen or Lock Screen to see power at a glance." : {
@@ -209,10 +258,10 @@
         }
       }
     },
-    "Add, resize (1×1 or 2×1), and drag widgets to compose your ideal SugarWatt screen — or long-press directly on any widget on the Home canvas to drag & rearrange." : {
+    "Add Widget" : {
 
     },
-    "All 5 Ports" : {
+    "Added" : {
 
     },
     "Apply" : {
@@ -225,10 +274,16 @@
         }
       }
     },
+    "Apply %@" : {
+
+    },
     "Auto-lock enabled" : {
 
     },
     "Automatically merges daily charging energy across your Mac and iPhone using your private iCloud Key-Value Store." : {
+
+    },
+    "AWAKE" : {
 
     },
     "C1" : {
@@ -240,6 +295,9 @@
           }
         }
       }
+    },
+    "C1 62% · C2 24% · C4 14%" : {
+
     },
     "C1 Only" : {
       "localizations" : {
@@ -295,9 +353,6 @@
     "Cached" : {
 
     },
-    "Calendar Heatmap" : {
-
-    },
     "Cancel" : {
       "localizations" : {
         "zh-Hans" : {
@@ -317,6 +372,9 @@
           }
         }
       }
+    },
+    "Charger" : {
+
     },
     "Charger Memory Log" : {
 
@@ -351,9 +409,6 @@
         }
       }
     },
-    "Charging Controls" : {
-
-    },
     "Charging Mode" : {
       "localizations" : {
         "zh-Hans" : {
@@ -363,9 +418,6 @@
           }
         }
       }
-    },
-    "Charging Rhythm" : {
-
     },
     "Charging will stop for the connected device." : {
       "extractionState" : "stale",
@@ -381,13 +433,13 @@
     "Charts ›" : {
 
     },
+    "Clear daily energy history?" : {
+
+    },
     "Clear Energy History" : {
 
     },
     "Clear History" : {
-
-    },
-    "Clear daily energy history?" : {
 
     },
     "Clipboard is empty." : {
@@ -472,7 +524,10 @@
         }
       }
     },
-    "Couldn't update port" : {
+    "Couldn't switch charging mode. Try again." : {
+
+    },
+    "Couldn't update charger" : {
 
     },
     "Couldn't update the port." : {
@@ -496,6 +551,9 @@
         }
       }
     },
+    "Crown Lab" : {
+
+    },
     "Current" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -507,16 +565,22 @@
         }
       }
     },
-    "Cut Power" : {
+    "Current Mode" : {
 
     },
-    "Cut power %@" : {
+    "Customize Your Charger Desk" : {
+
+    },
+    "Cut Power" : {
 
     },
     "Cut power to %@?" : {
 
     },
     "Daily Energy" : {
+
+    },
+    "Dashboard" : {
 
     },
     "Desk Charger" : {
@@ -539,6 +603,9 @@
           }
         }
       }
+    },
+    "Device & Settings" : {
+
     },
     "Device nickname" : {
       "localizations" : {
@@ -580,9 +647,6 @@
         }
       }
     },
-    "Edit Widgets" : {
-
-    },
     "Enable %@" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -594,19 +658,16 @@
         }
       }
     },
-    "Energy Equivalents" : {
-
-    },
     "Energy Insights & Charts" : {
-
-    },
-    "Energy by Port" : {
 
     },
     "Extracted MCP server URL automatically." : {
 
     },
     "Extracted MCP server URL from copied text." : {
+
+    },
+    "Fast" : {
 
     },
     "Fetches the latest readings from your charger." : {
@@ -646,6 +707,9 @@
     "Hardware-metered charging calendar" : {
 
     },
+    "High Performance" : {
+
+    },
     "Hot" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -656,6 +720,9 @@
           }
         }
       }
+    },
+    "iCloud" : {
+
     },
     "Idle" : {
       "localizations" : {
@@ -684,6 +751,9 @@
     "In the CANDYSIGN app, open your charger's MCP settings and tap Copy. Then tap Paste above — SugarWatt extracts the /sse URL for you." : {
 
     },
+    "Instant switch" : {
+
+    },
     "Kang Charge" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -709,9 +779,6 @@
     "Landscape Desk Dashboard" : {
 
     },
-    "Last 7 Days" : {
-
-    },
     "Live" : {
       "localizations" : {
         "zh-Hans" : {
@@ -721,9 +788,6 @@
           }
         }
       }
-    },
-    "Live Power & Curve" : {
-
     },
     "Live power and ports of your charger." : {
       "extractionState" : "stale",
@@ -749,7 +813,10 @@
         }
       }
     },
-    "Long-press any widget to drag & rearrange, tap + to add 1×1 or 2×1 widgets, or rotate sideways for StandBy Desk Dashboard." : {
+    "Long-press any widget to jiggle & rearrange, or rotate sideways for StandBy Desk Dashboard." : {
+
+    },
+    "Long-press any widget to jiggle, drag & rearrange, or open the Widget Store." : {
 
     },
     "Lost the connection to the charger." : {
@@ -763,29 +830,7 @@
         }
       }
     },
-    "MCP server URL" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MCP 服务器地址"
-          }
-        }
-      }
-    },
-    "MIT License" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIT 许可证"
-          }
-        }
-      }
-    },
-    "MIT License · Free on App Store" : {
+    "Low Draw" : {
 
     },
     "Max Power" : {
@@ -810,8 +855,30 @@
         }
       }
     },
+    "MCP server URL" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 服务器地址"
+          }
+        }
+      }
+    },
     "Minimalist power monitor and control center for your CANDYSIGN CoCan charger." : {
 
+    },
+    "MIT License" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIT 许可证"
+          }
+        }
+      }
     },
     "Mode" : {
       "localizations" : {
@@ -844,6 +911,9 @@
         }
       }
     },
+    "More Options & Settings" : {
+
+    },
     "Nickname (optional)" : {
       "localizations" : {
         "zh-Hans" : {
@@ -867,18 +937,35 @@
         }
       }
     },
-    "OK" : {
+    "of %@ W" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "好"
+            "value" : "总功率 %@ W"
           }
         }
       }
     },
-    "Off" : {
+    "of %@ W · %lld charging" : {
       "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总功率 %@ W · %lld 个端口充电中"
+          }
+        }
+      }
+    },
+    "of %lld W" : {
+
+    },
+    "of %lldW" : {
+
+    },
+    "Off" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -898,6 +985,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "离线 · 更新于 %@前"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
           }
         }
       }
@@ -959,7 +1056,7 @@
     "Open SugarWatt on your iPhone to connect." : {
 
     },
-    "Open SugarWatt to connect" : {
+    "Open Widget Store" : {
 
     },
     "Paste" : {
@@ -976,9 +1073,6 @@
 
     },
     "Pasted MCP server URL." : {
-
-    },
-    "Peak Day" : {
 
     },
     "Performance" : {
@@ -1024,6 +1118,16 @@
         }
       }
     },
+    "Power and charging ports at a glance." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一眼查看功率和充电端口。"
+          }
+        }
+      }
+    },
     "Power First" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1031,19 +1135,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "功率优先"
-          }
-        }
-      }
-    },
-    "Power Ring" : {
-
-    },
-    "Power and charging ports at a glance." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一眼查看功率和充电端口。"
           }
         }
       }
@@ -1073,6 +1164,9 @@
     "Pure Black OLED Theme" : {
 
     },
+    "Rearrange & Resize" : {
+
+    },
     "Recent power history" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1082,6 +1176,9 @@
           }
         }
       }
+    },
+    "Reconnects ports" : {
+
     },
     "Refresh" : {
 
@@ -1106,9 +1203,6 @@
         }
       }
     },
-    "Reset to Default Layout" : {
-
-    },
     "Returns how many watts your charger is delivering right now." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1132,9 +1226,6 @@
         }
       }
     },
-    "Sample Data" : {
-
-    },
     "Sample data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1144,6 +1235,9 @@
           }
         }
       }
+    },
+    "Sample Data" : {
+
     },
     "Screen stays awake" : {
 
@@ -1189,6 +1283,9 @@
         }
       }
     },
+    "Single Port" : {
+
+    },
     "Sleep" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1220,6 +1317,7 @@
       }
     },
     "Source code on GitHub" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1238,13 +1336,19 @@
     "SugarWatt" : {
 
     },
-    "SugarWatt is an independent app and is not affiliated with CANDYSIGN." : {
-
-    },
     "SugarWatt is an independent open-source app and is not affiliated with CANDYSIGN." : {
 
     },
+    "Switch charging mode to ${mode}" : {
+
+    },
+    "Switch Mode" : {
+
+    },
     "Switch right panel: Ports, Calendar Heatmap, or Custom Widget Grid" : {
+
+    },
+    "Switch to %@?" : {
 
     },
     "Switches your charger to another charging mode." : {
@@ -1258,6 +1362,12 @@
       }
     },
     "Sync daily energy via iCloud" : {
+
+    },
+    "Tap + to browse the Widget Store, tap ••• for Device & Settings, or long-press any widget to jiggle & drag." : {
+
+    },
+    "Tap a style, then spin Crown" : {
 
     },
     "Temperature" : {
@@ -1355,6 +1465,9 @@
         }
       }
     },
+    "Tile Size" : {
+
+    },
     "Time" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1371,7 +1484,7 @@
     "Today %@" : {
 
     },
-    "Today's Energy" : {
+    "Today's cumulative output" : {
 
     },
     "Toggle OLED dark mode" : {
@@ -1411,16 +1524,6 @@
         }
       }
     },
-    "Turn ${port} ${isOn}" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将 ${port} 设为 ${isOn}"
-          }
-        }
-      }
-    },
     "Turn %@ %@" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1428,6 +1531,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将 %@ 设为 %@"
+          }
+        }
+      }
+    },
+    "Turn ${port} ${isOn}" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 ${port} 设为 ${isOn}"
           }
         }
       }
@@ -1494,6 +1607,16 @@
         }
       }
     },
+    "Updated %@ ago" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新于 %@前"
+          }
+        }
+      }
+    },
     "USB PD & Cable Telemetry" : {
 
     },
@@ -1503,16 +1626,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "USB-A"
-          }
-        }
-      }
-    },
-    "Updated %@ ago" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更新于 %@前"
           }
         }
       }
@@ -1579,6 +1692,12 @@
     "Watts" : {
 
     },
+    "Wh" : {
+
+    },
+    "What's New" : {
+
+    },
     "Where do I find this?" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1589,10 +1708,10 @@
         }
       }
     },
-    "Widget Board" : {
+    "Widget Store" : {
 
     },
-    "Widget Gallery" : {
+    "Widgets" : {
 
     },
     "You can paste the full text copied from the CANDYSIGN app — SugarWatt automatically extracts the /sse server URL. Stored locally in your iPhone Keychain." : {
@@ -1608,76 +1727,56 @@
         }
       }
     },
-    "iCloud" : {
+    "仅 C1" : {
 
     },
-    "of %@ W" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "总功率 %@ W"
-          }
-        }
-      }
-    },
-    "of %@ W · %lld charging" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "总功率 %@ W · %lld 个端口充电中"
-          }
-        }
-      }
-    },
-    "of %lld W" : {
+    "低功率" : {
 
     },
-    "of %lldW" : {
+    "单口 C1" : {
 
     },
-    "·" : {
+    "夜间模式" : {
 
     },
-    "· Sample" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· 示例"
-          }
-        }
-      }
-    },
-    "—" : {
+    "小家电" : {
 
     },
-    "≈ %@" : {
+    "小家电模式" : {
 
     },
-    "≈ %@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "≈ %1$@ %2$@"
-          }
-        }
-      }
+    "性能模式" : {
+
     },
-    "⚡︎ %@ W" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⚡︎ %@ W"
-          }
-        }
-      }
+    "无线损" : {
+
+    },
+    "智能" : {
+
+    },
+    "智能模式" : {
+
+    },
+    "更新日志" : {
+
+    },
+    "独享 C1" : {
+
+    },
+    "睡眠" : {
+
+    },
+    "睡眠充" : {
+
+    },
+    "睡眠模式" : {
+
+    },
+    "自由流" : {
+
+    },
+    "高性能" : {
+
     }
   },
   "version" : "1.0"

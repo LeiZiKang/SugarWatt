@@ -1,10 +1,10 @@
 #!/bin/sh
 set -e
 
-# Xcode Cloud post-clone hook for SugarWatt (macOS).
+# Unified Xcode Cloud post-clone hook for SugarWatt (macOS, iOS, and watchOS).
 # Injects git-ignored signing settings from Xcode Cloud environment variables,
-# auto-increments CFBundleVersion from CI_BUILD_NUMBER, and enables APP_STORE
-# compilation flag when archiving for Mac App Store distribution.
+# auto-increments CFBundleVersion from CI_BUILD_NUMBER, and enables the APP_STORE
+# compilation flag for macOS builds.
 
 APP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$APP_ROOT"
@@ -21,15 +21,17 @@ if [ -z "$TEAM_ID" ]; then
   exit 1
 fi
 
+mkdir -p Config
 cat > Config/Local.xcconfig <<EOF
 DEVELOPMENT_TEAM = ${TEAM_ID}
 BUNDLE_ID_PREFIX = ${BUNDLE_PREFIX}
 CODE_SIGN_STYLE = Automatic
+IOS_CODE_SIGN_STYLE = Automatic
 CURRENT_PROJECT_VERSION = ${BUILD_NUM}
-SWIFT_ACTIVE_COMPILATION_CONDITIONS = \$(inherited) APP_STORE
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=macosx*] = \$(inherited) APP_STORE
 EOF
 
-echo "Configured Config/Local.xcconfig for Xcode Cloud macOS build #${BUILD_NUM} (${BUNDLE_PREFIX}.kangcharge)."
+echo "Configured Config/Local.xcconfig for Xcode Cloud build #${BUILD_NUM} (${BUNDLE_PREFIX}.kangcharge)."
 
 if command -v xcodegen >/dev/null 2>&1; then
   xcodegen generate

@@ -1,0 +1,13 @@
+{
+  "id" : "c6b889a8-d7bd-4f9f-bdba-b136b4d35fca",
+  "targets" : [
+    {
+      "id" : "51a9a486-ec8d-4594-af8b-20a0acead082",
+      "name" : "KangCharge"
+    },
+    {
+      "id" : "f6cdd230-7574-41f5-ba15-08d013986725",
+      "name" : "KangChargeiOS"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-// Shared build settings. Personal values (Team ID, bundle prefix, signing style)
-// go in Config/Local.xcconfig, which is git-ignored. Copy Local.xcconfig.example to start.
+// Shared build settings across macOS, iOS, and watchOS.
+// Personal values (Team ID, bundle prefix, signing style) go in Config/Local.xcconfig (git-ignored).
+// Copy Config/Local.xcconfig.example to Config/Local.xcconfig to start.
 
 BUNDLE_ID_PREFIX = com.example
 DEVELOPMENT_TEAM =
@@ -12,4 +13,5 @@ KC_PROFILE_IOS_APP =
 KC_PROFILE_IOS_WIDGET =
 KC_PROFILE_WATCH_APP =
 KC_PROFILE_WATCH_WIDGET =
+
 #include? "Local.xcconfig"
