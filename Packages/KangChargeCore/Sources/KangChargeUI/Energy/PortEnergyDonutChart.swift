@@ -71,22 +71,27 @@ public struct PortEnergyDonutChart: View {
 
                     VStack(alignment: .leading, spacing: 9) {
                         ForEach(Array(shares.enumerated()), id: \.element.id) { idx, item in
-                            HStack(spacing: 6) {
-                                Circle()
-                                    .fill(Self.palette[idx % Self.palette.count])
-                                    .frame(width: 7, height: 7)
-                                Text(item.name)
-                                    .font(.caption.weight(.medium))
-                                    .lineLimit(1)
-                                Spacer(minLength: 4)
-                                Text("\(Int((item.fraction * 100).rounded()))%")
-                                    .font(.caption.weight(.semibold))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.primary)
-                                Text(KCFormat.energy(wattHours: item.wattHours))
-                                    .font(.caption2)
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
+                            // One line when it fits; otherwise the name gets its own line
+                            // so device names are never cut off ("C1 · MacBoo…").
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 6) {
+                                    legendDot(idx)
+                                    Text(item.name)
+                                        .font(.caption.weight(.medium))
+                                        .fixedSize()
+                                    Spacer(minLength: 4)
+                                    legendNumbers(item)
+                                }
+                                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                    legendDot(idx)
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(item.name)
+                                            .font(.caption.weight(.medium))
+                                            .lineLimit(2)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                        legendNumbers(item)
+                                    }
+                                }
                             }
                         }
                     }
@@ -94,5 +99,25 @@ public struct PortEnergyDonutChart: View {
                 }
             }
         }
+    }
+
+    private func legendDot(_ idx: Int) -> some View {
+        Circle()
+            .fill(Self.palette[idx % Self.palette.count])
+            .frame(width: 7, height: 7)
+    }
+
+    private func legendNumbers(_ item: PortEnergyShare) -> some View {
+        HStack(spacing: 6) {
+            Text("\(Int((item.fraction * 100).rounded()))%")
+                .font(.caption.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+            Text(KCFormat.energy(wattHours: item.wattHours))
+                .font(.caption2)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+        }
+        .fixedSize()
     }
 }

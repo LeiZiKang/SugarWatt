@@ -22,6 +22,8 @@ struct PowerWidgetView: View {
     let entry: ChargerEntry
     var overrideFamily: WidgetFamily? = nil
     @Environment(\.widgetFamily) private var envFamily
+    /// false in StandBy (and on tinted Home Screens): the system removes our background.
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
 
     private var family: WidgetFamily { overrideFamily ?? envFamily }
     private var snapshot: ChargerSnapshot { entry.snapshot }
@@ -73,7 +75,11 @@ struct PowerWidgetView: View {
                         }
                     }
                 default:
-                    KCSmallPowerWidget(entry: kcEntry)
+                    if showsBackground {
+                        KCSmallPowerWidget(entry: kcEntry)
+                    } else {
+                        standBySmall
+                    }
                 }
             }
         }
@@ -82,6 +88,43 @@ struct PowerWidgetView: View {
             KCWidgetSurface()
         }
         .widgetURL(URL(string: "kangcharge://home"))
+    }
+
+    // MARK: - StandBy (small widget without its background)
+
+    /// Full-bleed big number for StandBy: legible from across the desk, red-tinted at night
+    /// through `widgetAccentable`, and the digits roll between timeline entries.
+    private var standBySmall: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Label("Power", systemImage: "bolt.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .widgetAccentable()
+            Spacer(minLength: 0)
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(KCFormat.watts(snapshot.totalPower))
+                    .font(.system(size: 52, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .contentTransition(.numericText(value: snapshot.totalPower))
+                    .widgetAccentable()
+                Text("W")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            if let mode = AppConfig.lastStrategy {
+                Label(mode.shortName, systemImage: mode.symbol)
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+            }
+            Text(stale ? String(localized: "Updated \(snapshot.fetchedAt.formatted(.relative(presentation: .named)))")
+                       : String(localized: "\(snapshot.chargingCount) charging"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 
     // MARK: - Lock Screen Accessories

@@ -52,16 +52,20 @@ public struct KCWidgetBoardActions {
     public var onSetPortPower: ((PortSnapshot, Bool) -> Void)?
     public var onSetThermal: ((TemperatureMode) -> Void)?
     public var onOpenAnalytics: (() -> Void)?
+    /// Opens the full-screen live power chart (iPhone).
+    public var onOpenPower: (() -> Void)?
 
     public init(
         onSelectPort: ((PortSnapshot) -> Void)? = nil,
         onSetPortPower: ((PortSnapshot, Bool) -> Void)? = nil,
         onSetThermal: ((TemperatureMode) -> Void)? = nil,
-        onOpenAnalytics: (() -> Void)? = nil
+        onOpenAnalytics: (() -> Void)? = nil,
+        onOpenPower: (() -> Void)? = nil
     ) {
         self.onSelectPort = onSelectPort
         self.onSetPortPower = onSetPortPower
         self.onSetThermal = onSetThermal
         self.onOpenAnalytics = onOpenAnalytics
+        self.onOpenPower = onOpenPower
     }
 }

@@ -40,6 +40,8 @@ final class ChargerStore: ObservableObject {
 
     private var api: ChargerAPI?
     private var pollTask: Task<Void, Never>?
+    /// Shared polling rhythm (KangChargeCore/PollSchedule): fast in front, slower idle, backs off offline.
+    private var schedule = PollSchedule()
     private var tick = 0
     private var lastWidgetReload = Date.distantPast
     private var toastTask: Task<Void, Never>?
@@ -132,7 +134,8 @@ final class ChargerStore: ObservableObject {
         pollTask = Task { [weak self] in
             await self?.refreshAll()
             while !Task.isCancelled {
-                let interval: Double = NSApp?.isActive == true ? 3 : 8
+                // Shared rhythm with iOS: 3 s in front, 8 s idle, backing off while offline.
+                let interval = self?.schedule.nextDelay(isActive: NSApp?.isActive == true) ?? 8
                 try? await Task.sleep(nanoseconds: UInt64(interval * 1_000_000_000))
                 guard let self else { return }
                 self.tick += 1
@@ -143,6 +146,7 @@ final class ChargerStore: ObservableObject {
     }
 
     func reconnect() {
+        schedule.reset()
         isDemo = false
         pollTask?.cancel()
         pollTask = nil
@@ -183,9 +187,11 @@ final class ChargerStore: ObservableObject {
             let status = try? await statusTask
             apply(details: details, status: status)
             connection = .online
+            schedule.record(success: true)
         } catch {
             _ = try? await statusTask
             connection = .offline(error.localizedDescription)
+            schedule.record(success: false)
         }
     }
 

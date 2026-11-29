@@ -31,13 +31,15 @@ final class AppModel: ObservableObject {
     @Published var display: DisplayConfig?
     /// Set when the status-screen settings could not be loaded, so the card can offer Retry.
     @Published var displayError: String?
+    /// Full-screen live power chart; presented from the root so it survives rotation.
+    @Published var showsPowerDetail = false
 
     private var polling: Task<Void, Never>?
     private var lastReload = Date.distantPast
     private var generation = 0
     private var fetching = false
-    /// Consecutive failed polls; drives the retry backoff and the "went offline" toast.
-    private var failedPolls = 0
+    /// Shared polling rhythm (KangChargeCore): 3 s, backing off while the charger is offline.
+    private var schedule = PollSchedule()
     private var fetchTask: Task<ChargerSnapshot, Error>?
     private var toastTask: Task<Void, Never>?
     // Written once on the main actor; read only in deinit, when no other references remain.
@@ -85,18 +87,9 @@ final class AppModel: ObservableObject {
         polling = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refresh()
-                let delay = self?.pollDelay ?? 3
+                let delay = self?.schedule.nextDelay(isActive: true) ?? 3
                 do { try await Task.sleep(for: .seconds(delay)) } catch { break }
             }
-        }
-    }
-
-    /// 3 s while online; back off to 10 s, then 30 s while the charger keeps failing.
-    private var pollDelay: Double {
-        switch failedPolls {
-        case 0: return 3
-        case 1...3: return 10
-        default: return 30
         }
     }
 
@@ -145,17 +138,18 @@ final class AppModel: ObservableObject {
             snapshot = fresh
             energySummary = ChargerSource.currentEnergySummary(weeks: 14)
             isOnline = true
-            failedPolls = 0
+            schedule.record(success: true)
             lastError = nil
             strategy = AppConfig.lastStrategy
             thermal = TemperatureMode(rawValue: fresh.temperatureMode ?? 0) ?? .power
+            LiveActivityController.shared.update(snapshot: fresh, strategy: strategy)
             reload()
         } catch {
             guard epoch == generation, !Task.isCancelled else { return }
-            failedPolls += 1
+            let wentOffline = schedule.record(success: false)
             isOnline = false
             // Toast once when the charger goes offline, not on every retry.
-            failed(error, showToast: failedPolls == 1)
+            failed(error, showToast: wentOffline)
         }
     }
 
@@ -296,7 +290,7 @@ final class AppModel: ObservableObject {
     func startDemo() {
         stop()
         generation += 1
-        failedPolls = 0
+        schedule.reset()
         displayError = nil
         AppConfig.resetDeviceData()
         ChargerSource.isDemo = true
@@ -347,9 +341,10 @@ final class AppModel: ObservableObject {
         toast = nil
         strategy = nil
         thermal = .power
+        LiveActivityController.shared.endAll()
         display = nil // the next charger loads its own status-screen settings
         displayError = nil
-        failedPolls = 0
+        schedule.reset()
         reload(force: true)
         WatchSync.shared.push()
     }

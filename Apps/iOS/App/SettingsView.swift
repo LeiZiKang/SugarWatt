@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("kc.desk.keepAwake") private var deskKeepAwake = true
     @AppStorage("kc.desk.oledBlack") private var deskOLED = true
+    @AppStorage(LiveActivityController.enabledKey) private var liveActivity = true
     @State private var iCloudSync = AppConfig.iCloudEnergySyncEnabled
     @State private var disconnecting = false
     @State private var clearingEnergy = false
@@ -48,6 +49,15 @@ struct SettingsView: View {
                     Text("Landscape Desk Dashboard")
                 } footer: {
                     Text("Rotate your iPhone sideways to turn it into an always-on charging dashboard. Enable StandBy Mode to keep the display awake while docked.")
+                }
+
+                Section {
+                    Toggle("Charging Live Activity", isOn: $liveActivity)
+                        .onChange(of: liveActivity) { _, on in
+                            if !on { LiveActivityController.shared.endAll() }
+                        }
+                } footer: {
+                    Text("Shows live watts on the Lock Screen and in the Dynamic Island while devices charge, and full screen in StandBy. Updates while SugarWatt is open or refreshing in the background.")
                 }
 
                 Section {

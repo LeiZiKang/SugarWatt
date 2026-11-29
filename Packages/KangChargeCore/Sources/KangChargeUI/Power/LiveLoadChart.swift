@@ -1,6 +1,9 @@
 import SwiftUI
 import Charts
 import KangChargeCore
+#if os(iOS)
+import UIKit
+#endif
 
 /// Interactive live wattage curve with adaptive Y/X axes (shown when wide enough)
 /// and hover crosshair readout showing the exact timestamp and wattage under the pointer.
@@ -11,6 +14,9 @@ public struct LiveLoadChart: View {
     public var showAxes: Bool?
     public var autoAxesMinWidth: CGFloat
     public var height: CGFloat
+    /// Touch scrubbing (drag a finger along the curve). Off by default so the chart
+    /// doesn't steal scrolling or taps inside cards; the full-screen detail turns it on.
+    public var scrubbable: Bool
 
     @State private var hoveredPoint: PowerPoint?
     @State private var measuredWidth: CGFloat = 0
@@ -21,13 +27,15 @@ public struct LiveLoadChart: View {
         color: Color = KCStyle.accent,
         showAxes: Bool? = nil,
         autoAxesMinWidth: CGFloat = 380,
-        height: CGFloat = 116
+        height: CGFloat = 116,
+        scrubbable: Bool = false
     ) {
         self.points = points
         self.color = color
         self.showAxes = showAxes
         self.autoAxesMinWidth = autoAxesMinWidth
         self.height = height
+        self.scrubbable = scrubbable
     }
 
     private var effectiveShowAxes: Bool {
@@ -47,6 +55,16 @@ public struct LiveLoadChart: View {
 
     private func nearestPoint(to date: Date) -> PowerPoint? {
         points.min(by: { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) })
+    }
+
+    /// Nearest sample under an x position in the chart overlay, or nil outside the plot.
+    private func point(at location: CGPoint, proxy: ChartProxy, geo: GeometryProxy) -> PowerPoint? {
+        guard let plotFrame = proxy.plotFrame else { return nil }
+        let origin = geo[plotFrame].origin
+        let xInPlot = location.x - origin.x
+        guard xInPlot >= 0, xInPlot <= geo[plotFrame].width,
+              let date: Date = proxy.value(atX: xInPlot) else { return nil }
+        return nearestPoint(to: date)
     }
 
     private func formatTime(_ date: Date) -> String {
@@ -193,19 +211,25 @@ public struct LiveLoadChart: View {
                     .onContinuousHover { phase in
                         switch phase {
                         case .active(let location):
-                            guard let plotFrame = proxy.plotFrame else { return }
-                            let origin = geo[plotFrame].origin
-                            let xInPlot = location.x - origin.x
-                            guard xInPlot >= 0, xInPlot <= geo[plotFrame].width,
-                                  let date: Date = proxy.value(atX: xInPlot) else {
-                                hoveredPoint = nil
-                                return
-                            }
-                            hoveredPoint = nearestPoint(to: date)
+                            hoveredPoint = point(at: location, proxy: proxy, geo: geo)
                         case .ended:
                             hoveredPoint = nil
                         }
                     }
+                    .gesture(
+                        DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                let next = point(at: value.location, proxy: proxy, geo: geo)
+                                #if os(iOS)
+                                if next?.date != hoveredPoint?.date, next != nil {
+                                    UISelectionFeedbackGenerator().selectionChanged()
+                                }
+                                #endif
+                                hoveredPoint = next
+                            }
+                            .onEnded { _ in hoveredPoint = nil },
+                        including: scrubbable ? .all : .none
+                    )
                 #else
                 Color.clear
                 #endif

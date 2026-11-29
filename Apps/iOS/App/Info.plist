@@ -50,6 +50,8 @@
 	<false/>
 	<key>KCAppGroup</key>
 	<string>group.$(BUNDLE_ID_PREFIX).kangcharge</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

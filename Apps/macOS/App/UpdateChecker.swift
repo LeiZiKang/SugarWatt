@@ -3,6 +3,8 @@ import SwiftUI
 import KangChargeCore
 
 /// Lightweight, zero-dependency release checker against GitHub Releases.
+/// macOS and iOS share one repo, so only `macos-v<version>` releases count, and
+/// pre-releases (TestFlight betas) are ignored.
 /// Runs silently at most once per 24 hours on launch, fails silently when offline,
 /// and never interrupts active work.
 @MainActor
@@ -70,11 +72,23 @@ final class UpdateChecker: ObservableObject {
                 let tagName: String
                 let htmlUrl: String
                 let body: String?
+                let draft: Bool?
+                let prerelease: Bool?
             }
-            let release = try JSONDecoder.snakeCase.decode(Release.self, from: data)
+            let releases = try JSONDecoder.snakeCase.decode([Release].self, from: data)
             UserDefaults.standard.set(Date(), forKey: Key.lastChecked)
 
-            let remote = release.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV "))
+            let candidates = releases.compactMap { release -> (version: String, release: Release)? in
+                guard release.draft != true, release.prerelease != true,
+                      let version = Self.macVersion(fromTag: release.tagName) else { return nil }
+                return (version, release)
+            }
+            guard let newest = candidates.max(by: { Self.isNewer($1.version, than: $0.version) }) else {
+                if !silent { status = .upToDate }
+                return
+            }
+            let remote = newest.version
+            let release = newest.release
             if Self.isNewer(remote, than: currentVersion) {
                 let url = URL(string: release.htmlUrl) ?? fallbackReleasesPage
                 status = .available(version: remote, url: url, notes: release.body)
@@ -86,7 +100,15 @@ final class UpdateChecker: ObservableObject {
         }
     }
 
-    private static func isNewer(_ remote: String, than local: String) -> Bool {
+    /// "macos-v2.2.0" → "2.2.0"; other platforms' tags → nil.
+    static func macVersion(fromTag tag: String) -> String? {
+        let prefix = "macos-v"
+        guard tag.lowercased().hasPrefix(prefix) else { return nil }
+        let version = String(tag.dropFirst(prefix.count))
+        return version.split(separator: ".").allSatisfy({ Int($0) != nil }) ? version : nil
+    }
+
+    static func isNewer(_ remote: String, than local: String) -> Bool {
         let r = remote.split(separator: ".").compactMap { Int($0) }
         let l = local.split(separator: ".").compactMap { Int($0) }
         let count = max(r.count, l.count)

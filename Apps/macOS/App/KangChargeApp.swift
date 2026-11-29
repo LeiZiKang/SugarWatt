@@ -61,6 +61,10 @@ struct MainRootView: View {
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "main")
             }
+            FloatingPillController.shared.attach(store: store) {
+                NSApp.activate(ignoringOtherApps: true)
+                openWindow(id: "main")
+            }
             store.start()
             #if !APP_STORE
             updater.checkOnLaunchIfNeeded()

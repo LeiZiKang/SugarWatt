@@ -13,7 +13,8 @@
       "Split floating dock: charging mode capsule on the left, Refresh, Widget Store and Settings on the right.",
       "Desktop-density Live Power card with a live load chart (Y/X axes on wide cards, hover readout) and a Charging / Session / Today stat strip.",
       "Under the hood: one shared widget board for Mac and iPhone, Swift 6 strict concurrency, and a single unified Xcode project.",
-      "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere."
+      "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere.",
+      "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move."
     ],
     "highlightsZh": [
       "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
@@ -22,7 +23,8 @@
       "分体悬浮 Dock：左侧充电模式胶囊，右侧刷新、组件商店与设置。",
       "桌面级实时功率卡片：实时负载曲线（宽卡片显示坐标轴，悬停读数）以及「充电中 / 本次 / 今日」数据条。",
       "底层升级：Mac 与 iPhone 共用同一套组件看板，全面启用 Swift 6 严格并发，并合并为单一 Xcode 工程。",
-      "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。"
+      "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。",
+      "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。"
     ]
   },
   {
@@ -39,7 +41,9 @@
       "New Controls tab: switch charging mode and thermal policy in one tap, and set the charger's screen brightness, idle screen and hourly chime. Hardware details now live in Settings.",
       "Under the hood: Swift 6 strict concurrency and one widget catalog shared with SugarWatt for Mac. Your layout, widgets and Siri shortcuts carry over.",
       "Controls now shows all five charging modes at once, and both thermal policies explain what they do.",
-      "Fixes: tap anywhere on a gallery card to add it, fun equivalents no longer get cut off, and going offline shows one notice instead of repeating, with Retry for screen settings."
+      "Fixes: tap anywhere on a gallery card to add it, fun equivalents no longer get cut off, and going offline shows one notice instead of repeating, with Retry for screen settings.",
+      "Tap the power gauge for a full-screen live chart with time and watt axes; drag along the curve to read any moment.",
+      "New charging Live Activity on the Lock Screen and in the Dynamic Island (full screen in StandBy), a big-number StandBy widget, and a blur-in landscape desk."
     ],
     "highlightsZh": [
       "全新 Liquid Glass 标签栏首页：总览、用电、控制三页，端口列表直接放在总览里。",
@@ -48,7 +52,9 @@
       "新增「控制」页：一键切换充电模式与温控策略，还能调节充电器屏幕亮度、待机屏保与整点报时；硬件信息移至设置。",
       "底层升级：全面启用 Swift 6 严格并发，并与 Mac 版共用同一份组件目录；原有布局、小组件与 Siri 快捷指令全部保留。",
       "「控制」页一次显示全部 5 种充电模式，两种温控策略都附上说明。",
-      "修复：点击卡片画廊里卡片的任意位置即可添加；趣味换算不再被截断；充电器离线只提示一次，屏幕设置加载失败可重试。"
+      "修复：点击卡片画廊里卡片的任意位置即可添加；趣味换算不再被截断；充电器离线只提示一次，屏幕设置加载失败可重试。",
+      "点击功率仪表盘即可进入全屏实时曲线，带时间轴与功率轴，沿曲线拖动可查看任意时刻。",
+      "新增充电实时活动（锁定屏幕与灵动岛，待机显示时全屏）、待机大数字小组件，以及横屏桌面的模糊渐入动画。"
     ]
   },
   {

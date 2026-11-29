@@ -250,6 +250,15 @@ struct SettingsView: View {
                     .disabled(!visibility.showInMenuBar)
                 Toggle(L("Show in Menu Bar", "在菜单栏显示"), isOn: $visibility.showInMenuBar)
                     .disabled(!visibility.showInDock)
+                Toggle(isOn: $visibility.showFloatingPill) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Floating power pill", "屏幕悬浮胶囊"))
+                        Text(L("Shows watts and the current mode at the top of the screen. Click it to open SugarWatt, drag to move.",
+                               "在屏幕顶部显示功率与当前模式，点击打开 SugarWatt，拖动可移动位置。"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 Text(L(
                     "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background.",
                     "Dock 与菜单栏至少保留一项，防止无法找回窗口。关闭主窗口后程序会在后台继续记录用电量。"

@@ -7,7 +7,7 @@ final class AppMetadataTests: XCTestCase {
         XCTAssertEqual(config.appName, "SugarWatt")
         XCTAssertEqual(config.repositoryURL.absoluteString, "https://github.com/LeiZiKang/SugarWatt")
         XCTAssertEqual(config.releasesURL.absoluteString, "https://github.com/LeiZiKang/SugarWatt/releases")
-        XCTAssertEqual(config.releasesAPIURL.absoluteString, "https://api.github.com/repos/LeiZiKang/SugarWatt/releases/latest")
+        XCTAssertEqual(config.releasesAPIURL.absoluteString, "https://api.github.com/repos/LeiZiKang/SugarWatt/releases?per_page=30")
         XCTAssertFalse(config.links.isEmpty)
 
         // Ensure no legacy repository URLs leak into bundled metadata

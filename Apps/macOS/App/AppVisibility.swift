@@ -15,6 +15,7 @@ final class AppVisibility: ObservableObject {
     private enum Key {
         static let showInDock = "kc.showInDock"
         static let showInMenuBar = "kc.showInMenuBar"
+        static let showFloatingPill = "kc.showFloatingPill"
     }
 
     @Published var showInDock: Bool {
@@ -39,8 +40,18 @@ final class AppVisibility: ObservableObject {
         }
     }
 
+    /// Always-on-top wattage + mode capsule near the top of the screen. Off by default.
+    @Published var showFloatingPill: Bool {
+        didSet {
+            guard showFloatingPill != oldValue else { return }
+            UserDefaults.standard.set(showFloatingPill, forKey: Key.showFloatingPill)
+            FloatingPillController.shared.setVisible(showFloatingPill)
+        }
+    }
+
     private init() {
         let defaults = UserDefaults.standard
+        self.showFloatingPill = defaults.bool(forKey: Key.showFloatingPill)
         let dock = defaults.object(forKey: Key.showInDock) as? Bool ?? true
         let menuBar = defaults.object(forKey: Key.showInMenuBar) as? Bool ?? true
         self.showInDock = dock || !menuBar

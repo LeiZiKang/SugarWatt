@@ -28,7 +28,11 @@ struct KangChargeApp: App {
         .backgroundTask(.appRefresh(refreshID)) {
             defer { scheduleRefresh() }
             guard ChargerSource.isConfigured else { return }
-            _ = try? await ChargerSource.fetch()
+            if let snapshot = try? await ChargerSource.fetch() {
+                await MainActor.run {
+                    LiveActivityController.shared.update(snapshot: snapshot, strategy: AppConfig.lastStrategy)
+                }
+            }
             WidgetCenter.shared.reloadAllTimelines()
         }
     }

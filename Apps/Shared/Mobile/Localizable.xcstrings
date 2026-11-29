@@ -90,12 +90,44 @@
         }
       }
     },
+    "%lld charging · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld charging · %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 台充电中 · %2$@"
+          }
+        }
+      }
+    },
     "%lld charging · %@ %lld W" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 个正在充电 · %@ %lld W"
+          }
+        }
+      }
+    },
+    "%lld charging · %@ W free" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld charging · %2$@ W free"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 台充电中 · 剩余 %2$@ W"
           }
         }
       }
@@ -181,8 +213,28 @@
     "1×1" : {
 
     },
+    "2 h" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 小时"
+          }
+        }
+      }
+    },
     "2×1" : {
 
+    },
+    "5 min" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 分钟"
+          }
+        }
+      }
     },
     "7 Days" : {
 
@@ -192,6 +244,16 @@
     },
     "7d %@" : {
 
+    },
+    "30 min" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 分钟"
+          }
+        }
+      }
     },
     "About" : {
       "localizations" : {
@@ -289,6 +351,16 @@
     },
     "Automatically merges daily charging energy across your Mac and iPhone using your private iCloud Key-Value Store." : {
 
+    },
+    "Average" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均"
+          }
+        }
+      }
     },
     "AWAKE" : {
 
@@ -427,6 +499,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "充电"
+          }
+        }
+      }
+    },
+    "Charging Live Activity" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "充电实时活动"
           }
         }
       }
@@ -717,6 +799,16 @@
         }
       }
     },
+    "Drag along the curve to read the exact time and wattage." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沿曲线拖动，查看任意时间点的精确时间与功率。"
+          }
+        }
+      }
+    },
     "Edit Overview" : {
       "localizations" : {
         "zh-Hans" : {
@@ -946,6 +1038,16 @@
         }
       }
     },
+    "Live Power" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时功率"
+          }
+        }
+      }
+    },
     "Live power and ports of your charger." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -977,6 +1079,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "与充电器的连接已断开。"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最低"
           }
         }
       }
@@ -1223,6 +1335,16 @@
     "Open SugarWatt on your iPhone to connect." : {
 
     },
+    "Opens the full-screen live power chart" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开全屏实时功率曲线"
+          }
+        }
+      }
+    },
     "Overview" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1248,6 +1370,16 @@
     },
     "Pasted MCP server URL." : {
 
+    },
+    "Peak" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "峰值"
+          }
+        }
+      }
     },
     "Performance" : {
       "localizations" : {
@@ -1367,6 +1499,16 @@
     },
     "Pure Black OLED Theme" : {
 
+    },
+    "Range" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时间范围"
+          }
+        }
+      }
     },
     "Recent power history" : {
       "extractionState" : "stale",
@@ -1541,6 +1683,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "优先在充电器屏幕上展示待机动画。"
+          }
+        }
+      }
+    },
+    "Shows live watts on the Lock Screen and in the Dynamic Island while devices charge, and full screen in StandBy. Updates while SugarWatt is open or refreshing in the background." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "充电时在锁定屏幕和灵动岛显示实时功率，待机显示（StandBy）下全屏显示。SugarWatt 打开或后台刷新时更新。"
           }
         }
       }
@@ -1906,6 +2058,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开启或关闭充电器的一个端口。"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新于 %@"
           }
         }
       }

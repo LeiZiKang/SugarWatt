@@ -55,5 +55,6 @@ struct KangChargeWidgets: WidgetBundle {
     var body: some Widget {
         PowerWidget()
         EnergyHeatmapWidget()
+        ChargingLiveActivity()
     }
 }

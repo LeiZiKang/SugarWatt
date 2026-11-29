@@ -42,7 +42,8 @@ struct OverviewBoard: View {
         KCWidgetBoardActions(
             onSelectPort: { port in onSelectPort(port) },
             onSetThermal: { value in Task { await model.setThermal(value) } },
-            onOpenAnalytics: { onOpenEnergy() }
+            onOpenAnalytics: { onOpenEnergy() },
+            onOpenPower: { model.showsPowerDetail = true }
         )
     }
 
@@ -72,12 +73,35 @@ struct OverviewBoard: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.86), value: layout.items)
     }
 
+    /// Power cards (car gauge) open the full-screen live chart when tapped.
+    private static let opensPowerDetail: Set<KCWidgetKind> = [.hero, .powerRing]
+
+    @ViewBuilder
     private func card(_ kind: KCWidgetKind, _ span: KCWidgetSpan) -> some View {
-        KCWidgetTileContent(kind: kind, span: span, platform: .phone, data: boardData, actions: actions)
+        let tile = KCWidgetTileContent(kind: kind, span: span, platform: .phone, data: boardData, actions: actions)
             .padding(14)
             .frame(maxWidth: .infinity, minHeight: span == .compact ? 156 : nil, alignment: .topLeading)
             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(KCStyle.cardBackground(for: colorScheme)))
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.75))
+        if Self.opensPowerDetail.contains(kind) && !isEditing {
+            tile
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .padding(12)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .onTapGesture {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    model.showsPowerDetail = true
+                }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint("Opens the full-screen live power chart")
+        } else {
+            tile
+        }
     }
 
     private func removableCard(_ item: KCWidgetItem, index: Int) -> some View {
