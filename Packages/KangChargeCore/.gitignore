@@ -3,4 +3,6 @@
 /Packages
 xcuserdata/
 DerivedData/
-.swiftpm/
+**/.swiftpm/xcode/xcuserdata/
+**/.swiftpm/xcode/package.xcworkspace/
+**/.swiftpm/configuration/

@@ -880,105 +880,27 @@ struct FloatingUtilityDock: View {
     }
 }
 
-// MARK: - Editorial Typography Helpers
+// MARK: - Store Adapters for Shared KangChargeUI Atoms
 
-struct EditorialStat: View {
-    let label: String
-    let value: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-            Text(value)
-                .font(.callout.weight(.medium))
-                .monospacedDigit()
-                .foregroundStyle(.primary)
+extension ChargerStore.Connection {
+    /// Maps the store connection onto the platform-neutral package state.
+    var kcState: KCConnectionState {
+        switch self {
+        case .connecting: return .connecting
+        case .online: return .online
+        case .offline(let msg): return .offline(msg)
         }
     }
 }
 
-struct EditorialHeroMetric: View {
-    let label: String
-    let value: String
-    var highlight = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.system(size: 24, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(highlight ? KCStyle.charging : .primary)
-        }
+extension StatusDot {
+    init(connection: ChargerStore.Connection) {
+        self.init(state: connection.kcState)
     }
 }
 
-struct StatusDot: View {
-    var connection: ChargerStore.Connection
-
-    private var color: Color {
-        switch connection {
-        case .online: return KCStyle.charging
-        case .connecting: return KCStyle.caution
-        case .offline: return .secondary
-        }
-    }
-
-    private var label: String {
-        switch connection {
-        case .online: return L("Live via MCP", "MCP 在线")
-        case .connecting: return L("Connecting…", "连接中…")
-        case .offline(let msg): return msg
-        }
-    }
-
-    var body: some View {
-        Circle()
-            .fill(color)
-            .frame(width: 7, height: 7)
-            .help(label)
-    }
-}
-
-struct UpdateBanner: View {
-    let version: String
-    let url: URL
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "arrow.down.circle.fill")
-                .foregroundStyle(KCStyle.accent)
-            Text(L("SugarWatt \(version) is available.", "发现新版本 SugarWatt \(version)。"))
-                .font(.callout.weight(.medium))
-            Spacer()
-            Link(L("Download", "前往下载"), destination: url)
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(KCStyle.accent.opacity(0.08)))
-    }
-}
-
-struct ToastPill: View {
-    var toast: ChargerStore.Toast
-
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: toast.isError ? "exclamationmark.circle.fill" : "checkmark.circle.fill")
-                .foregroundStyle(toast.isError ? KCStyle.hot : KCStyle.charging)
-            Text(toast.message)
-                .font(.callout.weight(.medium))
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(.regularMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
-        .shadow(color: .black.opacity(0.10), radius: 10, y: 3)
+extension ToastPill {
+    init(toast: ChargerStore.Toast) {
+        self.init(message: toast.message, isError: toast.isError)
     }
 }
