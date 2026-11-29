@@ -110,7 +110,7 @@ struct KangChargeWidget: Widget {
 struct KangChargeHeatmapWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: AppConfig.heatmapWidgetKind, provider: ChargerProvider()) { entry in
-            EnergyHeatmapWidgetView(entry: entry)
+            MacHeatmapWidgetView(entry: entry)
         }
         .configurationDisplayName("Daily Energy")
         .description("GitHub-style daily charging energy heatmap.")

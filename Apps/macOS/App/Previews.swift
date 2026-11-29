@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 import KangChargeCore
 import KangChargeUI
+import KangChargeWidgetUI
 
 /// Pure in-memory fixtures for instant Xcode Canvas previews (zero network, zero I/O).
 @MainActor
@@ -14,8 +15,8 @@ private enum PreviewFixtures {
         ChargerStore(previewDemo: false)
     }
 
-    static func widgetEntry() -> ChargerEntry {
-        ChargerEntry(
+    static func widgetEntry() -> KCWidgetEntry {
+        KCWidgetEntry(
             date: .now,
             snapshot: KCDemo.snapshot(),
             energySummary: KCDemo.energySummary(weeks: 26),
@@ -136,25 +137,25 @@ private struct InteractiveWorkbench: View {
     let entry = PreviewFixtures.widgetEntry()
     HStack(alignment: .top, spacing: 20) {
         VStack(spacing: 20) {
-            SmallPowerWidget(entry: entry)
+            KCSmallPowerWidget(entry: entry)
                 .padding(16)
                 .frame(width: 170, height: 170)
-                .background(WidgetSurfaceBackground())
+                .background(KCWidgetSurface())
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .shadow(color: .black.opacity(0.12), radius: 10, y: 3)
 
-            EnergyHeatmapWidgetView(entry: entry, overrideFamily: .systemMedium)
+            KCEnergyHeatmapWidget(entry: entry, size: .medium, variant: .mac)
                 .padding(16)
                 .frame(width: 364, height: 170)
-                .background(WidgetSurfaceBackground())
+                .background(KCWidgetSurface())
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .shadow(color: .black.opacity(0.12), radius: 10, y: 3)
         }
 
-        LargePowerWidget(entry: entry)
+        KCLargePowerWidget(entry: entry)
             .padding(16)
             .frame(width: 364, height: 360)
-            .background(WidgetSurfaceBackground())
+            .background(KCWidgetSurface())
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .shadow(color: .black.opacity(0.12), radius: 10, y: 3)
     }

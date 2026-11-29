@@ -36,12 +36,13 @@ targets:
     sources:
       - App
       - Shared
-      - path: Widget/WidgetViews.swift
     dependencies:
       - package: KangChargeCore
         product: KangChargeCore
       - package: KangChargeCore
         product: KangChargeUI
+      - package: KangChargeCore
+        product: KangChargeWidgetUI
       - target: KangChargeWidget
         embed: true
         codeSign: true
@@ -65,6 +66,8 @@ targets:
         product: KangChargeCore
       - package: KangChargeCore
         product: KangChargeUI
+      - package: KangChargeCore
+        product: KangChargeWidgetUI
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).kangcharge.mac.widget

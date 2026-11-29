@@ -21,9 +21,25 @@ struct DashboardView: View {
     @State private var selection: SidebarDestination = .overview
     @State private var showChangelog = false
 
-    init(initialSelection: SidebarDestination = .overview) {
+    /// v2.2 prototype gate: adaptive Bento Overview + Widget Store (previews only until approved).
+    private let bentoOverview: Bool
+    @StateObject private var widgetLayout = KCWidgetLayoutStore(platform: .mac, inMemory: ChargerStore.isRunningInPreview)
+    @State private var isEditingBoard = false
+    @State private var isStoreOpen = false
+
+    init(
+        initialSelection: SidebarDestination = .overview,
+        bentoOverview: Bool = false,
+        storeOpen: Bool = false,
+        editingBoard: Bool = false
+    ) {
         _selection = State(initialValue: initialSelection)
+        self.bentoOverview = bentoOverview
+        _isStoreOpen = State(initialValue: storeOpen)
+        _isEditingBoard = State(initialValue: editingBoard)
     }
+
+    private var showsWidgetStore: Bool { bentoOverview && selection == .overview }
 
     private var canvasBg: Color { KCStyle.canvasBackground(for: colorScheme) }
 
@@ -56,7 +72,7 @@ struct DashboardView: View {
                     if selection != .controls {
                         HStack(spacing: 10) {
                             FloatingControlBar()
-                            FloatingUtilityDock()
+                            FloatingUtilityDock(isStoreOpen: showsWidgetStore ? $isStoreOpen : nil)
                         }
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                     } else {
@@ -70,7 +86,13 @@ struct DashboardView: View {
                 .animation(.spring(response: 0.28, dampingFraction: 0.85), value: selection)
                 .padding(.bottom, 14)
                 .padding(.horizontal, 20)
+
+                if showsWidgetStore && isStoreOpen {
+                    widgetStorePanel
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
+            .animation(.spring(response: 0.32, dampingFraction: 0.86), value: isStoreOpen)
         }
         .navigationSplitViewStyle(.balanced)
         .sheet(isPresented: $showChangelog) {
@@ -137,7 +159,7 @@ struct DashboardView: View {
                 ForEach(store.ports) { port in
                     NavigationLink(value: SidebarDestination.port(port.index)) {
                         HStack(spacing: 8) {
-                            Image(systemName: DeviceSymbol.systemName(for: port))
+                            Image(systemName: KCDeviceSymbol.systemName(for: port, style: .hardware))
                                 .font(.system(size: 13))
                                 .foregroundStyle(port.isCharging ? .primary : .secondary)
                                 .frame(width: 18)
@@ -222,13 +244,40 @@ struct DashboardView: View {
         }
     }
 
+    // MARK: - Widget Store Panel (rises from the tool island)
+
+    private var widgetStorePanel: some View {
+        HStack {
+            Spacer()
+            KCWidgetStoreView(layout: widgetLayout, isEditingBoard: $isEditingBoard) {
+                isStoreOpen = false
+            }
+            .frame(width: 400, height: 500)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
+            .shadow(color: .black.opacity(0.22), radius: 24, y: 10)
+        }
+        .padding(.trailing, 20)
+        .padding(.bottom, 66)
+        .frame(maxHeight: .infinity, alignment: .bottom)
+    }
+
     // MARK: - Detail Canvas Router
 
     @ViewBuilder
     private var detailCanvas: some View {
         switch selection {
         case .overview:
-            OverviewCanvas(onSelectPort: { selection = .port($0.index) })
+            if bentoOverview {
+                BentoOverviewCanvas(
+                    layout: widgetLayout,
+                    isEditing: $isEditingBoard,
+                    onSelectPort: { selection = .port($0.index) },
+                    onOpenEnergy: { selection = .energy }
+                )
+            } else {
+                OverviewCanvas(onSelectPort: { selection = .port($0.index) })
+            }
         case .energy:
             EnergyCalendarCanvas()
         case .controls:

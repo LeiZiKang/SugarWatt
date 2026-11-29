@@ -39,7 +39,7 @@ struct PowerWidget: Widget {
 struct EnergyHeatmapWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: AppConfig.heatmapWidgetKind, provider: PowerProvider()) { entry in
-            EnergyHeatmapWidgetView(entry: entry)
+            IOSHeatmapWidgetView(entry: entry)
         }
         .configurationDisplayName("Daily Energy")
         .description("GitHub-style daily charging energy heatmap.")

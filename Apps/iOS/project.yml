@@ -43,6 +43,8 @@ targets:
         product: KangChargeCore
       - package: KangChargeCore
         product: KangChargeUI
+      - package: KangChargeCore
+        product: KangChargeWidgetUI
       - target: KangChargeiOSWidget
         embed: true
       - target: KangChargeWatch
@@ -94,6 +96,8 @@ targets:
         product: KangChargeCore
       - package: KangChargeCore
         product: KangChargeUI
+      - package: KangChargeCore
+        product: KangChargeWidgetUI
     info:
       path: Widgets/iOS/Info.plist
       properties:

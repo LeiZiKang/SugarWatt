@@ -3,6 +3,7 @@ import SwiftUI
 import AppKit
 import KangChargeCore
 import KangChargeUI
+import KangChargeWidgetUI
 
 enum DebugSnapshot {
     @MainActor
@@ -26,11 +27,12 @@ enum DebugSnapshot {
     static func renderAll(store: ChargerStore, dir: URL) {
         let schemes: [(String, ColorScheme)] = [("light", .light), ("dark", .dark)]
         let snapshot = store.snapshot ?? KCDemo.snapshot()
-        let entry = ChargerEntry(
+        let entry = KCWidgetEntry(
             date: .now,
             snapshot: snapshot,
             energySummary: KCDemo.energySummary(weeks: 26),
-            isStale: false
+            isStale: false,
+            batteryByPort: PortBatteryCache.demoSample
         )
 
         for (suffix, scheme) in schemes {
@@ -71,11 +73,11 @@ enum DebugSnapshot {
             write(menu, scale: 2, to: dir.appendingPathComponent("menubar-\(suffix).png"))
 
             let widgetSizes: [(String, CGSize, AnyView)] = [
-                ("widget-small-\(suffix)", CGSize(width: 170, height: 170), AnyView(SmallPowerWidget(entry: entry))),
-                ("widget-medium-\(suffix)", CGSize(width: 364, height: 170), AnyView(MediumPowerWidget(entry: entry))),
-                ("widget-large-\(suffix)", CGSize(width: 364, height: 382), AnyView(LargePowerWidget(entry: entry))),
-                ("widget-heatmap-medium-\(suffix)", CGSize(width: 364, height: 170), AnyView(EnergyHeatmapWidgetView(entry: entry, overrideFamily: .systemMedium))),
-                ("widget-heatmap-large-\(suffix)", CGSize(width: 364, height: 382), AnyView(EnergyHeatmapWidgetView(entry: entry, overrideFamily: .systemLarge))),
+                ("widget-small-\(suffix)", CGSize(width: 170, height: 170), AnyView(KCSmallPowerWidget(entry: entry))),
+                ("widget-medium-\(suffix)", CGSize(width: 364, height: 170), AnyView(KCMediumPowerWidget(entry: entry))),
+                ("widget-large-\(suffix)", CGSize(width: 364, height: 382), AnyView(KCLargePowerWidget(entry: entry))),
+                ("widget-heatmap-medium-\(suffix)", CGSize(width: 364, height: 170), AnyView(KCEnergyHeatmapWidget(entry: entry, size: .medium, variant: .mac))),
+                ("widget-heatmap-large-\(suffix)", CGSize(width: 364, height: 382), AnyView(KCEnergyHeatmapWidget(entry: entry, size: .large, variant: .mac))),
             ]
             for (name, size, view) in widgetSizes {
                 let card = view
@@ -120,7 +122,7 @@ enum DebugSnapshot {
                     .padding(.bottom, 2)
                 ForEach(store.ports) { port in
                     HStack(spacing: 8) {
-                        Image(systemName: DeviceSymbol.systemName(for: port))
+                        Image(systemName: KCDeviceSymbol.systemName(for: port, style: .hardware))
                             .font(.caption)
                             .foregroundStyle(port.isCharging ? .primary : .secondary)
                             .frame(width: 16)

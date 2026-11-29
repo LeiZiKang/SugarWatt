@@ -11,7 +11,8 @@ let package = Package(
     ],
     products: [
         .library(name: "KangChargeCore", targets: ["KangChargeCore"]),
-        .library(name: "KangChargeUI", targets: ["KangChargeUI"])
+        .library(name: "KangChargeUI", targets: ["KangChargeUI"]),
+        .library(name: "KangChargeWidgetUI", targets: ["KangChargeWidgetUI"])
     ],
     targets: [
         .target(
@@ -22,6 +23,11 @@ let package = Package(
             name: "KangChargeUI",
             dependencies: ["KangChargeCore"],
             path: "Sources/KangChargeUI"
+        ),
+        .target(
+            name: "KangChargeWidgetUI",
+            dependencies: ["KangChargeCore", "KangChargeUI"],
+            path: "Sources/KangChargeWidgetUI"
         ),
         .testTarget(
             name: "KangChargeCoreTests",

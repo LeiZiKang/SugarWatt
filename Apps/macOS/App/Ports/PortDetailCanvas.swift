@@ -38,7 +38,7 @@ struct PortDetailCanvas: View {
                             .fill(Color.primary.opacity(0.055))
                             .frame(width: 56, height: 56)
                             .overlay {
-                                Image(systemName: DeviceSymbol.systemName(for: port))
+                                Image(systemName: KCDeviceSymbol.systemName(for: port, style: .hardware))
                                     .font(.system(size: 24, weight: .regular))
                                     .foregroundStyle(port.enabled ? .primary : .tertiary)
                             }
@@ -59,7 +59,7 @@ struct PortDetailCanvas: View {
                             Text(port.enabled ? L("On", "开启") : L("Off", "关闭"))
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
-                            KCSwitch(isOn: Binding(
+                            PortSwitch(isOn: Binding(
                                 get: { port.enabled },
                                 set: { newValue in
                                     if !newValue && port.isCharging { confirmOff = true }

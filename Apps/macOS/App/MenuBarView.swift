@@ -90,7 +90,7 @@ struct MenuBarPanel: View {
             VStack(spacing: 6) {
                 ForEach(store.ports) { port in
                     HStack(spacing: 8) {
-                        PortBadgeCircle(port: port, size: 22)
+                        KCPortBadge(port: port, size: 22)
                         Text(port.deviceName ?? (port.isCharging ? (KCFormat.protocolTag(port.protocolName) ?? KCFormat.portDisplayName(port)) : KCFormat.portDisplayName(port)))
                             .font(.callout)
                             .foregroundStyle(port.isCharging ? .primary : .secondary)
@@ -101,10 +101,10 @@ struct MenuBarPanel: View {
                             .monospacedDigit()
                             .foregroundStyle(port.isCharging ? .primary : .secondary)
                         if port.isCharging {
-                            KCSwitch(isOn: Binding(
+                            PortSwitch(isOn: Binding(
                                 get: { true },
                                 set: { if !$0 { store.setPort(port.index, on: false) } }
-                            ), scale: 0.88)
+                            ), style: .control(scale: 0.88))
                             .disabled(store.busy.contains("port-\(port.index)"))
                         } else {
                             Button(L("Idle", "空闲")) {

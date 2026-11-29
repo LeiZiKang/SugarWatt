@@ -176,7 +176,14 @@ struct OverviewBody: View {
 
             VStack(spacing: 2) {
                 ForEach(store.ports) { port in
-                    PortListRow(port: port, onSelect: { onSelectPort(port) })
+                    KCPortRow(
+                        port: port,
+                        variant: .mac,
+                        batteryFraction: store.pd[port.index]?.batteryFraction,
+                        isBusy: store.busy.contains("port-\(port.index)"),
+                        onSelect: { onSelectPort(port) },
+                        onSetPower: { store.setPort(port.index, on: $0) }
+                    )
                 }
             }
         }

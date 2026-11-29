@@ -168,80 +168,13 @@ extension WidgetBoardCanvas {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
             ForEach(snapshot.ports) { port in
-                let batteryFraction = model.pdStatus[port.index]?.batteryFraction
-                HStack(spacing: 10) {
-                    Button { onSelectPort(port) } label: {
-                        HStack(spacing: 10) {
-                            ZStack {
-                                Circle()
-                                    .fill(KCStyle.surfaceTile(for: colorScheme).opacity(port.isCharging ? 1.0 : 0.65))
-                                Circle()
-                                    .stroke(Color.primary.opacity(0.08), lineWidth: 1.8)
-                                if let batteryFraction, port.isCharging {
-                                    Circle()
-                                        .trim(from: 0, to: batteryFraction)
-                                        .stroke(KCStyle.charging, style: StrokeStyle(lineWidth: 2.2, lineCap: .round))
-                                        .rotationEffect(.degrees(-90))
-                                }
-                                Image(systemName: KCDeviceSymbol.systemName(for: port))
-                                    .font(.system(size: 13.5, weight: .regular))
-                                    .foregroundStyle(port.isCharging ? .primary : .tertiary)
-                            }
-                            .frame(width: 36, height: 36)
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 5) {
-                                    Text(port.deviceName ?? KCFormat.portDisplayName(port))
-                                        .font(.subheadline.weight(.medium))
-                                        .foregroundStyle(port.isCharging ? .primary : .secondary)
-                                        .lineLimit(1)
-                                    if port.deviceName != nil {
-                                        Text(KCFormat.portDisplayName(port))
-                                            .font(.system(size: 10, weight: .medium))
-                                            .foregroundStyle(.tertiary)
-                                            .padding(.horizontal, 5)
-                                            .padding(.vertical, 1)
-                                            .background(Capsule().fill(Color.primary.opacity(0.05)))
-                                    }
-                                    if let batteryFraction, port.isCharging {
-                                        Text("\(Int((batteryFraction * 100).rounded()))%")
-                                            .font(.caption2.weight(.semibold))
-                                            .foregroundStyle(KCStyle.charging)
-                                            .monospacedDigit()
-                                    }
-                                }
-                                Text(port.isCharging
-                                     ? "\(KCFormat.volts(port.voltage)) · \(KCFormat.amps(port.current))"
-                                     : "Idle · Up to \(Int(port.maxPower)) W")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                                    .monospacedDigit()
-                            }
-                            Spacer(minLength: 4)
-                            VStack(alignment: .trailing, spacing: 3) {
-                                Text(port.isCharging ? "\(KCFormat.watts(port.power)) W" : (port.enabled ? "Idle" : "Off"))
-                                    .font(.subheadline.weight(.semibold))
-                                    .monospacedDigit()
-                                    .foregroundStyle(port.isCharging ? .primary : .tertiary)
-                                PowerPressureMeter(
-                                    watts: port.isCharging ? port.power : 0,
-                                    maxWatts: port.maxPower,
-                                    segments: 6,
-                                    segmentWidth: 5.5,
-                                    segmentHeight: 5.5,
-                                    animated: ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1"
-                                )
-                            }
-
-                            Image(systemName: "chevron.right")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(.quaternary)
-                                .padding(.leading, 2)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
+                KCPortRow(
+                    port: port,
+                    variant: .phone,
+                    batteryFraction: model.pdStatus[port.index]?.batteryFraction,
+                    animatedMeter: ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] != "1",
+                    onSelect: { onSelectPort(port) }
+                )
                 if port.index != snapshot.ports.last?.index {
                     Divider().opacity(0.45)
                 }

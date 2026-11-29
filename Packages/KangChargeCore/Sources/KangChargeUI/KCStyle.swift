@@ -113,8 +113,17 @@ public enum KCFormat {
 
 /// Maps connected device names and port states to restrained Apple SF Symbols across macOS, iOS, watchOS, and widgets.
 public enum KCDeviceSymbol {
-    public static func systemName(for port: PortSnapshot) -> String {
-        if !port.isCharging { return "power" }
+    /// `.status` (widgets / iOS): idle ports show `power`.
+    /// `.hardware` (macOS rows): disabled → `power`, idle → connector glyph.
+    public enum Style: Sendable { case status, hardware }
+
+    public static func systemName(for port: PortSnapshot, style: Style = .status) -> String {
+        switch style {
+        case .status:
+            if !port.isCharging { return "power" }
+        case .hardware:
+            if !port.enabled { return "power" }
+        }
         let name = (port.deviceName ?? "").lowercased()
         if name.contains("macbook") || name.contains("laptop") || name.contains("thinkpad") {
             return "laptopcomputer"
@@ -139,6 +148,9 @@ public enum KCDeviceSymbol {
         }
         if name.contains("camera") {
             return "camera"
+        }
+        if style == .hardware, !port.isCharging {
+            return port.connector == "A" ? "cable.connector" : "bolt.horizontal"
         }
         return "bolt.fill"
     }

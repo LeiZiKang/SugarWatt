@@ -1,104 +1,91 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 import KangChargeUI
 
-// MARK: - iOS 26 Phone-Style Companion Floating Utility Dock (Refresh + Settings)
+// MARK: - Split Floating Tool Island ([Refresh | + Widget Store | Settings])
 
 struct FloatingUtilityDock: View {
     private enum HoverTarget: Equatable {
         case refresh
+        case store
         case settings
+
+        var title: String {
+            switch self {
+            case .refresh: return L("Refresh", "刷新")
+            case .store: return L("Widget Store", "组件商店")
+            case .settings: return L("Settings", "设置")
+            }
+        }
+
+        var shortcut: String {
+            switch self {
+            case .refresh: return "⌘R"
+            case .store: return "⌘K"
+            case .settings: return "⌘,"
+            }
+        }
     }
 
+    /// When provided, the island shows the `+` Widget Store button bound to this state.
+    var isStoreOpen: Binding<Bool>?
+
     @EnvironmentObject private var store: ChargerStore
-    @Environment(\.colorScheme) private var colorScheme
     @State private var hovered: HoverTarget?
     @State private var spinTurns: Double = 0
+
+    private func hover(_ target: HoverTarget) -> (Bool) -> Void {
+        { over in hovered = over ? target : (hovered == target ? nil : hovered) }
+    }
+
+    private var divider: some View {
+        Divider().frame(height: 14).opacity(0.6)
+    }
 
     var body: some View {
         HStack(spacing: 4) {
             Button {
-                withAnimation(.easeInOut(duration: 0.55)) {
-                    spinTurns += 1
-                }
+                withAnimation(.easeInOut(duration: 0.55)) { spinTurns += 1 }
                 Task { await store.refreshAll() }
             } label: {
-                Image(systemName: "arrow.clockwise")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(hovered == .refresh ? .primary : .secondary)
-                    .rotationEffect(.degrees(360 * spinTurns))
-                    .frame(width: 30, height: 30)
-                    .background {
-                        if hovered == .refresh {
-                            Circle().fill(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
-                        }
-                    }
-                    .contentShape(Circle())
+                KCDockIconLabel(symbol: "arrow.clockwise", isHovered: hovered == .refresh, rotation: 360 * spinTurns)
             }
             .buttonStyle(.plain)
             .keyboardShortcut("r", modifiers: .command)
-            .onHover { over in
-                hovered = over ? .refresh : (hovered == .refresh ? nil : hovered)
-            }
+            .onHover(perform: hover(.refresh))
             .accessibilityLabel(L("Refresh", "刷新"))
 
-            Divider()
-                .frame(height: 14)
-                .opacity(0.6)
+            if let isStoreOpen {
+                divider
+                Button {
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) { isStoreOpen.wrappedValue.toggle() }
+                } label: {
+                    KCDockIconLabel(symbol: "plus", isActive: isStoreOpen.wrappedValue, isHovered: hovered == .store)
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut("k", modifiers: .command)
+                .onHover(perform: hover(.store))
+                .accessibilityLabel(L("Widget Store", "组件商店"))
+            }
+
+            divider
 
             SettingsLink {
-                Image(systemName: "gearshape")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(hovered == .settings ? .primary : .secondary)
-                    .frame(width: 30, height: 30)
-                    .background {
-                        if hovered == .settings {
-                            Circle().fill(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
-                        }
-                    }
-                    .contentShape(Circle())
+                KCDockIconLabel(symbol: "gearshape", isHovered: hovered == .settings)
             }
             .buttonStyle(.plain)
-            .onHover { over in
-                hovered = over ? .settings : (hovered == .settings ? nil : hovered)
-            }
+            .onHover(perform: hover(.settings))
             .accessibilityLabel(L("Settings", "设置"))
         }
         .padding(.horizontal, 6)
         .padding(.vertical, 5)
         .frame(height: 40)
-        .background(.regularMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
-        .shadow(color: .black.opacity(0.14), radius: 16, y: 6)
+        .kcGlassCapsule()
         .overlay(alignment: .top) {
-            if let hovered {
-                HStack(spacing: 6) {
-                    Text(hovered == .refresh ? L("Refresh", "刷新") : L("Settings", "设置"))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(hovered == .refresh ? "⌘R" : "⌘,")
-                        .font(.system(size: 10, weight: .medium, design: .monospaced))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 4)
-                        .padding(.vertical, 1)
-                        .background(
-                            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .fill(Color.primary.opacity(0.08))
-                        )
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.75)
-                )
-                .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
-                .fixedSize()
-                .offset(y: -42)
-                .allowsHitTesting(false)
-                .transition(.opacity.combined(with: .offset(y: 4)))
+            if let hovered, !(hovered == .store && isStoreOpen?.wrappedValue == true) {
+                KCDockHoverHint(title: hovered.title, shortcut: hovered.shortcut)
+                    .offset(y: -42)
+                    .transition(.opacity.combined(with: .offset(y: 4)))
             }
         }
         .animation(.easeOut(duration: 0.14), value: hovered)
