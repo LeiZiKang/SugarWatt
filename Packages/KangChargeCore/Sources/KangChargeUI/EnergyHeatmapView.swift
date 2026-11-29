@@ -34,6 +34,8 @@ public struct CalendarHeatmapView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var selectedID: String?
+    @State private var hoveredCell: CalendarHeatmapCell?
+    @State private var hoveredPoint: CGPoint?
 
     private static let monthFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -75,7 +77,7 @@ public struct CalendarHeatmapView: View {
         return max(5, min(maxCellSize, floor(fitWidth * 2) / 2))
     }
 
-    private func cell(at point: CGPoint, totalWidth: CGFloat) -> CalendarHeatmapCell? {
+    private func cellHit(at point: CGPoint, totalWidth: CGFloat) -> (cell: CalendarHeatmapCell, center: CGPoint)? {
         let size = cellSize(for: totalWidth)
         let stride = size + cellSpacing
         guard stride > 0 else { return nil }
@@ -87,7 +89,11 @@ public struct CalendarHeatmapView: View {
         guard col >= 0, col < colCount, row >= 0, row < 7 else { return nil }
         let idx = col * 7 + row
         guard idx >= 0, idx < cells.count else { return nil }
-        return cells[idx]
+        let center = CGPoint(
+            x: weekdayLabelWidth + CGFloat(col) * stride + size / 2,
+            y: monthHeaderHeight + CGFloat(row) * stride + size / 2
+        )
+        return (cells[idx], center)
     }
 
     /// Computes (columnIndex, monthLabel) pairs for columns where a new month starts.
@@ -163,7 +169,9 @@ public struct CalendarHeatmapView: View {
                     let path = Path(roundedRect: rect, cornerRadius: cornerRadius, style: .continuous)
                     context.fill(path, with: .color(palette[item.level]))
                     if item.id == selectedID {
-                        context.stroke(path, with: .color(highlightStroke), lineWidth: 1.2)
+                        let highlightRect = rect.insetBy(dx: -1, dy: -1)
+                        let highlightPath = Path(roundedRect: highlightRect, cornerRadius: cornerRadius + 0.8, style: .continuous)
+                        context.stroke(highlightPath, with: .color(highlightStroke), lineWidth: 1.8)
                     }
                 }
             }
@@ -173,24 +181,66 @@ public struct CalendarHeatmapView: View {
                     .contentShape(Rectangle())
                     #if os(macOS) || os(iOS)
                     .onTapGesture { location in
-                        let hit = cell(at: location, totalWidth: geo.size.width)
-                        selectedID = (hit?.id == selectedID) ? nil : hit?.id
-                        onSelect?(selectedID == nil ? nil : hit)
+                        let hit = cellHit(at: location, totalWidth: geo.size.width)
+                        if hit?.cell.id == selectedID {
+                            selectedID = nil
+                            hoveredCell = nil
+                            hoveredPoint = nil
+                            onSelect?(nil)
+                        } else {
+                            selectedID = hit?.cell.id
+                            hoveredCell = hit?.cell
+                            hoveredPoint = hit?.center
+                            onSelect?(hit?.cell)
+                        }
                     }
                     #endif
                     #if os(macOS)
                     .onContinuousHover { phase in
                         switch phase {
                         case .active(let location):
-                            let hit = cell(at: location, totalWidth: geo.size.width)
-                            selectedID = hit?.id
-                            onSelect?(hit)
+                            let hit = cellHit(at: location, totalWidth: geo.size.width)
+                            selectedID = hit?.cell.id
+                            hoveredCell = hit?.cell
+                            hoveredPoint = hit?.center
+                            onSelect?(hit?.cell)
                         case .ended:
                             selectedID = nil
+                            hoveredCell = nil
+                            hoveredPoint = nil
                             onSelect?(nil)
                         }
                     }
                     #endif
+                    .overlay(alignment: .topLeading) {
+                        if let hoveredCell, let pt = hoveredPoint {
+                            let clampedX = min(max(pt.x, 78), max(78, geo.size.width - 78))
+                            let tipY = max(-22, pt.y - 30)
+                            HStack(spacing: 6) {
+                                Circle()
+                                    .fill(palette[hoveredCell.level])
+                                    .frame(width: 7, height: 7)
+                                Text(hoveredCell.date.formatted(date: .abbreviated, time: .omitted))
+                                    .font(.caption2.weight(.medium))
+                                    .foregroundStyle(.secondary)
+                                Text("·")
+                                    .foregroundStyle(.tertiary)
+                                Text(hoveredCell.valueText)
+                                    .font(.caption2.weight(.semibold))
+                                    .monospacedDigit()
+                                    .foregroundStyle(.primary)
+                            }
+                            .fixedSize()
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 5)
+                            .background(.regularMaterial, in: Capsule())
+                            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.75))
+                            .shadow(color: .black.opacity(0.22), radius: 8, y: 3)
+                            .position(x: clampedX, y: tipY)
+                            .allowsHitTesting(false)
+                            .transition(.opacity)
+                        }
+                    }
             } else {
                 canvas
             }

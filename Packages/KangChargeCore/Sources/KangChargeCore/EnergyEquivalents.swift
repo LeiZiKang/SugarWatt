@@ -66,74 +66,26 @@ public enum EnergyEquivalentsCatalog {
     public static let remoteURLs: [URL] = [remoteURL, fallbackRemoteURL]
     private static let cacheKey = "sugarwatt.equivalents.cache.v1"
 
-    /// Curated, scientifically grounded offline fallback catalog.
+    /// Curated, fun, scientifically grounded offline fallback catalog.
     public static let bundledRules: [EnergyEquivalentRule] = [
-        EnergyEquivalentRule(
-            id: "iphone_charge",
-            symbol: "iphone",
-            kwhPerUnit: 0.017,
-            titleEn: "iPhone 16 Pro charges",
-            titleZh: "台 iPhone 充满电",
-            unitEn: "charges",
-            unitZh: "次",
-            minKwh: 0.005,
-            maxKwh: 25
-        ),
-        EnergyEquivalentRule(
-            id: "espresso",
-            symbol: "cup.and.saucer.fill",
-            kwhPerUnit: 0.025,
-            titleEn: "Cups of espresso brewed",
-            titleZh: "杯意式浓缩咖啡",
-            unitEn: "cups",
-            unitZh: "杯",
-            minKwh: 0.01,
-            maxKwh: 40
-        ),
-        EnergyEquivalentRule(
-            id: "macbook_charge",
-            symbol: "laptopcomputer",
-            kwhPerUnit: 0.070,
-            titleEn: "MacBook Pro full charges",
-            titleZh: "次 MacBook Pro 满充",
-            unitEn: "charges",
-            unitZh: "次",
-            minKwh: 0.05,
-            maxKwh: nil
-        ),
-        EnergyEquivalentRule(
-            id: "kettle_boil",
-            symbol: "flame.fill",
-            kwhPerUnit: 0.11,
-            titleEn: "1L kettles boiled",
-            titleZh: "壶 1L 烧开的热水",
-            unitEn: "kettles",
-            unitZh: "壶",
-            minKwh: 0.10,
-            maxKwh: nil
-        ),
-        EnergyEquivalentRule(
-            id: "ev_km",
-            symbol: "car.fill",
-            kwhPerUnit: 0.145,
-            titleEn: "EV highway range",
-            titleZh: "电动车续航里程",
-            unitEn: "km",
-            unitZh: "公里",
-            minKwh: 0.50,
-            maxKwh: nil
-        ),
-        EnergyEquivalentRule(
-            id: "laundry",
-            symbol: "washer.fill",
-            kwhPerUnit: 0.85,
-            titleEn: "Loads of laundry",
-            titleZh: "桶滚筒洗衣机清洗",
-            unitEn: "loads",
-            unitZh: "次",
-            minKwh: 2.0,
-            maxKwh: nil
-        ),
+        EnergyEquivalentRule(id: "airpods_charge", symbol: "airpodspro", kwhPerUnit: 0.0015, titleEn: "AirPods Pro full charges", titleZh: "次 AirPods Pro 满充", unitEn: "charges", unitZh: "次", minKwh: 0.001, maxKwh: 2),
+        EnergyEquivalentRule(id: "switch_hour", symbol: "gamecontroller.fill", kwhPerUnit: 0.014, titleEn: "Hours of Switch gaming", titleZh: "小时 Switch 掌机畅玩", unitEn: "hrs", unitZh: "小时", minKwh: 0.005, maxKwh: 30),
+        EnergyEquivalentRule(id: "iphone_charge", symbol: "iphone", kwhPerUnit: 0.017, titleEn: "iPhone 16 Pro charges", titleZh: "台 iPhone 充满电", unitEn: "charges", unitZh: "次", minKwh: 0.005, maxKwh: 40),
+        EnergyEquivalentRule(id: "espresso", symbol: "cup.and.saucer.fill", kwhPerUnit: 0.025, titleEn: "Cups of espresso brewed", titleZh: "杯意式浓缩咖啡", unitEn: "cups", unitZh: "杯", minKwh: 0.01, maxKwh: 50),
+        EnergyEquivalentRule(id: "drone_flight", symbol: "airplane", kwhPerUnit: 0.031, titleEn: "DJI Mini drone flights", titleZh: "次无人机满电起飞", unitEn: "flights", unitZh: "次", minKwh: 0.015, maxKwh: 60),
+        EnergyEquivalentRule(id: "toast_slice", symbol: "flame.fill", kwhPerUnit: 0.038, titleEn: "Slices of golden toast", titleZh: "片香脆吐司烤好", unitEn: "slices", unitZh: "片", minKwh: 0.02, maxKwh: 80),
+        EnergyEquivalentRule(id: "macbook_charge", symbol: "laptopcomputer", kwhPerUnit: 0.070, titleEn: "MacBook Pro full charges", titleZh: "次 MacBook Pro 满充", unitEn: "charges", unitZh: "次", minKwh: 0.05, maxKwh: nil),
+        EnergyEquivalentRule(id: "kettle_boil", symbol: "mug.fill", kwhPerUnit: 0.11, titleEn: "1L kettles boiled", titleZh: "壶 1L 烧开的热水", unitEn: "kettles", unitZh: "壶", minKwh: 0.08, maxKwh: nil),
+        EnergyEquivalentRule(id: "ev_km", symbol: "car.fill", kwhPerUnit: 0.145, titleEn: "EV highway range", titleZh: "公里新能源车续航", unitEn: "km", unitZh: "公里", minKwh: 0.10, maxKwh: nil),
+        EnergyEquivalentRule(id: "ps5_hour", symbol: "tv.fill", kwhPerUnit: 0.16, titleEn: "Hours of PS5 4K gaming", titleZh: "小时 PS5 4K 主机畅玩", unitEn: "hrs", unitZh: "小时", minKwh: 0.10, maxKwh: nil),
+        EnergyEquivalentRule(id: "movie_cinema", symbol: "film.fill", kwhPerUnit: 0.24, titleEn: "4K OLED movie nights", titleZh: "场 4K OLED 家庭影院", unitEn: "movies", unitZh: "场", minKwh: 0.15, maxKwh: nil),
+        EnergyEquivalentRule(id: "ai_gpu_hour", symbol: "cpu.fill", kwhPerUnit: 0.35, titleEn: "Hours of RTX 4090 AI inference", titleZh: "小时旗舰显卡跑大模型", unitEn: "hrs", unitZh: "小时", minKwh: 0.20, maxKwh: nil),
+        EnergyEquivalentRule(id: "air_fryer", symbol: "oven.fill", kwhPerUnit: 0.45, titleEn: "Batches of air-fried fries", titleZh: "锅空气炸锅脆薯条", unitEn: "batches", unitZh: "锅", minKwh: 0.25, maxKwh: nil),
+        EnergyEquivalentRule(id: "ebike_charge", symbol: "bicycle", kwhPerUnit: 0.50, titleEn: "E-bike full charges", titleZh: "次电助力单车满充", unitEn: "charges", unitZh: "次", minKwh: 0.30, maxKwh: nil),
+        EnergyEquivalentRule(id: "laundry", symbol: "washer.fill", kwhPerUnit: 0.85, titleEn: "Loads of laundry", titleZh: "桶滚筒洗衣机清洗", unitEn: "loads", unitZh: "桶", minKwh: 0.50, maxKwh: nil),
+        EnergyEquivalentRule(id: "ac_hour", symbol: "snowflake", kwhPerUnit: 1.1, titleEn: "Hours of summer AC", titleZh: "小时夏日空调续命", unitEn: "hrs", unitZh: "小时", minKwh: 0.80, maxKwh: nil),
+        EnergyEquivalentRule(id: "highspeed_rail", symbol: "tram.fill", kwhPerUnit: 2.2, titleEn: "Passenger-km on high-speed rail", titleZh: "人·公里高铁疾驰", unitEn: "km", unitZh: "公里", minKwh: 1.5, maxKwh: nil),
+        EnergyEquivalentRule(id: "hot_shower", symbol: "shower.fill", kwhPerUnit: 3.5, titleEn: "Hot electric showers", titleZh: "次酣畅热水澡", unitEn: "showers", unitZh: "次", minKwh: 2.0, maxKwh: nil),
     ]
 
     public static func activeRules() -> [EnergyEquivalentRule] {
@@ -183,7 +135,8 @@ public enum EnergyEquivalentsCatalog {
     }
 
     /// Picks up to `limit` relatable equivalents scaled to the user's total accumulated energy.
-    public static func equivalents(forTotalWattHours totalWh: Double, limit: Int = 3) -> [ComputedEnergyEquivalent] {
+    /// Pass `page` to rotate through additional equivalents in the catalog.
+    public static func equivalents(forTotalWattHours totalWh: Double, limit: Int = 3, page: Int = 0) -> [ComputedEnergyEquivalent] {
         let kwh = max(0, totalWh / 1000)
         guard kwh > 0.001 else { return [] }
 
@@ -195,9 +148,15 @@ public enum EnergyEquivalentsCatalog {
         }
 
         let pool = matched.count >= limit ? matched : rules.filter { $0.kwhPerUnit > 0 }
+        guard !pool.isEmpty else { return [] }
         // Prefer larger-scale items when total kWh is large, smaller items when total kWh is small
-        let ordered = kwh >= 5 ? pool.reversed() : pool
-        return ordered.prefix(limit).map { rule in
+        let ordered = Array(kwh >= 5 ? pool.reversed() : pool)
+        let start = (max(0, page) * limit) % ordered.count
+        var slice: [EnergyEquivalentRule] = []
+        for offset in 0..<min(limit, ordered.count) {
+            slice.append(ordered[(start + offset) % ordered.count])
+        }
+        return slice.map { rule in
             let count = kwh / rule.kwhPerUnit
             let formatted: String
             if count >= 100 {

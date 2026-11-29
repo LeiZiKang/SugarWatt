@@ -316,6 +316,7 @@ public struct EnergyTimePatternChart: View {
 public struct EnergyEquivalentsCard: View {
     public let totalWattHours: Double
     @Environment(\.colorScheme) private var colorScheme
+    @State private var page = 0
 
     public init(totalWattHours: Double) {
         self.totalWattHours = totalWattHours
@@ -324,7 +325,7 @@ public struct EnergyEquivalentsCard: View {
     private var zh: Bool { Locale.kcPrefersChinese }
 
     public var body: some View {
-        let items = EnergyEquivalentsCatalog.equivalents(forTotalWattHours: totalWattHours, limit: 3)
+        let items = EnergyEquivalentsCatalog.equivalents(forTotalWattHours: totalWattHours, limit: 3, page: page)
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
@@ -333,9 +334,19 @@ public struct EnergyEquivalentsCard: View {
                          : "\(KCFormat.energy(wattHours: totalWattHours)) in real life")
                         .font(.headline)
                     Spacer()
-                    Text(zh ? "趣味道具换算" : "Energy Equivalents")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                    Button {
+                        withAnimation(.snappy(duration: 0.22)) {
+                            page += 1
+                        }
+                    } label: {
+                        Label(zh ? "换一组" : "Shuffle", systemImage: "shuffle")
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3.5)
+                            .background(Capsule().fill(Color.primary.opacity(0.06)))
+                    }
+                    .buttonStyle(.plain)
                 }
 
                 HStack(spacing: 12) {
