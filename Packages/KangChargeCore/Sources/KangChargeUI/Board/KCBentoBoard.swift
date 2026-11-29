@@ -6,6 +6,7 @@ import UIKit
 #endif
 
 /// Light haptic tick on iPhone; no-op elsewhere.
+@MainActor
 func kcHaptic(_ intensity: CGFloat = 0.6) {
     #if os(iOS)
     UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: intensity)

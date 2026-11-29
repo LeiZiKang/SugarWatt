@@ -1,5 +1,47 @@
 [
   {
+    "id": "macos-2.2.0",
+    "version": "2.2.0",
+    "date": "2026-11-29",
+    "platforms": ["macOS"],
+    "titleEn": "Bento Overview, Widget Store & Live Load Chart",
+    "titleZh": "Bento 自由卡片总览、组件商店与实时负载曲线",
+    "highlightsEn": [
+      "New adaptive Bento Overview: free-composition widget cards that reflow from 3 to 2 to 1 columns as the window narrows.",
+      "Added a Widget Store to add, remove, reorder and resize (1×1 / 2×1) Overview cards, with your layout saved automatically.",
+      "Split floating dock: charging mode capsule on the left, Refresh, Widget Store and Settings on the right.",
+      "Desktop-density Live Power card with a budget ring, live load chart (Y/X axes on wide cards, hover readout) and a Charging / Session / Today stat strip.",
+      "Under the hood: one shared widget board for Mac and iPhone, Swift 6 strict concurrency, and a single unified Xcode project."
+    ],
+    "highlightsZh": [
+      "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
+      "新增组件商店：可添加、移除、拖动排序并切换 1×1 / 2×1 尺寸，布局自动保存。",
+      "分体悬浮 Dock：左侧充电模式胶囊，右侧刷新、组件商店与设置。",
+      "桌面级实时功率卡片：功率预算圆环、实时负载曲线（宽卡片显示坐标轴，悬停读数）以及「充电中 / 本次 / 今日」数据条。",
+      "底层升级：Mac 与 iPhone 共用同一套组件看板，全面启用 Swift 6 严格并发，并合并为单一 Xcode 工程。"
+    ]
+  },
+  {
+    "id": "ios-1.3.0",
+    "version": "1.3.0",
+    "date": "2026-11-29",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Unified Widget Board & Swift 6 Foundations",
+    "titleZh": "统一组件看板与 Swift 6 底层升级",
+    "highlightsEn": [
+      "The iPhone Widget Board and Widget Store now share one widget catalog with SugarWatt for Mac, so new cards arrive on both platforms together.",
+      "Live Power, Energy Equivalents, Energy by Port and Charging Rhythm cards now use the same shared design as the Mac.",
+      "Your existing Home layout, Home Screen widgets and Siri shortcuts carry over unchanged.",
+      "Under the hood: Swift 6 strict concurrency across iPhone, Apple Watch and widgets for steadier background refresh."
+    ],
+    "highlightsZh": [
+      "iPhone 组件看板与组件商店改用与 Mac 版共享的同一份组件目录，新卡片会在两端同步上线。",
+      "实时功率、趣味换算、端口电量环与充电节律卡片改用与 Mac 版一致的共享设计。",
+      "原有首页布局、桌面小组件与 Siri 快捷指令全部无缝保留。",
+      "底层升级：iPhone、Apple Watch 与小组件全面启用 Swift 6 严格并发，后台刷新更稳定。"
+    ]
+  },
+  {
     "id": "macos-2.1.0",
     "version": "2.1.0",
     "build": "7",

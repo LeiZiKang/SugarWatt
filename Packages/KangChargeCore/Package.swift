@@ -30,6 +30,11 @@ let package = Package(
             path: "Sources/KangChargeWidgetUI"
         ),
         .testTarget(
+            name: "KangChargeUITests",
+            dependencies: ["KangChargeUI"],
+            path: "Tests/KangChargeUITests"
+        ),
+        .testTarget(
             name: "KangChargeCoreTests",
             dependencies: ["KangChargeCore"],
             path: "Tests/KangChargeCoreTests"
