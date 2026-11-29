@@ -54,8 +54,17 @@ struct DashboardView: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                     if selection != .controls {
-                        FloatingControlBar()
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                        HStack(spacing: 10) {
+                            FloatingControlBar()
+                            FloatingUtilityDock()
+                        }
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    } else {
+                        HStack {
+                            Spacer()
+                            FloatingUtilityDock()
+                        }
+                        .transition(.opacity)
                     }
                 }
                 .animation(.spring(response: 0.28, dampingFraction: 0.85), value: selection)
@@ -64,21 +73,6 @@ struct DashboardView: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
-        .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                Button {
-                    Task { await store.refreshAll() }
-                } label: {
-                    Label(L("Refresh", "刷新"), systemImage: "arrow.clockwise")
-                }
-                .help(L("Refresh now (⌘R)", "立即刷新 (⌘R)"))
-
-                SettingsLink {
-                    Label(L("Settings", "设置"), systemImage: "gearshape")
-                }
-                .help(L("Settings (⌘,)", "设置 (⌘,)"))
-            }
-        }
         .sheet(isPresented: $showChangelog) {
             VStack(spacing: 0) {
                 HStack {
@@ -253,8 +247,10 @@ struct OverviewCanvas: View {
     var onSelectPort: (PortSnapshot) -> Void
 
     var body: some View {
-        ScrollView {
-            OverviewBody(onSelectPort: onSelectPort)
+        GeometryReader { geo in
+            ScrollView {
+                OverviewBody(onSelectPort: onSelectPort, isWideLayout: geo.size.width >= 1060)
+            }
         }
     }
 }
@@ -263,6 +259,7 @@ struct OverviewBody: View {
     @EnvironmentObject private var store: ChargerStore
     @EnvironmentObject private var updater: UpdateChecker
     var onSelectPort: (PortSnapshot) -> Void
+    var isWideLayout: Bool = false
 
     private var fraction: Double {
         store.maxPower > 0 ? store.totalPower / store.maxPower : 0
@@ -347,22 +344,20 @@ struct OverviewBody: View {
 
                 Divider().opacity(0.6)
 
-                // Ports stream (no heavy card boxes, Apple Music track-list cadence)
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(L("Ports", "端口"))
-                            .font(.title3.weight(.semibold))
-                        Spacer()
-                        Text(L("Select a port for PD & cable telemetry", "点按任意端口查看 PD 协议与线材详情"))
-                            .font(.caption)
-                            .foregroundStyle(.tertiary)
-                    }
+                // Ports stream — on wide canvases, pair with cumulative Energy by Port donut on the right
+                if isWideLayout {
+                    HStack(alignment: .top, spacing: 28) {
+                        portsSection
+                            .frame(maxWidth: .infinity, alignment: .leading)
 
-                    VStack(spacing: 2) {
-                        ForEach(store.ports) { port in
-                            PortListRow(port: port, onSelect: { onSelectPort(port) })
-                        }
+                        Divider()
+                            .opacity(0.45)
+
+                        PortEnergyDonutChart(shares: store.energyAnalytics.portShares)
+                            .frame(width: 320, alignment: .leading)
                     }
+                } else {
+                    portsSection
                 }
 
                 Divider().opacity(0.6)
@@ -392,7 +387,7 @@ struct OverviewBody: View {
                         tint: KCStyle.charging,
                         cellSpacing: 3.5,
                         cornerRadius: 3,
-                        maxCellSize: 12.5,
+                        maxCellSize: 13.5,
                         interactive: true,
                         showLegend: true,
                         showHeader: true
@@ -401,9 +396,28 @@ struct OverviewBody: View {
             }
             .padding(.horizontal, 32)
             .padding(.top, 24)
-            .padding(.bottom, 86) // Breathing room above floating glass bar
-            .frame(maxWidth: 900, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 92) // Breathing room above floating glass bar
+            .frame(maxWidth: 1280, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
+    }
+
+    private var portsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(L("Ports", "端口"))
+                    .font(.title3.weight(.semibold))
+                Spacer()
+                Text(L("Select a port for PD & cable telemetry", "点按任意端口查看 PD 协议与线材详情"))
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+
+            VStack(spacing: 2) {
+                ForEach(store.ports) { port in
+                    PortListRow(port: port, onSelect: { onSelectPort(port) })
+                }
+            }
+        }
     }
 
     private var overviewSubtitle: String {
@@ -544,9 +558,9 @@ struct EnergyCalendarCanvas: View {
             }
             .padding(.horizontal, 32)
             .padding(.top, 24)
-            .padding(.bottom, 86)
-            .frame(maxWidth: 900, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 92)
+            .frame(maxWidth: 1280, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
     }
 }
@@ -761,6 +775,108 @@ struct FloatingControlBar: View {
         case .usbA: return "Low-Draw"
         default: return strategy.localizedName
         }
+    }
+}
+
+// MARK: - iOS 26 Phone-Style Companion Floating Utility Dock (Refresh + Settings)
+
+struct FloatingUtilityDock: View {
+    private enum HoverTarget: Equatable {
+        case refresh
+        case settings
+    }
+
+    @EnvironmentObject private var store: ChargerStore
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var hovered: HoverTarget?
+    @State private var spinTurns: Double = 0
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.55)) {
+                    spinTurns += 1
+                }
+                Task { await store.refreshAll() }
+            } label: {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(hovered == .refresh ? .primary : .secondary)
+                    .rotationEffect(.degrees(360 * spinTurns))
+                    .frame(width: 30, height: 30)
+                    .background {
+                        if hovered == .refresh {
+                            Circle().fill(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
+                        }
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut("r", modifiers: .command)
+            .onHover { over in
+                hovered = over ? .refresh : (hovered == .refresh ? nil : hovered)
+            }
+            .accessibilityLabel(L("Refresh", "刷新"))
+
+            Divider()
+                .frame(height: 14)
+                .opacity(0.6)
+
+            SettingsLink {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(hovered == .settings ? .primary : .secondary)
+                    .frame(width: 30, height: 30)
+                    .background {
+                        if hovered == .settings {
+                            Circle().fill(Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07))
+                        }
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .onHover { over in
+                hovered = over ? .settings : (hovered == .settings ? nil : hovered)
+            }
+            .accessibilityLabel(L("Settings", "设置"))
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 5)
+        .frame(height: 40)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
+        .shadow(color: .black.opacity(0.14), radius: 16, y: 6)
+        .overlay(alignment: .top) {
+            if let hovered {
+                HStack(spacing: 6) {
+                    Text(hovered == .refresh ? L("Refresh", "刷新") : L("Settings", "设置"))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text(hovered == .refresh ? "⌘R" : "⌘,")
+                        .font(.system(size: 10, weight: .medium, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 4)
+                        .padding(.vertical, 1)
+                        .background(
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .fill(Color.primary.opacity(0.08))
+                        )
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.75)
+                )
+                .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
+                .fixedSize()
+                .offset(y: -42)
+                .allowsHitTesting(false)
+                .transition(.opacity.combined(with: .offset(y: 4)))
+            }
+        }
+        .animation(.easeOut(duration: 0.14), value: hovered)
     }
 }
 

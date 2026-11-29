@@ -12,6 +12,7 @@ struct PortListRow: View {
     var onSelect: () -> Void
     @State private var confirmOff = false
     @State private var hovering = false
+    @State private var plugInPulse = false
 
     var body: some View {
         HStack(spacing: 14) {
@@ -141,9 +142,25 @@ struct PortListRow: View {
         .padding(.horizontal, 10)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(hovering ? Color.primary.opacity(0.045) : .clear)
+                .fill(plugInPulse ? KCStyle.charging.opacity(colorScheme == .dark ? 0.14 : 0.10) : (hovering ? Color.primary.opacity(0.045) : .clear))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(plugInPulse ? KCStyle.charging.opacity(0.55) : .clear, lineWidth: 1.2)
         )
         .onHover { hovering = $0 }
+        .onChange(of: port.isCharging) { oldValue, newValue in
+            guard !oldValue, newValue else { return }
+            withAnimation(.easeOut(duration: 0.22)) {
+                plugInPulse = true
+            }
+            Task {
+                try? await Task.sleep(for: .milliseconds(1200))
+                withAnimation(.easeOut(duration: 0.45)) {
+                    plugInPulse = false
+                }
+            }
+        }
         .confirmationDialog(
             L("Turn off \(KCFormat.portDisplayName(port))?", "关闭 \(KCFormat.portDisplayName(port)) 口？"),
             isPresented: $confirmOff
@@ -433,8 +450,8 @@ struct PortDetailCanvas: View {
             .padding(.horizontal, 32)
             .padding(.top, 24)
             .padding(.bottom, 86)
-            .frame(maxWidth: 900, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: 1280, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .task(id: portIndex) { await loadStats() }
         .confirmationDialog(

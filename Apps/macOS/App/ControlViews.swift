@@ -113,8 +113,8 @@ struct ControlsCanvas: View {
             .padding(.horizontal, 32)
             .padding(.top, 24)
             .padding(.bottom, 36)
-            .frame(maxWidth: 920, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: 1280, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .onAppear {
             if allocationValues.isEmpty {
@@ -1481,8 +1481,8 @@ struct DeviceInfoCanvas: View {
             .padding(.horizontal, 32)
             .padding(.top, 24)
             .padding(.bottom, 86)
-            .frame(maxWidth: 900, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: 1280, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
         }
     }
 }
