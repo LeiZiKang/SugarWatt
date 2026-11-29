@@ -4,9 +4,6 @@
     "" : {
 
     },
-    "–" : {
-
-    },
     "—" : {
 
     },
@@ -83,16 +80,6 @@
         }
       }
     },
-    "%lld active ports · %lldW max" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld active ports · %2$lldW max"
-          }
-        }
-      }
-    },
     "%lld charging" : {
       "localizations" : {
         "zh-Hans" : {
@@ -109,16 +96,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 个正在充电 · %@ %lld W"
-          }
-        }
-      }
-    },
-    "%lld charging · %@ W free" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld charging · %2$@ W free"
           }
         }
       }
@@ -191,9 +168,6 @@
         }
       }
     },
-    "≈ 8.7 iPhone 16 Pro charges" : {
-
-    },
     "⚡︎ %@ W" : {
       "localizations" : {
         "zh-Hans" : {
@@ -207,13 +181,7 @@
     "1×1" : {
 
     },
-    "1×1 Square" : {
-
-    },
     "2×1" : {
-
-    },
-    "2×1 Wide" : {
 
     },
     "7 Days" : {
@@ -223,9 +191,6 @@
 
     },
     "7d %@" : {
-
-    },
-    "148" : {
 
     },
     "About" : {
@@ -241,8 +206,35 @@
     "Active" : {
 
     },
-    "Add" : {
-
+    "Add %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加%@"
+          }
+        }
+      }
+    },
+    "Add Cards" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加卡片"
+          }
+        }
+      }
+    },
+    "Add Cards to Overview" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将卡片添加至总览"
+          }
+        }
+      }
     },
     "Add the Kang Charge widget to your Home Screen or Lock Screen to see power at a glance." : {
       "extractionState" : "stale",
@@ -258,8 +250,26 @@
     "Add Widget" : {
 
     },
-    "Added" : {
-
+    "All Cards Added" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡片已全部添加"
+          }
+        }
+      }
+    },
+    "All Modes" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部模式"
+          }
+        }
+      }
     },
     "Apply" : {
       "localizations" : {
@@ -283,6 +293,16 @@
     "AWAKE" : {
 
     },
+    "Brightness" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕亮度"
+          }
+        }
+      }
+    },
     "C1" : {
       "localizations" : {
         "zh-Hans" : {
@@ -292,9 +312,6 @@
           }
         }
       }
-    },
-    "C1 62% · C2 24% · C4 14%" : {
-
     },
     "C1 Only" : {
       "localizations" : {
@@ -370,8 +387,15 @@
         }
       }
     },
-    "Charger" : {
-
+    "Channel" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信道"
+          }
+        }
+      }
     },
     "Charger Memory Log" : {
 
@@ -397,6 +421,7 @@
       }
     },
     "Charging" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -415,9 +440,6 @@
           }
         }
       }
-    },
-    "Charging Mode: %@" : {
-
     },
     "Charging will stop for the connected device." : {
       "extractionState" : "stale",
@@ -444,6 +466,16 @@
     },
     "Clipboard is empty." : {
 
+    },
+    "Close" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
+        }
+      }
     },
     "Connect" : {
       "localizations" : {
@@ -474,6 +506,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "控制端口"
+          }
+        }
+      }
+    },
+    "Controls" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制"
           }
         }
       }
@@ -512,6 +554,16 @@
     },
     "Couldn't find an MCP server URL ending in /sse in the clipboard." : {
 
+    },
+    "Couldn't load the charger's screen settings." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取充电器的屏幕设置。"
+          }
+        }
+      }
     },
     "Couldn't read the charger's response." : {
       "extractionState" : "stale",
@@ -568,9 +620,6 @@
     "Current Mode" : {
 
     },
-    "Customize Your Charger Desk" : {
-
-    },
     "Cut Power" : {
 
     },
@@ -586,9 +635,6 @@
           }
         }
       }
-    },
-    "Dashboard" : {
-
     },
     "Desk Charger" : {
       "extractionState" : "stale",
@@ -651,12 +697,32 @@
         }
       }
     },
+    "Dismiss tip" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭提示"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Edit Overview" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑总览"
           }
         }
       }
@@ -672,14 +738,31 @@
         }
       }
     },
-    "Energy Insights & Charts" : {
-
+    "Energy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用电"
+          }
+        }
+      }
     },
     "Extracted MCP server URL automatically." : {
 
     },
     "Extracted MCP server URL from copied text." : {
 
+    },
+    "Family" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系列"
+          }
+        }
+      }
     },
     "Fast" : {
 
@@ -693,6 +776,29 @@
           }
         }
       }
+    },
+    "Firmware" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件版本"
+          }
+        }
+      }
+    },
+    "Firmware & Network" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件与网络"
+          }
+        }
+      }
+    },
+    "FPGA" : {
+
     },
     "Gentle output on every port. Cool and quiet for the night." : {
       "extractionState" : "stale",
@@ -718,6 +824,16 @@
     "GitHub-style daily charging energy heatmap." : {
 
     },
+    "Hardware" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "硬件信息"
+          }
+        }
+      }
+    },
     "Hardware-metered charging calendar" : {
 
     },
@@ -735,8 +851,15 @@
         }
       }
     },
-    "iCloud" : {
-
+    "Hourly Chime" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整点报时"
+          }
+        }
+      }
     },
     "Idle" : {
       "localizations" : {
@@ -750,6 +873,16 @@
     },
     "Idle · Up to %lld W" : {
 
+    },
+    "Idle Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机屏保"
+          }
+        }
+      }
     },
     "In the CANDYSIGN app, open your charger's MCP settings and copy the server URL. It looks like https://mcp.thecandysign.com/…/sse." : {
       "extractionState" : "stale",
@@ -786,6 +919,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kang Charge 是独立应用，与 CANDYSIGN 无关联。"
+          }
+        }
+      }
+    },
+    "Keeps live wattage and port readings front and center." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终优先展示实时功率与端口读数。"
           }
         }
       }
@@ -827,12 +970,6 @@
         }
       }
     },
-    "Long-press any widget to jiggle & rearrange, or rotate sideways for StandBy Desk Dashboard." : {
-
-    },
-    "Long-press any widget to jiggle, drag & rearrange, or open the Widget Store." : {
-
-    },
     "Lost the connection to the charger." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -846,6 +983,26 @@
     },
     "Low Draw" : {
 
+    },
+    "Make Overview Yours" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打造你的总览"
+          }
+        }
+      }
+    },
+    "Max Output" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大总功率"
+          }
+        }
+      }
     },
     "Max Power" : {
       "extractionState" : "stale",
@@ -904,9 +1061,6 @@
         }
       }
     },
-    "Mode Island" : {
-
-    },
     "Model" : {
       "localizations" : {
         "zh-Hans" : {
@@ -928,12 +1082,6 @@
         }
       }
     },
-    "More Options & Settings" : {
-
-    },
-    "Navigation" : {
-
-    },
     "Nickname (optional)" : {
       "localizations" : {
         "zh-Hans" : {
@@ -948,6 +1096,7 @@
 
     },
     "Not set" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -986,6 +1135,7 @@
 
     },
     "Off" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1073,8 +1223,15 @@
     "Open SugarWatt on your iPhone to connect." : {
 
     },
-    "Open Widget Store" : {
-
+    "Overview" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总览"
+          }
+        }
+      }
     },
     "Paste" : {
       "localizations" : {
@@ -1098,6 +1255,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "高性能"
+          }
+        }
+      }
+    },
+    "Plays a gentle tone on the charger at the top of every hour." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每逢整点，充电器发出轻柔提示音报时。"
           }
         }
       }
@@ -1167,6 +1334,26 @@
         }
       }
     },
+    "Power Gauge Style" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率仪表盘样式"
+          }
+        }
+      }
+    },
+    "Product" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "产品"
+          }
+        }
+      }
+    },
     "Protocol" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1181,10 +1368,8 @@
     "Pure Black OLED Theme" : {
 
     },
-    "Rearrange & Resize" : {
-
-    },
     "Recent power history" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1216,6 +1401,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刷新充电器状态"
+          }
+        }
+      }
+    },
+    "Remove a card from Overview to add it again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从总览移除卡片后，可在这里重新添加。"
+          }
+        }
+      }
+    },
+    "Remove card" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除卡片"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
           }
         }
       }
@@ -1256,8 +1471,28 @@
     "Sample Data" : {
 
     },
+    "Screen Priority" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏显优先"
+          }
+        }
+      }
+    },
     "Screen stays awake" : {
 
+    },
+    "Serial (PSN)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "序列号"
+          }
+        }
+      }
     },
     "Server error: %@" : {
       "extractionState" : "stale",
@@ -1296,6 +1531,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置"
+          }
+        }
+      }
+    },
+    "Shows idle animations on the charger screen whenever possible." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "优先在充电器屏幕上展示待机动画。"
+          }
+        }
+      }
+    },
+    "Signal" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信号强度"
           }
         }
       }
@@ -1344,8 +1599,28 @@
         }
       }
     },
+    "Specifications" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "硬件规格"
+          }
+        }
+      }
+    },
     "StandBy Mode (Keep Screen Awake)" : {
 
+    },
+    "Status Display" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态屏"
+          }
+        }
+      }
     },
     "Streak" : {
 
@@ -1381,8 +1656,15 @@
     "Sync daily energy via iCloud" : {
 
     },
-    "Tap + to browse the Widget Store, tap ••• for Device & Settings, or long-press any widget to jiggle & drag." : {
-
+    "Tap + to edit: drag cards to reorder, tap − to remove, or add new cards from the gallery." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点 + 进入编辑：拖动卡片排序，点 − 移除，或从卡片画廊添加新卡片。"
+          }
+        }
+      }
     },
     "Tap a style, then spin Crown" : {
 
@@ -1482,8 +1764,15 @@
         }
       }
     },
-    "Tile Size" : {
-
+    "Thermal Policy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "温控策略"
+          }
+        }
+      }
     },
     "Time" : {
       "localizations" : {
@@ -1499,9 +1788,6 @@
 
     },
     "Today %@" : {
-
-    },
-    "Today's cumulative output" : {
 
     },
     "Toggle OLED dark mode" : {
@@ -1647,6 +1933,16 @@
         }
       }
     },
+    "Used on the Overview and in Home Screen widgets." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于总览页和主屏小组件。"
+          }
+        }
+      }
+    },
     "Version" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1709,9 +2005,6 @@
     "Watts" : {
 
     },
-    "Wh" : {
-
-    },
     "What's New" : {
 
     },
@@ -1725,10 +2018,7 @@
         }
       }
     },
-    "Widget Store" : {
-
-    },
-    "Widgets" : {
+    "Wi-Fi" : {
 
     },
     "You can paste the full text copied from the CANDYSIGN app — SugarWatt automatically extracts the /sse server URL. Stored locally in your iPhone Keychain." : {
@@ -1794,366 +2084,6 @@
     },
     "高性能" : {
 
-    },
-    "Overview" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "总览"
-          }
-        }
-      }
-    },
-    "Energy" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用电"
-          }
-        }
-      }
-    },
-    "Controls" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "控制"
-          }
-        }
-      }
-    },
-    "Edit Overview" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "编辑总览"
-          }
-        }
-      }
-    },
-    "Add Cards" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加卡片"
-          }
-        }
-      }
-    },
-    "Make Overview Yours" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打造你的总览"
-          }
-        }
-      }
-    },
-    "Tap + to edit: drag cards to reorder, tap − to remove, or add new cards from the gallery." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点 + 进入编辑：拖动卡片排序，点 − 移除，或从卡片画廊添加新卡片。"
-          }
-        }
-      }
-    },
-    "Dismiss tip" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关闭提示"
-          }
-        }
-      }
-    },
-    "Remove card" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "移除卡片"
-          }
-        }
-      }
-    },
-    "Add Cards to Overview" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将卡片添加至总览"
-          }
-        }
-      }
-    },
-    "All Cards Added" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "卡片已全部添加"
-          }
-        }
-      }
-    },
-    "Remove a card from Overview to add it again." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从总览移除卡片后，可在这里重新添加。"
-          }
-        }
-      }
-    },
-    "Close" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关闭"
-          }
-        }
-      }
-    },
-    "Add %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加%@"
-          }
-        }
-      }
-    },
-    "All Modes" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "全部模式"
-          }
-        }
-      }
-    },
-    "Thermal Policy" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "温控策略"
-          }
-        }
-      }
-    },
-    "Specifications" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "硬件规格"
-          }
-        }
-      }
-    },
-    "Product" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "产品"
-          }
-        }
-      }
-    },
-    "Family" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "系列"
-          }
-        }
-      }
-    },
-    "Serial (PSN)" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "序列号"
-          }
-        }
-      }
-    },
-    "Max Output" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最大总功率"
-          }
-        }
-      }
-    },
-    "Firmware & Network" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "固件与网络"
-          }
-        }
-      }
-    },
-    "Firmware" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "固件版本"
-          }
-        }
-      }
-    },
-    "Signal" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信号强度"
-          }
-        }
-      }
-    },
-    "Channel" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信道"
-          }
-        }
-      }
-    },
-    "Hardware" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "硬件信息"
-          }
-        }
-      }
-    },
-    "Power Gauge Style" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "功率仪表盘样式"
-          }
-        }
-      }
-    },
-    "Used on the Overview and in Home Screen widgets." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于总览页和主屏小组件。"
-          }
-        }
-      }
-    },
-    "Status Display" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "状态屏"
-          }
-        }
-      }
-    },
-    "Brightness" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "屏幕亮度"
-          }
-        }
-      }
-    },
-    "Screen Priority" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "屏显优先"
-          }
-        }
-      }
-    },
-    "Shows idle animations on the charger screen whenever possible." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "优先在充电器屏幕上展示待机动画。"
-          }
-        }
-      }
-    },
-    "Keeps live wattage and port readings front and center." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "始终优先展示实时功率与端口读数。"
-          }
-        }
-      }
-    },
-    "Idle Screen" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "待机屏保"
-          }
-        }
-      }
-    },
-    "Hourly Chime" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "整点报时"
-          }
-        }
-      }
-    },
-    "Plays a gentle tone on the charger at the top of every hour." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每逢整点，充电器发出轻柔提示音报时。"
-          }
-        }
-      }
     }
   },
   "version" : "1.0"

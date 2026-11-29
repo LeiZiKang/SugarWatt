@@ -9,14 +9,12 @@ struct ControlsPage: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var pending: ChargingStrategy?
 
-    static let featured: [ChargingStrategy] = [.fast, .slow, .highPerformance]
-
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
                 modeCard
                 thermalCard
-                displayCard
+                displaySection
             }
             .padding(16)
         }
@@ -42,8 +40,10 @@ struct ControlsPage: View {
 
     // MARK: Charging mode
 
+    /// Every mode is shown at once (no second-level picker), two per row.
     private var modeCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let modes = ChargingStrategy.allCases
+        return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Label("Charging Mode", systemImage: "bolt.fill")
                     .font(.caption.weight(.semibold))
@@ -51,59 +51,37 @@ struct ControlsPage: View {
                 Spacer()
                 if model.controlling { ProgressView().controlSize(.small) }
             }
-            HStack(spacing: 8) {
-                ForEach(Self.featured) { option in
-                    modeButton(option)
-                }
-            }
-            Text(model.strategy?.localizedSummary ?? "")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            NavigationLink {
-                ModePickerView()
-            } label: {
-                HStack {
-                    Text("All Modes")
-                    Spacer()
-                    if let current = model.strategy, !Self.featured.contains(current) {
-                        Text(current.localizedName).foregroundStyle(KCStyle.accent)
+            VStack(spacing: 10) {
+                ForEach(Array(stride(from: 0, to: modes.count, by: 2)), id: \.self) { start in
+                    HStack(alignment: .top, spacing: 10) {
+                        modeTile(modes[start])
+                        if start + 1 < modes.count { modeTile(modes[start + 1]) }
                     }
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                    .fixedSize(horizontal: false, vertical: true) // equal card heights per row
                 }
-                .font(.subheadline.weight(.medium))
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
         }
         .padding(14)
         .background(cardBackground)
     }
 
-    private func modeButton(_ option: ChargingStrategy) -> some View {
+    private var powerBudget: Double {
+        SnapshotStore.loadFacts()?.maxPowerBudget ?? 160
+    }
+
+    private func modeTile(_ option: ChargingStrategy) -> some View {
         let isOn = option == model.strategy
-        return Button {
+        return ChargingModeCard(
+            strategy: option,
+            accentColor: option.accentColor,
+            specBadge: option.specBadge(budget: powerBudget),
+            warningHint: option.warningHint,
+            isSelected: isOn,
+            summaryLineLimit: nil
+        ) {
+            guard !isOn else { return }
             if option.needsConfirmation { pending = option } else { apply(option) }
-        } label: {
-            VStack(spacing: 6) {
-                Image(systemName: option.symbol)
-                    .font(.system(size: 18, weight: .semibold))
-                Text(option.localizedName)
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(isOn ? Color.white : Color.primary)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(isOn ? AnyShapeStyle(KCStyle.accent) : AnyShapeStyle(Color.primary.opacity(0.06)))
-            )
         }
-        .buttonStyle(.plain)
         .disabled(model.controlling)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
@@ -115,23 +93,66 @@ struct ControlsPage: View {
 
     // MARK: Thermal policy
 
+    /// Both options with their explanation, like the Mac Controls page.
     private var thermalCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Thermal Policy", systemImage: "thermometer.medium")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            Picker("Thermal Policy", selection: Binding(
-                get: { model.thermal },
-                set: { value in Task { await model.setThermal(value) } }
-            )) {
-                ForEach(TemperatureMode.allCases) { Text($0.localizedName).tag($0) }
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(TemperatureMode.allCases) { thermalTile($0) }
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .disabled(model.controlling)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .background(cardBackground)
+    }
+
+    private func thermalTile(_ mode: TemperatureMode) -> some View {
+        let isOn = mode == model.thermal
+        let tint = mode.accentColor
+        return Button {
+            guard !isOn else { return }
+            UISelectionFeedbackGenerator().selectionChanged()
+            Task { await model.setThermal(mode) }
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Image(systemName: mode.symbol)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isOn ? Color.white : tint)
+                        .frame(width: 30, height: 30)
+                        .background(isOn ? tint : tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    Spacer()
+                    if isOn {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(tint)
+                    }
+                }
+                Text(mode.localizedName)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text(mode.localizedDetail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .fill(isOn ? tint.opacity(colorScheme == .dark ? 0.16 : 0.10) : Color.primary.opacity(0.04))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 13, style: .continuous)
+                            .strokeBorder(isOn ? tint.opacity(0.85) : Color.primary.opacity(0.07), lineWidth: isOn ? 1.5 : 1)
+                    )
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(model.controlling)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 
     // MARK: Status display (mirrors the Mac Controls "Status Display" card)
@@ -139,6 +160,37 @@ struct ControlsPage: View {
     /// Priority, idle screen and hourly chime only exist on extended-display models (CP02S family).
     private var supportsExtendedDisplay: Bool {
         SnapshotStore.loadFacts()?.supportsExtendedDisplay ?? (ChargerSource.isDemo || model.isPreviewDemo)
+    }
+
+    /// Shows a Retry state instead of a spinner that never ends when loading fails.
+    @ViewBuilder
+    private var displaySection: some View {
+        if model.display == nil, let message = model.displayError {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Status Display", systemImage: "display")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                HStack(alignment: .center, spacing: 10) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text(message)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Button("Retry") {
+                        Task { await model.loadDisplayIfNeeded(force: true) }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(cardBackground)
+        } else {
+            displayCard
+        }
     }
 
     private var displayCard: some View {

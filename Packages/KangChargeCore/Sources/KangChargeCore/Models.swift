@@ -358,6 +358,13 @@ public enum ChargingStrategy: Int, CaseIterable, Codable, Identifiable, Sendable
         }
     }
 
+    /// Compact label for tight spaces (dock, menu bar). Same meaning as `localizedName`;
+    /// never introduce a different name for a mode anywhere else in the UI.
+    public var shortName: String {
+        if self == .usbA && !Locale.kcPrefersChinese { return "Appliance" }
+        return localizedName
+    }
+
     public var localizedSummary: String {
         let zh = Locale.kcPrefersChinese
         switch self {

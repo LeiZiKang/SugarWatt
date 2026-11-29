@@ -65,39 +65,14 @@ extension ControlsCanvas {
         }
     }
 
-    func strategyAccent(_ strategy: ChargingStrategy) -> Color {
-        switch strategy {
-        case .fast: return KCStyle.accent
-        case .slow: return Color.indigo
-        case .usbA: return Color.teal
-        case .highPerformance: return Color.red
-        case .singlePort: return Color.orange
-        }
-    }
-
-    func strategySpecBadge(_ strategy: ChargingStrategy) -> String {
-        switch strategy {
-        case .fast: return L("Dynamic", "动态分配")
-        case .slow: return L("Quiet · Cool", "静音低温")
-        case .usbA: return L("C4 Low-Draw", "小电流")
-        case .highPerformance: return L("Max \(Int(budget))W", "满载 \(Int(budget))W")
-        case .singlePort: return L("C1 140W Solo", "C1 独享")
-        }
-    }
-
-    func strategyWarning(_ strategy: ChargingStrategy) -> String? {
-        switch strategy {
-        case .usbA: return L("Ports reconnect briefly", "切换时端口会短时重连")
-        case .singlePort: return L("Turns off other ports", "会关闭除 C1 外所有端口")
-        default: return nil
-        }
-    }
+    // Colors, badges and warnings are shared with iOS (KangChargeUI/Controls/ChargingStrategy+UI.swift).
+    func strategyAccent(_ strategy: ChargingStrategy) -> Color { strategy.accentColor }
+    func strategySpecBadge(_ strategy: ChargingStrategy) -> String { strategy.specBadge(budget: budget) }
+    func strategyWarning(_ strategy: ChargingStrategy) -> String? { strategy.warningHint }
 
     // MARK: - Compact Single-Row Thermal Policy Strip
 
-    func thermalAccent(_ mode: TemperatureMode) -> Color {
-        mode == .power ? KCStyle.accent : Color.cyan
-    }
+    func thermalAccent(_ mode: TemperatureMode) -> Color { mode.accentColor }
 
     var compactThermalBar: some View {
         let activeMode = store.temperatureMode ?? .power

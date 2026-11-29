@@ -152,6 +152,9 @@ struct CardGallerySheet: View {
                                     .foregroundStyle(.secondary)
                                     .multilineTextAlignment(.center)
                             }
+                            // The preview ignores touches (its own controls must not fire here),
+                            // so the whole card needs an explicit hit shape for the Add button.
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Add \(descriptor.title)")

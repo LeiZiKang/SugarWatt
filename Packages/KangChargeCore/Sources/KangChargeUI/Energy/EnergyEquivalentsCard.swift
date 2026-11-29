@@ -41,38 +41,86 @@ public struct EnergyEquivalentsCard: View {
                     .buttonStyle(.plain)
                 }
 
-                HStack(spacing: 12) {
-                    ForEach(items) { item in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Image(systemName: item.symbol)
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundStyle(KCStyle.accent)
-                            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                                Text("≈ \(item.formattedAmount)")
-                                    .font(.system(size: 20, weight: .semibold, design: .rounded))
-                                    .monospacedDigit()
-                                Text(item.unit)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Text(item.title)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(12)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(KCStyle.surfaceTile(for: colorScheme))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5)
-                                )
-                        )
+                // Three columns when every line fits; otherwise one full-width row per item
+                // (iPhone widths), so nothing is truncated.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        ForEach(items) { columnTile($0) }
+                    }
+                    VStack(spacing: 8) {
+                        ForEach(items) { rowTile($0) }
                     }
                 }
             }
         }
     }
+
+    private func amount(_ item: ComputedEnergyEquivalent) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text("≈ \(item.formattedAmount)")
+                .font(.system(.title3, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+            Text(item.unit)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .lineLimit(1)
+    }
+
+    private func columnTile(_ item: ComputedEnergyEquivalent) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: item.symbol)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(KCStyle.accent)
+            amount(item)
+            Text(item.title)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(tileBackground)
+    }
+
+    private func rowTile(_ item: ComputedEnergyEquivalent) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: item.symbol)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(KCStyle.accent)
+                .frame(width: 22)
+            Text(item.title)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            amount(item)
+                .layoutPriority(1)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(tileBackground)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var tileBackground: some View {
+        RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .fill(KCStyle.surfaceTile(for: colorScheme))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5)
+            )
+    }
+}
+
+#Preview("Equivalents · iPhone width") {
+    EnergyEquivalentsCard(totalWattHours: 314)
+        .padding(16)
+        .frame(width: 393)
+}
+
+#Preview("Equivalents · Mac wide") {
+    EnergyEquivalentsCard(totalWattHours: 314)
+        .padding(16)
+        .frame(width: 720)
 }

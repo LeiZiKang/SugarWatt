@@ -43,13 +43,17 @@ struct BentoOverviewCanvas: View {
                     UpdateBanner(version: version, url: url)
                 }
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Overview", "总览"))
-                        .font(.system(size: 26, weight: .bold))
-                    Text(isEditing ? L("Drag to reorder · − to remove · 1×1 / 2×1 to resize", "拖动排序 · − 移除 · 1×1 / 2×1 调整尺寸") : subtitle)
-                        .font(.caption)
-                        .foregroundStyle(isEditing ? AnyShapeStyle(KCStyle.accent) : AnyShapeStyle(.secondary))
-                        .contentTransition(.opacity)
+                HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Overview", "总览"))
+                            .font(.system(size: 26, weight: .bold))
+                        Text(isEditing ? L("Drag to reorder · − to remove · 1×1 / 2×1 to resize", "拖动排序 · − 移除 · 1×1 / 2×1 调整尺寸") : subtitle)
+                            .font(.caption)
+                            .foregroundStyle(isEditing ? AnyShapeStyle(KCStyle.accent) : AnyShapeStyle(.secondary))
+                            .contentTransition(.opacity)
+                    }
+                    Spacer(minLength: 12)
+                    if isEditing { doneButton }
                 }
 
                 KCBentoBoard(
@@ -69,7 +73,32 @@ struct BentoOverviewCanvas: View {
             .padding(.bottom, 96)
             .frame(maxWidth: 1360, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .center)
+            // Clicking empty canvas also leaves edit mode (cards sit on top and keep their clicks).
+            .background(
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onTapGesture { if isEditing { finishEditing() } }
+            )
         }
         .animation(.easeOut(duration: 0.18), value: isEditing)
+    }
+
+    /// ✓ Done: the way out of edit mode (Esc works too).
+    private var doneButton: some View {
+        Button(action: finishEditing) {
+            Label(L("Done", "完成"), systemImage: "checkmark")
+                .font(.callout.weight(.semibold))
+                .padding(.horizontal, 4)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(KCStyle.accent)
+        .controlSize(.large)
+        .keyboardShortcut(.cancelAction)
+        .help(L("Finish editing (Esc)", "完成编辑（Esc）"))
+        .transition(.scale(scale: 0.9).combined(with: .opacity))
+    }
+
+    private func finishEditing() {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.86)) { isEditing = false }
     }
 }

@@ -40,7 +40,7 @@ struct FloatingControlBar: View {
                             Image(systemName: strategy.symbol)
                                 .font(.system(size: 11, weight: isActive ? .semibold : .regular))
                                 .foregroundStyle(isActive ? KCStyle.accent : .secondary)
-                            Text(compactLabel(for: strategy))
+                            Text(strategy.shortName)
                                 .font(.caption.weight(isActive ? .semibold : .medium))
                                 .foregroundStyle(isActive ? .primary : .secondary)
                                 .lineLimit(1)
@@ -205,13 +205,5 @@ struct FloatingControlBar: View {
         .offset(y: -58)
         .allowsHitTesting(false)
         .transition(.opacity.combined(with: .offset(y: 4)))
-    }
-
-    private func compactLabel(for strategy: ChargingStrategy) -> String {
-        if Locale.kcPrefersChinese { return strategy.localizedName }
-        switch strategy {
-        case .usbA: return "Low-Draw"
-        default: return strategy.localizedName
-        }
     }
 }

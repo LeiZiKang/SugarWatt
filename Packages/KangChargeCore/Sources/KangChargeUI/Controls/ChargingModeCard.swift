@@ -8,6 +8,8 @@ public struct ChargingModeCard: View {
     public let specBadge: String
     public let warningHint: String?
     public let isSelected: Bool
+    /// nil lets the summary wrap freely (narrow iPhone columns); macOS keeps 2 lines.
+    public let summaryLineLimit: Int?
     public let action: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -19,6 +21,7 @@ public struct ChargingModeCard: View {
         specBadge: String,
         warningHint: String? = nil,
         isSelected: Bool,
+        summaryLineLimit: Int? = 2,
         action: @escaping () -> Void
     ) {
         self.strategy = strategy
@@ -26,6 +29,7 @@ public struct ChargingModeCard: View {
         self.specBadge = specBadge
         self.warningHint = warningHint
         self.isSelected = isSelected
+        self.summaryLineLimit = summaryLineLimit
         self.action = action
     }
 
@@ -85,7 +89,7 @@ public struct ChargingModeCard: View {
                 Text(strategy.localizedSummary)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(summaryLineLimit)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let warningHint {
