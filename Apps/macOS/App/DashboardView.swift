@@ -29,7 +29,7 @@ struct DashboardView: View {
 
     init(
         initialSelection: SidebarDestination = .overview,
-        bentoOverview: Bool = false,
+        bentoOverview: Bool = true,
         storeOpen: Bool = false,
         editingBoard: Bool = false
     ) {
