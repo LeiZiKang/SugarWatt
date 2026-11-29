@@ -19,6 +19,7 @@ struct DashboardView: View {
     @EnvironmentObject private var updater: UpdateChecker
     @Environment(\.colorScheme) private var colorScheme
     @State private var selection: SidebarDestination = .overview
+    @State private var showChangelog = false
 
     init(initialSelection: SidebarDestination = .overview) {
         _selection = State(initialValue: initialSelection)
@@ -77,6 +78,22 @@ struct DashboardView: View {
                 }
                 .help(L("Settings (⌘,)", "设置 (⌘,)"))
             }
+        }
+        .sheet(isPresented: $showChangelog) {
+            VStack(spacing: 0) {
+                HStack {
+                    Text(L("What's New", "更新日志"))
+                        .font(.headline)
+                    Spacer()
+                    Button(L("Done", "完成")) { showChangelog = false }
+                        .keyboardShortcut(.cancelAction)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                Divider()
+                ChangelogView(platform: .macOS)
+            }
+            .frame(width: 500, height: 480)
         }
     }
 
@@ -187,6 +204,27 @@ struct DashboardView: View {
             .padding(.horizontal, 16)
             .padding(.top, 8)
             .padding(.bottom, 10)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button {
+                showChangelog = true
+            } label: {
+                HStack(spacing: 6) {
+                    Text("v\(AppMetadataStore.formattedAppVersion(fallback: "2.1.0"))")
+                        .font(.caption2.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(.tertiary)
+                    Spacer()
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 9.5))
+                        .foregroundStyle(.quaternary)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(L("View What's New & Changelog", "点击查看更新日志"))
         }
     }
 
