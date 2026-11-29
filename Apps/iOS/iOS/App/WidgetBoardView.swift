@@ -225,22 +225,13 @@ struct WidgetBoardCanvas: View {
             compactPowerRing
         case .todayEnergy:
             compactTodayEnergy
-        case .hero:
-            wideHero
+        case .hero, .equivalents, .portDonut, .rhythm:
+            // Identical on both platforms: render the shared tile body.
+            sharedTile(item)
         case .ports:
             widePorts
         case .heatmap:
             wideHeatmap
-        case .equivalents:
-            if item.span == .compact {
-                compactEquivalent
-            } else {
-                EnergyEquivalentsCard(totalWattHours: model.energySummary.totalWattHours)
-            }
-        case .portDonut:
-            PortEnergyDonutChart(shares: model.energyAnalytics.portShares)
-        case .rhythm:
-            EnergyTimePatternChart(analytics: model.energyAnalytics)
         case .controls:
             wideControls
         }

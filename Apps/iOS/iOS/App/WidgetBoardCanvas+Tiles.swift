@@ -6,7 +6,26 @@ import KangChargeCore
 import KangChargeUI
 
 extension WidgetBoardCanvas {
-    // MARK: - 1x1 Compact Square Widgets
+    // MARK: - Shared tiles (pixel-identical to KCWidgetTileContent on .phone)
+
+    var boardData: KCWidgetBoardData {
+        KCWidgetBoardData(
+            snapshot: snapshot,
+            energySummary: model.energySummary,
+            energyAnalytics: model.energyAnalytics,
+            isOnline: model.isOnline,
+            batteryByPort: model.pdStatus.compactMapValues(\.batteryFraction),
+            strategy: model.strategy,
+            thermal: model.thermal,
+            busyPorts: model.busyPorts
+        )
+    }
+
+    func sharedTile(_ item: HomeModuleItem) -> some View {
+        KCWidgetTileContent(kind: item.module, span: item.span, platform: .phone, data: boardData)
+    }
+
+    // MARK: - 1x1 Compact Square Widgets (iOS-specific visuals)
 
     var compactPowerRing: some View {
         let fraction = snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
@@ -83,84 +102,7 @@ extension WidgetBoardCanvas {
         }
     }
 
-    var compactEquivalent: some View {
-        let eq = EnergyEquivalentsCatalog.equivalents(forTotalWattHours: model.energySummary.totalWattHours, limit: 1).first
-        return VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: eq?.symbol ?? "sparkles")
-                .font(.title3)
-                .foregroundStyle(KCStyle.accent)
-            Spacer(minLength: 0)
-            Text(eq.map { "≈ \($0.formattedAmount)" } ?? "—")
-                .font(.system(size: 26, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-            Text(eq?.title ?? "Energy Equivalent")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-        }
-    }
-
-    // MARK: - 2x1 Full-Width Widgets
-
-    var wideHero: some View {
-        let fraction = snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .center, spacing: 14) {
-                ZStack {
-                    Circle().stroke(Color.primary.opacity(0.08), lineWidth: 6)
-                    Circle()
-                        .trim(from: 0, to: fraction)
-                        .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    VStack(spacing: 0) {
-                        Text("\(Int((fraction * 100).rounded()))%")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
-                            .monospacedDigit()
-                        Text("\(Int(snapshot.maxPower))W")
-                            .font(.system(size: 8.5, weight: .medium))
-                            .foregroundStyle(.tertiary)
-                    }
-                }
-                .frame(width: 60, height: 60)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(KCFormat.watts(snapshot.totalPower))
-                            .font(.system(size: 42, weight: .semibold, design: .rounded))
-                            .monospacedDigit()
-                            .lineLimit(1)
-                        Text("W").font(.title3.weight(.medium)).foregroundStyle(.secondary)
-                    }
-                    Text("\(snapshot.chargingCount) charging · \(KCFormat.watts(max(snapshot.maxPower - snapshot.totalPower, 0))) W free")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                }
-                Spacer(minLength: 4)
-                HStack(spacing: 4) {
-                    Circle().fill(model.isOnline ? KCStyle.charging : .secondary).frame(width: 6, height: 6)
-                    Text(model.isOnline ? "Live" : "Offline")
-                }
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(model.isOnline ? KCStyle.charging : .secondary)
-            }
-
-            if snapshot.history.count >= 2 {
-                Chart(Array(snapshot.history.suffix(60)), id: \.date) { point in
-                    AreaMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(LinearGradient(colors: [KCStyle.accent.opacity(0.24), KCStyle.accent.opacity(0.01)], startPoint: .top, endPoint: .bottom))
-                    LineMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(KCStyle.accent)
-                        .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
-                }
-                .chartXAxis(.hidden)
-                .chartYAxis(.hidden)
-                .frame(height: 54)
-            }
-        }
-    }
+    // MARK: - 2x1 Full-Width Widgets (iOS-specific visuals)
 
     var widePorts: some View {
         VStack(alignment: .leading, spacing: 10) {

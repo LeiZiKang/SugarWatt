@@ -34,6 +34,7 @@
 		310810CCB6D63546127A31D1 /* WatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EAB929569E5AF2BC261FB0 /* WatchModel.swift */; };
 		32B0AD949892CA9D15123322 /* FloatingDockPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754711A41A1C5A267B673117 /* FloatingDockPreviews.swift */; };
 		35F757C639E76C21388F1247 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8BC023BF1DFF335D1A9835 /* WidgetViews.swift */; };
+		3F39215D0F64043F81EDCDBE /* HomeDockPrototype.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD2A45C20D890EBF9ECF4FF /* HomeDockPrototype.swift */; };
 		3F96A1E1CCA722B5EFCE784A /* KangChargeWidgetUI in Frameworks */ = {isa = PBXBuildFile; productRef = 01B7074DBF91FC5FD9E57DA1 /* KangChargeWidgetUI */; };
 		40F69F7A57D8F5540FD2AE36 /* ChargerSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01DD31B5383AC4883A16916 /* ChargerSource.swift */; };
 		42C14B1D8FAF771026FA6542 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBC963EC29FB885A343C795 /* SetupView.swift */; };
@@ -224,6 +225,7 @@
 		754711A41A1C5A267B673117 /* FloatingDockPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingDockPreviews.swift; sourceTree = "<group>"; };
 		781A41CE8CE0D806E47A1C74 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		7A09D71294A9565FD3473649 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		7CD2A45C20D890EBF9ECF4FF /* HomeDockPrototype.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDockPrototype.swift; sourceTree = "<group>"; };
 		8119FAF8B39BE6291EE7BA1F /* ControlsCanvas+Allocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ControlsCanvas+Allocation.swift"; sourceTree = "<group>"; };
 		83FE0B30ED9166DBB263DBF7 /* KangChargeWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KangChargeWidget.swift; sourceTree = "<group>"; };
 		850E4226FDB32CFA64D06A1E /* FloatingControlBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingControlBar.swift; sourceTree = "<group>"; };
@@ -472,6 +474,7 @@
 				E1C7AA412979A521EDE191F5 /* Assets.xcassets */,
 				622337DF4D4F25F2EE690719 /* DeskPortRow.swift */,
 				BA07AFE4B2EC31961DC621AD /* EnergyAnalyticsView.swift */,
+				7CD2A45C20D890EBF9ECF4FF /* HomeDockPrototype.swift */,
 				5F468BA81352D62DFD7BB9AC /* HomeInteractionPreviews.swift */,
 				EEB2BA10F645504B15D7D6C7 /* HomeLayout.swift */,
 				7A09D71294A9565FD3473649 /* HomeView.swift */,
@@ -940,6 +943,7 @@
 				137D4AC7A0459AA639609967 /* ChargerSource.swift in Sources */,
 				15E2BF345DB4C2E34688DF28 /* DeskPortRow.swift in Sources */,
 				5D9A708B67FC22997C3752CE /* EnergyAnalyticsView.swift in Sources */,
+				3F39215D0F64043F81EDCDBE /* HomeDockPrototype.swift in Sources */,
 				14DD83B6CC4D5B4C61BF6939 /* HomeInteractionPreviews.swift in Sources */,
 				71FE817B2B5CAA36D6F26A7E /* HomeLayout.swift in Sources */,
 				D8ECD1D8E6186AD5ECE741A7 /* HomeView+Hero.swift in Sources */,
