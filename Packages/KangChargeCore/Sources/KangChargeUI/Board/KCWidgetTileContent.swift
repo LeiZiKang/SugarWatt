@@ -53,7 +53,10 @@ public struct KCWidgetTileContent: View {
         }
     }
 
+    /// Load indicator: the user's car-style gauge on Mac / iPhone, the classic ring on watchOS.
+    @ViewBuilder
     private func ring(size: CGFloat, lineWidth: CGFloat, showsBudget: Bool) -> some View {
+        #if os(watchOS)
         ZStack {
             Circle().stroke(Color.primary.opacity(0.08), lineWidth: lineWidth)
             Circle()
@@ -73,6 +76,11 @@ public struct KCWidgetTileContent: View {
             }
         }
         .frame(width: size, height: size)
+        #else
+        // A needle dial reads a little smaller than a full ring, so give it ~15 % more room.
+        KCStoredPowerGauge(watts: snapshot.totalPower, maxWatts: snapshot.maxPower)
+            .frame(width: size * 1.15, height: size * 1.15)
+        #endif
     }
 
     // MARK: - 1×1 widgets

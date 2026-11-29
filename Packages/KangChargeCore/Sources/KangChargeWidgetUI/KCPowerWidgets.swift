@@ -17,7 +17,7 @@ public struct KCSmallPowerWidget: View {
             KCWidgetHeader(name: snapshot.deviceName)
             Spacer(minLength: 0)
             HStack(spacing: 10) {
-                KCWidgetLoadRing(fraction: entry.loadFraction)
+                KCWidgetLoadGauge(watts: entry.snapshot.totalPower, maxWatts: entry.snapshot.maxPower)
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 2) {
                         Text(KCFormat.watts(snapshot.totalPower))
@@ -70,7 +70,7 @@ public struct KCMediumPowerWidget: View {
                 KCWidgetHeader(name: snapshot.deviceName)
                 Spacer(minLength: 0)
                 HStack(spacing: 10) {
-                    KCWidgetLoadRing(fraction: entry.loadFraction, size: 44)
+                    KCWidgetLoadGauge(watts: entry.snapshot.totalPower, maxWatts: entry.snapshot.maxPower, size: 44)
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(alignment: .firstTextBaseline, spacing: 2) {
                             Text(KCFormat.watts(snapshot.totalPower))
@@ -160,7 +160,7 @@ public struct KCLargePowerWidget<Refresh: View, PortAccessory: View>: View {
             }
 
             HStack(alignment: .center, spacing: 12) {
-                KCWidgetLoadRing(fraction: entry.loadFraction, size: 48, lineWidth: 5.5)
+                KCWidgetLoadGauge(watts: entry.snapshot.totalPower, maxWatts: entry.snapshot.maxPower, size: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
                         Text(KCFormat.watts(snapshot.totalPower))

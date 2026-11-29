@@ -28,7 +28,6 @@ extension WidgetBoardCanvas {
     // MARK: - 1x1 Compact Square Widgets (iOS-specific visuals)
 
     var compactPowerRing: some View {
-        let fraction = snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Label("Power", systemImage: "bolt.fill")
@@ -41,17 +40,8 @@ extension WidgetBoardCanvas {
             }
             Spacer(minLength: 0)
             HStack(spacing: 10) {
-                ZStack {
-                    Circle().stroke(Color.primary.opacity(0.09), lineWidth: 5)
-                    Circle()
-                        .trim(from: 0, to: fraction)
-                        .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    Text("\(Int((fraction * 100).rounded()))%")
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
-                        .monospacedDigit()
-                }
-                .frame(width: 46, height: 46)
+                KCStoredPowerGauge(watts: snapshot.totalPower, maxWatts: snapshot.maxPower)
+                    .frame(width: 54, height: 54)
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text("\(KCFormat.watts(snapshot.totalPower)) W")

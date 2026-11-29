@@ -84,23 +84,15 @@ struct KCWidgetStatus: View {
     }
 }
 
-/// Accent load ring with centered percentage.
-struct KCWidgetLoadRing: View {
-    let fraction: Double
+/// Load gauge for desktop / Home Screen widgets. Follows the style picked in the app's Settings
+/// (shared through the App Group).
+struct KCWidgetLoadGauge: View {
+    let watts: Double
+    let maxWatts: Double
     var size: CGFloat = 46
-    var lineWidth: CGFloat = 5
 
     var body: some View {
-        ZStack {
-            Circle().stroke(Color.primary.opacity(0.09), lineWidth: lineWidth)
-            Circle()
-                .trim(from: 0, to: fraction)
-                .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Text("\(Int((fraction * 100).rounded()))%")
-                .font(.system(size: size * 0.24, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-        }
-        .frame(width: size, height: size)
+        KCStoredPowerGauge(watts: watts, maxWatts: maxWatts)
+            .frame(width: size * 1.15, height: size * 1.15)
     }
 }

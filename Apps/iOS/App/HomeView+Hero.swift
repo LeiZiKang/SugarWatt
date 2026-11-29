@@ -5,28 +5,10 @@ import KangChargeUI
 
 extension HomeView {
     func hero(_ snapshot: ChargerSnapshot) -> some View {
-        let fraction = snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
         return VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center, spacing: 14) {
-                ZStack {
-                    Circle()
-                        .stroke(Color.primary.opacity(0.08), lineWidth: 6)
-                    Circle()
-                        .trim(from: 0, to: fraction)
-                        .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .animation(.easeInOut(duration: 0.35), value: fraction)
-                    VStack(spacing: 0) {
-                        Text("\(Int((fraction * 100).rounded()))%")
-                            .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .monospacedDigit()
-                        Text("\(Int(snapshot.maxPower))W")
-                            .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(.tertiary)
-                            .monospacedDigit()
-                    }
-                }
-                .frame(width: 64, height: 64)
+                KCStoredPowerGauge(watts: snapshot.totalPower, maxWatts: snapshot.maxPower)
+                    .frame(width: 74, height: 74)
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {

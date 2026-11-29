@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import KangChargeCore
 import KangChargeUI
 
@@ -223,7 +224,7 @@ struct SettingsView: View {
             aboutTab
                 .tabItem { Label(L("About", "关于"), systemImage: "info.circle") }
         }
-        .frame(width: 480, height: 360)
+        .frame(width: 480, height: 440)
         .sheet(isPresented: $showChangelog) {
             VStack(spacing: 0) {
                 HStack {
@@ -255,6 +256,16 @@ struct SettingsView: View {
                 ))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            }
+
+            Section {
+                KCPowerGaugeStylePicker { _ in WidgetCenter.shared.reloadAllTimelines() }
+            } header: {
+                Text(L("Power Gauge Style", "功率仪表盘样式"))
+            } footer: {
+                Text(L("Used on the Overview and in desktop widgets.", "用于总览页和桌面小组件。"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section(L("Daily Energy History", "每日用电量记录")) {

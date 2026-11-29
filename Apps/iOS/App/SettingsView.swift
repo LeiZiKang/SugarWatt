@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import KangChargeCore
 import KangChargeUI
 
@@ -24,6 +25,15 @@ struct SettingsView: View {
                     LabeledContent("Connection", value: ChargerSource.isDemo ? String(localized: "Sample data") : (AppConfig.serverURL?.host ?? "—"))
                     Button("Disconnect", role: .destructive) { disconnecting = true }
                         .disabled(!model.busyPorts.isEmpty || model.controlling)
+                }
+
+                Section {
+                    KCPowerGaugeStylePicker { _ in WidgetCenter.shared.reloadAllTimelines() }
+                        .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
+                } header: {
+                    Text("Power Gauge Style")
+                } footer: {
+                    Text("Used on the Home screen board and in Home Screen widgets.")
                 }
 
                 Section {

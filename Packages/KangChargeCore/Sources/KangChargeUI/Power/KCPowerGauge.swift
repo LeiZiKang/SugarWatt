@@ -2,21 +2,89 @@ import SwiftUI
 import KangChargeCore
 
 /// Visual style of the car-dashboard power gauge (Mac / iPhone). watchOS keeps the ring.
+/// The user picks one in Settings; the choice is shared with widgets through the App Group.
 public enum KCPowerGaugeStyle: String, CaseIterable, Identifiable, Sendable {
-    /// A · Classic speedometer: 240° dial, tick scale with watt labels, needle + hub.
+    /// Classic speedometer: 240° dial, tick scale with watt labels, needle + hub.
     case speedometer
-    /// B · Minimal EV arc: thick 240° arc that fills with load, knob at the value, no needle.
-    case evArc
-    /// C · Sport tachometer: LED-style tick segments that light up, redline zone, needle.
+    /// Sport tachometer: LED-style tick segments that light up, redline zone, needle.
     case tachometer
 
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .speedometer: return "A · Speedometer"
-        case .evArc: return "B · EV Arc"
-        case .tachometer: return "C · Tachometer"
+        case .speedometer: return L("Speedometer", "速度表")
+        case .tachometer: return L("Tachometer", "转速表")
         }
+    }
+
+    /// App Group key (persisted — never rename).
+    public static let storageKey = "powerGaugeStyle.v1"
+    public static let defaultStyle: KCPowerGaugeStyle = .speedometer
+}
+
+/// Power gauge that follows the user's saved style (Settings → Power Gauge Style).
+public struct KCStoredPowerGauge: View {
+    public let watts: Double
+    public let maxWatts: Double
+    public var showsScale: Bool
+    public var showsReadout: Bool
+    @AppStorage(KCPowerGaugeStyle.storageKey, store: AppConfig.defaults)
+    private var style: KCPowerGaugeStyle = KCPowerGaugeStyle.defaultStyle
+
+    public init(watts: Double, maxWatts: Double, showsScale: Bool = true, showsReadout: Bool = true) {
+        self.watts = watts
+        self.maxWatts = maxWatts
+        self.showsScale = showsScale
+        self.showsReadout = showsReadout
+    }
+
+    public var body: some View {
+        KCPowerGauge(watts: watts, maxWatts: maxWatts, style: style, showsScale: showsScale, showsReadout: showsReadout)
+    }
+}
+
+/// Settings control: two tappable gauge thumbnails. `onChange` lets the app reload widgets.
+public struct KCPowerGaugeStylePicker: View {
+    @AppStorage(KCPowerGaugeStyle.storageKey, store: AppConfig.defaults)
+    private var style: KCPowerGaugeStyle = KCPowerGaugeStyle.defaultStyle
+    var onChange: (KCPowerGaugeStyle) -> Void
+
+    public init(onChange: @escaping (KCPowerGaugeStyle) -> Void = { _ in }) {
+        self.onChange = onChange
+    }
+
+    public var body: some View {
+        HStack(spacing: 12) {
+            ForEach(KCPowerGaugeStyle.allCases) { option in
+                let isOn = option == style
+                Button {
+                    style = option
+                    onChange(option)
+                } label: {
+                    VStack(spacing: 8) {
+                        KCPowerGauge(watts: 92, maxWatts: 160, style: option, showsReadout: false)
+                            .frame(width: 72, height: 72)
+                        Text(option.title)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(isOn ? KCStyle.accent : .secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(Color.primary.opacity(isOn ? 0.06 : 0.02))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(isOn ? KCStyle.accent : Color.primary.opacity(0.08), lineWidth: isOn ? 1.5 : 0.75)
+                    )
+                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .animation(.spring(response: 0.25, dampingFraction: 0.85), value: style)
     }
 }
 
@@ -69,7 +137,6 @@ public struct KCPowerGauge: View {
             ZStack {
                 switch style {
                 case .speedometer: speedometer(size: size, scaleVisible: scaleVisible)
-                case .evArc: evArc(size: size)
                 case .tachometer: tachometer(size: size, scaleVisible: scaleVisible)
                 }
                 if showsReadout {
@@ -86,7 +153,7 @@ public struct KCPowerGauge: View {
         .accessibilityValue("\(Int((fraction * 100).rounded())) percent, \(KCFormat.watts(watts)) of \(Int(maxWatts)) watts")
     }
 
-    // MARK: - A · Speedometer
+    // MARK: - Speedometer
 
     private func speedometer(size: CGFloat, scaleVisible: Bool) -> some View {
         let line = max(size * 0.045, 3)
@@ -107,37 +174,7 @@ public struct KCPowerGauge: View {
         }
     }
 
-    // MARK: - B · EV Arc
-
-    private func evArc(size: CGFloat) -> some View {
-        let line = max(size * 0.11, 6)
-        let radius = size / 2 - line / 2
-        let knob = angle(at: fraction)
-        return ZStack {
-            DialArc(start: angle(at: 0), end: angle(at: 1))
-                .stroke(trackColor, style: StrokeStyle(lineWidth: line, lineCap: .round))
-            // Below ~3 % the rounded cap and the knob would pile up into a blob: show the knob only.
-            DialArc(start: angle(at: 0), end: angle(at: fraction))
-                .stroke(
-                    fraction < 0.03 ? AnyShapeStyle(Color.clear) : AnyShapeStyle(AngularGradient(
-                        colors: [KCStyle.accent.opacity(0.8), KCStyle.accent, loadColor],
-                        center: .center,
-                        startAngle: angle(at: 0),
-                        endAngle: angle(at: 1)
-                    )),
-                    style: StrokeStyle(lineWidth: line, lineCap: .round)
-                )
-            // Knob at the current value.
-            Circle()
-                .fill(Color.white)
-                .frame(width: line * 0.62, height: line * 0.62)
-                .overlay(Circle().strokeBorder(loadColor, lineWidth: max(line * 0.12, 1.5)))
-                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-                .offset(x: radius * cos(knob.radians), y: radius * sin(knob.radians))
-        }
-    }
-
-    // MARK: - C · Tachometer
+    // MARK: - Tachometer
 
     private func tachometer(size: CGFloat, scaleVisible: Bool) -> some View {
         let radius = size / 2
@@ -223,7 +260,7 @@ public struct KCPowerGauge: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .offset(y: style == .evArc ? size * 0.04 : size * 0.30)
+        .offset(y: size * 0.30)
     }
 }
 
@@ -254,7 +291,7 @@ private struct GaugeComparison: View {
 
     var body: some View {
         VStack(spacing: 22) {
-            Text("Power Gauge · A / B / C").font(.headline)
+            Text("Power Gauge · Speedometer / Tachometer").font(.headline)
             HStack(spacing: 10) {
                 ForEach(KCPowerGaugeStyle.allCases) { style in
                     VStack(spacing: 8) {
@@ -301,7 +338,7 @@ private struct MacHeroMock: View {
     }
 }
 
-#Preview("Power Gauge · A/B/C Interactive") {
+#Preview("Power Gauge · Interactive") {
     GaugeComparison()
 }
 
@@ -327,6 +364,14 @@ private struct MacHeroMock: View {
     }
     .padding()
     .preferredColorScheme(.dark)
+}
+
+#Preview("Power Gauge · Settings Picker") {
+    Form {
+        Section("Power Gauge Style") {
+            KCPowerGaugeStylePicker()
+        }
+    }
 }
 
 #Preview("Power Gauge · Small Sizes (iPhone tiles)") {

@@ -23,10 +23,6 @@ struct OverviewBody: View {
     var onSelectPort: (PortSnapshot) -> Void
     var isWideLayout: Bool = false
 
-    private var fraction: Double {
-        store.maxPower > 0 ? store.totalPower / store.maxPower : 0
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             if case .available(let version, let url, _) = updater.status {
@@ -49,28 +45,9 @@ struct OverviewBody: View {
                 HStack(alignment: .center, spacing: 32) {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack(alignment: .center, spacing: 18) {
-                            ZStack {
-                                Circle()
-                                    .stroke(Color.primary.opacity(0.08), lineWidth: 7)
-                                Circle()
-                                    .trim(from: 0, to: fraction)
-                                    .stroke(
-                                        KCStyle.accent,
-                                        style: StrokeStyle(lineWidth: 7, lineCap: .round)
-                                    )
-                                    .rotationEffect(.degrees(-90))
-                                    .animation(.easeInOut(duration: 0.35), value: fraction)
-                                VStack(spacing: 0) {
-                                    Text("\(Int((fraction * 100).rounded()))%")
-                                        .font(.system(size: 16, weight: .semibold, design: .rounded))
-                                        .monospacedDigit()
-                                    Text(L("of \(Int(store.maxPower))W", "/ \(Int(store.maxPower))W"))
-                                        .font(.system(size: 9.5, weight: .medium))
-                                        .foregroundStyle(.tertiary)
-                                        .monospacedDigit()
-                                }
-                            }
-                            .frame(width: 76, height: 76)
+                            // Car-style load gauge (style chosen in Settings).
+                            KCStoredPowerGauge(watts: store.totalPower, maxWatts: store.maxPower)
+                                .frame(width: 96, height: 96)
 
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(alignment: .firstTextBaseline, spacing: 4) {
