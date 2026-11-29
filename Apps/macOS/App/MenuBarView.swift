@@ -209,6 +209,7 @@ struct SettingsView: View {
     @EnvironmentObject private var updater: UpdateChecker
     @State private var confirmDisconnect = false
     @State private var confirmResetEnergy = false
+    @State private var showChangelog = false
     @State private var iCloudSync = AppConfig.iCloudEnergySyncEnabled
 
     var body: some View {
@@ -219,12 +220,26 @@ struct SettingsView: View {
             connectionTab
                 .tabItem { Label(L("Connection", "连接"), systemImage: "bolt.horizontal") }
 
-            #if !APP_STORE
-            updatesTab
-                .tabItem { Label(L("Updates", "更新"), systemImage: "arrow.down.circle") }
-            #endif
+            aboutTab
+                .tabItem { Label(L("About", "关于"), systemImage: "info.circle") }
         }
-        .frame(width: 480, height: 340)
+        .frame(width: 480, height: 360)
+        .sheet(isPresented: $showChangelog) {
+            VStack(spacing: 0) {
+                HStack {
+                    Text(L("What's New", "更新日志"))
+                        .font(.headline)
+                    Spacer()
+                    Button(L("Done", "完成")) { showChangelog = false }
+                        .keyboardShortcut(.cancelAction)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                Divider()
+                ChangelogView(platform: .macOS)
+            }
+            .frame(width: 500, height: 480)
+        }
     }
 
     private var generalTab: some View {
@@ -302,10 +317,21 @@ struct SettingsView: View {
         }
     }
 
-    private var updatesTab: some View {
+    private var aboutTab: some View {
         Form {
-            Section(L("Software Updates", "软件更新")) {
-                LabeledContent(L("Current Version", "当前版本"), value: updater.currentVersion)
+            Section(L("Version & Release Notes", "版本与更新日志")) {
+                LabeledContent(L("Current Version", "当前版本"), value: AppMetadataStore.formattedAppVersion(fallback: updater.currentVersion))
+
+                HStack {
+                    Button {
+                        showChangelog = true
+                    } label: {
+                        Label(L("What's New…", "查看更新日志…"), systemImage: "sparkles")
+                    }
+                    Spacer()
+                }
+
+                #if !APP_STORE
                 Toggle(L("Automatically check for updates", "自动检查更新"), isOn: $updater.autoCheckEnabled)
 
                 HStack {
@@ -334,11 +360,22 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                #endif
             }
 
-            Section(L("Open Source", "开源信息")) {
-                Link(L("SugarWatt on GitHub", "GitHub 仓库"), destination: URL(string: "https://github.com/LeiZiKang/KangCharge")!)
-                LabeledContent(L("License", "开源协议"), value: "MIT")
+            Section {
+                ForEach(AppMetadataStore.current.links) { link in
+                    Link(destination: link.url) {
+                        Label(link.localizedTitle, systemImage: link.symbol)
+                    }
+                }
+                LabeledContent(L("License", "开源协议"), value: AppMetadataStore.current.license)
+            } header: {
+                Text(L("Open Source", "开源信息"))
+            } footer: {
+                Text(AppMetadataStore.current.localizedDisclaimer)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

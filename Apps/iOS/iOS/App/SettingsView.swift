@@ -1,5 +1,6 @@
 import SwiftUI
 import KangChargeCore
+import KangChargeUI
 
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
@@ -54,13 +55,22 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.0")
-                    Link("Source code on GitHub", destination: URL(string: "https://github.com/LeiZiKang/KangCharge-iOS")!)
-                    Text("MIT License · Free on App Store")
+                    LabeledContent("Version", value: AppMetadataStore.formattedAppVersion(fallback: "1.2.0"))
+                    NavigationLink {
+                        ChangelogView(platform: .iOS)
+                    } label: {
+                        Label(Locale.kcPrefersChinese ? "更新日志" : "What's New", systemImage: "sparkles")
+                    }
+                    ForEach(AppMetadataStore.current.links) { link in
+                        Link(destination: link.url) {
+                            Label(link.localizedTitle, systemImage: link.symbol)
+                        }
+                    }
+                    Text("\(AppMetadataStore.current.license) License · Free on App Store")
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("SugarWatt is an independent app and is not affiliated with CANDYSIGN.")
+                    Text(AppMetadataStore.current.localizedDisclaimer)
                 }
             }
             .navigationTitle("Settings")

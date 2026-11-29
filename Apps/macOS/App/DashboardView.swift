@@ -519,6 +519,7 @@ struct FloatingControlBar: View {
     @EnvironmentObject private var store: ChargerStore
     @Environment(\.colorScheme) private var colorScheme
     @State private var hoveredStrategy: ChargingStrategy?
+    @State private var hoveredThermal = false
     @State private var confirmingStrategy: ChargingStrategy?
 
     private var currentStrategy: ChargingStrategy { store.lastStrategy ?? .fast }
@@ -637,7 +638,8 @@ struct FloatingControlBar: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(store.busy.contains("temperature"))
-                .help(L("Click to toggle thermal policy", "点击切换温控优先策略"))
+                .onHover { hoveredThermal = $0 }
+                .help(thermal.localizedDetail)
             }
         }
         .padding(.horizontal, 14)
@@ -645,7 +647,74 @@ struct FloatingControlBar: View {
         .background(.regularMaterial, in: Capsule())
         .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.75))
         .shadow(color: .black.opacity(0.14), radius: 16, y: 6)
+        .overlay(alignment: .top) {
+            if confirmingStrategy == nil, let hovered = hoveredStrategy {
+                dockHoverBubble(
+                    symbol: hovered.symbol,
+                    tint: KCStyle.accent,
+                    title: hovered.localizedName,
+                    badge: hovered.needsConfirmation ? L("Reconnects", "断电重连") : nil,
+                    detail: hovered.localizedSummary
+                )
+            } else if confirmingStrategy == nil, hoveredThermal, let thermal = store.temperatureMode {
+                dockHoverBubble(
+                    symbol: thermal.symbol,
+                    tint: thermal == .power ? Color.orange : Color.cyan,
+                    title: thermal.localizedName,
+                    badge: nil,
+                    detail: thermal.localizedDetail
+                )
+            }
+        }
         .animation(.spring(response: 0.24, dampingFraction: 0.82), value: currentStrategy)
+        .animation(.easeOut(duration: 0.14), value: hoveredStrategy)
+        .animation(.easeOut(duration: 0.14), value: hoveredThermal)
+    }
+
+    private func dockHoverBubble(
+        symbol: String,
+        tint: Color,
+        title: String,
+        badge: String?,
+        detail: String
+    ) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: symbol)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(tint)
+                .padding(.top, 1.5)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(title)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    if let badge {
+                        Text(badge)
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(KCStyle.caution)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(Capsule().fill(KCStyle.caution.opacity(0.15)))
+                    }
+                }
+                Text(detail)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(maxWidth: 340, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.75)
+        )
+        .shadow(color: .black.opacity(0.20), radius: 12, y: 4)
+        .offset(y: -58)
+        .allowsHitTesting(false)
+        .transition(.opacity.combined(with: .offset(y: 4)))
     }
 
     private func compactLabel(for strategy: ChargingStrategy) -> String {

@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import KangChargeCore
 
 /// Lightweight, zero-dependency release checker against GitHub Releases.
 /// Runs silently at most once per 24 hours on launch, fails silently when offline,
@@ -21,8 +22,8 @@ final class UpdateChecker: ObservableObject {
         static let lastChecked = "kc.lastUpdateCheck"
     }
 
-    private let releasesAPI = URL(string: "https://api.github.com/repos/LeiZiKang/KangCharge/releases/latest")!
-    private let fallbackReleasesPage = URL(string: "https://github.com/LeiZiKang/KangCharge/releases")!
+    private var releasesAPI: URL { AppMetadataStore.current.releasesAPIURL }
+    private var fallbackReleasesPage: URL { AppMetadataStore.current.releasesURL }
 
     @Published var autoCheckEnabled: Bool {
         didSet { UserDefaults.standard.set(autoCheckEnabled, forKey: Key.autoCheck) }
@@ -52,7 +53,7 @@ final class UpdateChecker: ObservableObject {
         var request = URLRequest(url: releasesAPI)
         request.timeoutInterval = 10
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("KangCharge/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("SugarWatt/\(currentVersion)", forHTTPHeaderField: "User-Agent")
 
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
