@@ -5,33 +5,6 @@ import UniformTypeIdentifiers
 import KangChargeCore
 import KangChargeUI
 
-/// Authentic iOS SpringBoard-style organic jiggle (staggered rotation + subtle XY micro-bounce).
-/// Powered by TimelineView so it animates smoothly in both Xcode Live Previews and real devices.
-private struct SpringBoardJiggle: ViewModifier {
-    let active: Bool
-    let isCompact: Bool
-    let seed: Int
-
-    func body(content: Content) -> some View {
-        let freq = 22.0 + Double(seed % 5) * 1.4
-        let phase = Double(seed) * 1.37
-        let maxAngle = isCompact ? 1.55 : 0.72
-        let maxOffset = isCompact ? 0.9 : 0.55
-
-        TimelineView(.animation(paused: !active)) { timeline in
-            let t = timeline.date.timeIntervalSinceReferenceDate
-            let angle = active ? sin(t * freq + phase) * maxAngle : 0
-            let dx = active ? cos(t * (freq * 0.85) + phase) * maxOffset : 0
-            let dy = active ? sin(t * (freq * 1.15) + phase * 0.7) * maxOffset : 0
-
-            content
-                .rotationEffect(.degrees(angle))
-                .offset(x: dx, y: dy)
-                .animation(.spring(response: 0.24, dampingFraction: 0.82), value: active)
-        }
-    }
-}
-
 /// Live SpringBoard-style DropDelegate: triggers immediate auto-reflow + haptic tick on `dropEntered`.
 private struct WidgetAutoReflowDelegate: DropDelegate {
     let target: HomeModule
@@ -56,7 +29,7 @@ private struct WidgetAutoReflowDelegate: DropDelegate {
 }
 
 /// iOS Home-Screen-style modular widget board supporting 1x1 square & 2x1 full-width tiles,
-/// SpringBoard jiggle animation, tactile haptic feedback, live auto-reflow drag-and-drop, and Widget Gallery.
+/// Fitness-style jiggle (`NativeJiggle`), tactile haptic feedback, live auto-reflow drag-and-drop, and Widget Gallery.
 struct WidgetBoardCanvas: View {
     @EnvironmentObject var model: AppModel
     @ObservedObject var layout: HomeLayoutStore
@@ -84,7 +57,7 @@ struct WidgetBoardCanvas: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { rowIdx, row in
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(Array(row.enumerated()), id: \.element.id) { colIdx, item in
-                        let seed = rowIdx * 3 + colIdx + item.module.rawValue.count
+                        let seed = rowIdx * 2 + colIdx // neighbours jiggle in anti-phase
                         let isDragged = draggedModule == item.module
                         widgetTile(item, seed: seed)
                             .frame(maxWidth: .infinity)
@@ -215,7 +188,7 @@ struct WidgetBoardCanvas: View {
                 }
             }
         }
-        .modifier(SpringBoardJiggle(active: isEditing && draggedModule != item.module, isCompact: item.span == .compact, seed: seed))
+        .modifier(NativeJiggle(active: isEditing && draggedModule != item.module, isWide: item.span == .wide, index: seed))
     }
 
     @ViewBuilder

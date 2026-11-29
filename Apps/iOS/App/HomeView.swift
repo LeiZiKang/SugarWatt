@@ -1,19 +1,10 @@
 import SwiftUI
-import Charts
+import UIKit
 import KangChargeCore
 import KangChargeUI
 
+/// Root of the configured app: StandBy desk dashboard in landscape, Liquid Glass tabs in portrait.
 struct HomeView: View {
-    @EnvironmentObject var model: AppModel
-    @Environment(\.colorScheme) var colorScheme
-    @StateObject var layout = HomeLayoutStore()
-    @State var settings = false
-    @State var customizing = false
-    @State var editingBoard = false
-    @State var detail: PortSnapshot?
-    @State var pendingOff: PortSnapshot?
-    @AppStorage("sugarwatt.ios.dismissedHomeTip") var dismissedHomeTip = false
-
     var body: some View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height && geo.size.width >= 500
@@ -21,170 +12,43 @@ struct HomeView: View {
                 if isLandscape {
                     LandscapeDashboardView()
                 } else {
-                    portraitContent
+                    HomeTabsView()
                 }
             }
             .animation(.easeInOut(duration: 0.22), value: isLandscape)
         }
     }
+}
 
-    var portraitContent: some View {
-        NavigationStack {
-            ScrollView {
-                if let snapshot = model.snapshot {
-                    VStack(alignment: .leading, spacing: 14) {
-                        if !dismissedHomeTip && !editingBoard {
-                            HStack(alignment: .top, spacing: 10) {
-                                Image(systemName: "sparkles")
-                                    .font(.callout.weight(.semibold))
-                                    .foregroundStyle(KCStyle.accent)
-                                    .padding(.top, 1)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("Customize Your Charger Desk")
-                                        .font(.caption.weight(.bold))
-                                    Text("Tap + to browse the Widget Store, tap ••• for Device & Settings, or long-press any widget to jiggle & drag.")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer(minLength: 4)
-                                Button {
-                                    withAnimation(.spring(response: 0.25, dampingFraction: 0.85)) {
-                                        dismissedHomeTip = true
-                                    }
-                                } label: {
-                                    Image(systemName: "xmark")
-                                        .font(.caption2.weight(.bold))
-                                        .foregroundStyle(.tertiary)
-                                        .padding(4)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            .padding(12)
-                            .background(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(KCStyle.accent.opacity(colorScheme == .dark ? 0.12 : 0.08))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                            .strokeBorder(KCStyle.accent.opacity(0.28), lineWidth: 1)
-                                    )
-                            )
-                            .transition(.move(edge: .top).combined(with: .opacity))
-                        }
+/// Portrait home: system `TabView` (Liquid Glass on iOS 26+) with Overview / Energy / Controls and a
+/// prominent "+" glass circle that puts the Overview board into Fitness-style edit mode.
+struct HomeTabsView: View {
+    enum Page: Hashable { case overview, energy, controls, edit }
 
-                        WidgetBoardCanvas(
-                            layout: layout,
-                            isEditing: $editingBoard,
-                            showingGallery: $customizing,
-                            snapshot: snapshot,
-                            onSelectPort: { detail = $0 },
-                            onRequestTurnOff: { pendingOff = $0 }
-                        )
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.colorScheme) private var colorScheme
+    @StateObject private var layout = KCWidgetLayoutStore(platform: .phone)
+    @State private var selection: Page = .overview
+    @State private var isEditing: Bool
+    @State private var showGallery = false
+    @State private var showSettings = false
+    @State private var detail: PortSnapshot?
+    @State private var pendingOff: PortSnapshot?
+    @AppStorage("sugarwatt.ios.dismissedHomeTip") private var dismissedHomeTip = false
 
-                        if !editingBoard {
-                            Text("Long-press any widget to jiggle & rearrange, or rotate sideways for StandBy Desk Dashboard.")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 4)
-                        }
-                    }
-                    .padding(16)
-                } else {
-                    VStack {
-                        if let error = model.lastError {
-                            ContentUnavailableView {
-                                Label("Charger Offline", systemImage: "wifi.exclamationmark")
-                            } description: {
-                                Text(error)
-                            } actions: {
-                                Button("Try Again") { Task { await model.refresh() } }
-                            }
-                        } else {
-                            ProgressView("Loading charger…")
-                        }
-                    }
-                    .padding(.top, 80)
-                }
+    init(startEditing: Bool = false) {
+        _isEditing = State(initialValue: startEditing)
+    }
+
+    var body: some View {
+        tabs
+            .tint(KCStyle.accent)
+            .sensoryFeedback(.impact(weight: .medium), trigger: isEditing) { _, new in new }
+            .sheet(isPresented: $showGallery) {
+                CardGallerySheet(layout: layout, data: galleryData)
             }
-            .background(KCStyle.canvasBackground(for: colorScheme).ignoresSafeArea())
-            .navigationTitle(model.snapshot?.deviceName ?? AppConfig.deviceName)
-            .toolbar {
-                if editingBoard {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                            customizing = true
-                        } label: {
-                            Label("Widget Store", systemImage: "plus")
-                                .fontWeight(.semibold)
-                        }
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Done") {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) {
-                                editingBoard = false
-                            }
-                        }
-                        .fontWeight(.semibold)
-                    }
-                } else {
-                    ToolbarItemGroup(placement: .topBarTrailing) {
-                        Button {
-                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                            customizing = true
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 13.5, weight: .bold))
-                                .foregroundStyle(KCStyle.accent)
-                                .frame(width: 32, height: 32)
-                                .background(.ultraThinMaterial, in: Circle())
-                                .overlay(Circle().strokeBorder(KCStyle.accent.opacity(0.32), lineWidth: 1))
-                        }
-                        .accessibilityLabel("Open Widget Store")
-
-                        Menu {
-                            Section("Widgets") {
-                                Button {
-                                    customizing = true
-                                } label: {
-                                    Label("Widget Store", systemImage: "plus.square.on.square")
-                                }
-                                Button {
-                                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) {
-                                        editingBoard = true
-                                    }
-                                } label: {
-                                    Label("Rearrange & Resize", systemImage: "square.grid.2x2")
-                                }
-                            }
-                            Section("Charger") {
-                                Button {
-                                    settings = true
-                                } label: {
-                                    Label("Device & Settings", systemImage: "gearshape")
-                                }
-                            }
-                        } label: {
-                            Image(systemName: "ellipsis")
-                                .font(.system(size: 13.5, weight: .bold))
-                                .foregroundStyle(.primary)
-                                .frame(width: 32, height: 32)
-                                .background(.ultraThinMaterial, in: Circle())
-                                .overlay(Circle().strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
-                        }
-                        .accessibilityLabel("More Options & Settings")
-                    }
-                }
-            }
-            .refreshable { await model.refresh() }
-            .sheet(isPresented: $customizing) {
-                WidgetStoreSheetPrototype(layout: layout, snapshot: model.snapshot ?? KCDemo.snapshot())
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
-            }
-            .sheet(isPresented: $settings) {
-                SettingsView()
-                    .environmentObject(model)
+            .sheet(isPresented: $showSettings) {
+                SettingsView().environmentObject(model)
             }
             .sheet(item: $detail) { port in
                 PortDetailView(port: port)
@@ -207,111 +71,251 @@ struct HomeView: View {
             } message: {
                 Text("\(pendingOff?.deviceName ?? String(localized: "The connected device")) will stop charging.")
             }
-            .overlay(alignment: .bottom) {
-                if let toast = model.toast {
-                    Text(toast)
-                        .font(.callout)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(.regularMaterial, in: Capsule())
-                        .padding()
-                        .accessibilityAddTraits(.updatesFrequently)
-                        .allowsHitTesting(false)
+            .overlay(alignment: .top) { toastView }
+    }
+
+    @ViewBuilder
+    private var tabs: some View {
+        if #available(iOS 18.0, *) {
+            TabView(selection: $selection) {
+                Tab("Overview", systemImage: "bolt.circle.fill", value: Page.overview) {
+                    overviewPage
+                }
+                Tab("Energy", systemImage: "calendar", value: Page.energy) {
+                    NavigationStack {
+                        EnergyAnalyticsView()
+                            .toolbar { settingsButton }
+                    }
+                }
+                Tab("Controls", systemImage: "slider.horizontal.3", value: Page.controls) {
+                    NavigationStack {
+                        ControlsPage()
+                            .navigationTitle("Controls")
+                            .toolbar { settingsButton }
+                    }
+                }
+                // Never shown: selecting it switches Overview into edit mode instead.
+                Tab("Edit Overview", systemImage: "plus", value: Page.edit, role: HomeTabStyle.editRole) {
+                    Color.clear
                 }
             }
+            .onChange(of: selection) { _, newValue in
+                guard newValue == .edit else { return }
+                selection = .overview
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) { isEditing = true }
+            }
+        } else {
+            // iOS 17: classic tab bar; edit mode is reached from the Overview toolbar.
+            TabView(selection: $selection) {
+                overviewPage
+                    .tabItem { Label("Overview", systemImage: "bolt.circle.fill") }
+                    .tag(Page.overview)
+                NavigationStack { EnergyAnalyticsView().toolbar { settingsButton } }
+                    .tabItem { Label("Energy", systemImage: "calendar") }
+                    .tag(Page.energy)
+                NavigationStack { ControlsPage().navigationTitle("Controls").toolbar { settingsButton } }
+                    .tabItem { Label("Controls", systemImage: "slider.horizontal.3") }
+                    .tag(Page.controls)
+            }
+        }
+    }
+
+    // MARK: Overview
+
+    private var overviewPage: some View {
+        NavigationStack {
+            ScrollView {
+                if let snapshot = model.snapshot {
+                    VStack(alignment: .leading, spacing: 14) {
+                        if !dismissedHomeTip && !isEditing { homeTip }
+                        OverviewBoard(
+                            layout: layout,
+                            isEditing: $isEditing,
+                            snapshot: snapshot,
+                            onSelectPort: { detail = $0 },
+                            onOpenEnergy: { selection = .energy }
+                        )
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 2)
+                    .padding(.bottom, 16)
+                } else {
+                    offlineOrLoading.padding(.top, 80)
+                }
+            }
+            .background(KCStyle.canvasBackground(for: colorScheme).ignoresSafeArea())
+            .refreshable { await model.refresh() }
+            .navigationTitle(isEditing ? "" : (model.snapshot?.deviceName ?? AppConfig.deviceName))
+            // Like the Fitness app, edit mode drops the large title so cards sit under the buttons.
+            .navigationBarTitleDisplayMode(isEditing ? .inline : .large)
+            .toolbar { overviewToolbar }
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var overviewToolbar: some ToolbarContent {
+        if isEditing {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { showGallery = true } label: { Image(systemName: "plus") }
+                    .tint(.primary) // neutral glass "+", only Done carries the accent colour
+                    .accessibilityLabel("Add Cards")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                doneButton
+            }
+        } else {
+            if #unavailable(iOS 18.0) {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { enterEditing() } label: { Image(systemName: "square.grid.2x2") }
+                        .accessibilityLabel("Edit Overview")
+                }
+            }
+            settingsButton
+        }
+    }
+
+    private var settingsButton: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                .accessibilityLabel("Device & Settings")
         }
     }
 
     @ViewBuilder
-    func moduleSection(_ module: HomeModule, snapshot: ChargerSnapshot) -> some View {
-        switch module {
-        case .powerRing, .todayEnergy:
-            EmptyView()
-        case .hero:
-            Section {
-                hero(snapshot)
-            }
-        case .ports:
-            Section {
-                ForEach(snapshot.ports) { port in
-                    portRow(port)
-                }
-            } header: {
-                Text("Ports")
-            }
-        case .heatmap:
-            Section {
-                EnergyHeatmapView(
-                    summary: model.energySummary,
-                    tint: KCStyle.charging,
-                    cellSpacing: 3.5,
-                    cornerRadius: 3,
-                    interactive: true,
-                    showLegend: true,
-                    showHeader: true,
-                    showAxisLabels: true
-                )
-                .padding(.vertical, 6)
-
-                NavigationLink {
-                    EnergyAnalyticsView()
-                        .environmentObject(model)
-                } label: {
-                    HStack {
-                        Label("Energy Insights & Charts", systemImage: "chart.pie.fill")
-                            .font(.subheadline.weight(.medium))
-                        Spacer()
-                        Text(KCFormat.energy(wattHours: model.energySummary.totalWattHours))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
-                    }
-                }
-            } header: {
-                HStack {
-                    Text("Daily Energy")
-                    Spacer()
-                    if EnergyLedger.shared.isCloudAvailable && AppConfig.iCloudEnergySyncEnabled {
-                        Label("iCloud", systemImage: "icloud")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-        case .equivalents:
-            Section {
-                EnergyEquivalentsCard(totalWattHours: model.energySummary.totalWattHours)
-                    .padding(.vertical, 4)
-            }
-        case .portDonut:
-            Section {
-                PortEnergyDonutChart(shares: model.energyAnalytics.portShares)
-                    .padding(.vertical, 4)
-            }
-        case .rhythm:
-            Section {
-                EnergyTimePatternChart(analytics: model.energyAnalytics)
-                    .padding(.vertical, 4)
-            }
-        case .controls:
-            Section("Charging") {
-                NavigationLink { ModePickerView() } label: {
-                    LabeledContent("Mode", value: model.strategy?.localizedName ?? String(localized: "Not set"))
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Thermal").font(.subheadline)
-                    Picker("Thermal", selection: Binding(
-                        get: { model.thermal },
-                        set: { value in Task { await model.setThermal(value) } }
-                    )) {
-                        ForEach(TemperatureMode.allCases) { Text($0.localizedName).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .disabled(model.controlling)
-                }
-                .padding(.vertical, 2)
-            }
+    private var doneButton: some View {
+        let button = Button {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.86)) { isEditing = false }
+        } label: {
+            Image(systemName: "checkmark")
+        }
+        .accessibilityLabel("Done")
+        if #available(iOS 26.0, *) {
+            button.buttonStyle(.glassProminent).tint(KCStyle.accent)
+        } else {
+            button.fontWeight(.semibold)
         }
     }
 
+    private func enterEditing() {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) { isEditing = true }
+    }
+
+    private var homeTip: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "sparkles")
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(KCStyle.accent)
+                .padding(.top, 1)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Make Overview Yours")
+                    .font(.caption.weight(.bold))
+                Text("Tap + to edit: drag cards to reorder, tap − to remove, or add new cards from the gallery.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            Button {
+                withAnimation(.spring(response: 0.25, dampingFraction: 0.85)) { dismissedHomeTip = true }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.tertiary)
+                    .padding(4)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Dismiss tip")
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(KCStyle.accent.opacity(colorScheme == .dark ? 0.12 : 0.08))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(KCStyle.accent.opacity(0.28), lineWidth: 1))
+        )
+        .transition(.move(edge: .top).combined(with: .opacity))
+    }
+
+    @ViewBuilder
+    private var offlineOrLoading: some View {
+        if let error = model.lastError {
+            ContentUnavailableView {
+                Label("Charger Offline", systemImage: "wifi.exclamationmark")
+            } description: {
+                Text(error)
+            } actions: {
+                Button("Try Again") { Task { await model.refresh() } }
+            }
+        } else {
+            ProgressView("Loading charger…")
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    @ViewBuilder
+    private var toastView: some View {
+        if let toast = model.toast {
+            Text(toast)
+                .font(.callout)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(.regularMaterial, in: Capsule())
+                .padding(.top, 8)
+                .accessibilityAddTraits(.updatesFrequently)
+                .allowsHitTesting(false)
+                .transition(.move(edge: .top).combined(with: .opacity))
+        }
+    }
+
+    private var galleryData: KCWidgetBoardData {
+        KCWidgetBoardData(
+            snapshot: model.snapshot ?? KCDemo.snapshot(),
+            energySummary: model.energySummary,
+            energyAnalytics: model.energyAnalytics,
+            isOnline: model.isOnline,
+            batteryByPort: model.pdStatus.compactMapValues(\.batteryFraction),
+            strategy: model.strategy,
+            thermal: model.thermal
+        )
+    }
+}
+
+@available(iOS 18.0, *)
+enum HomeTabStyle {
+    /// The "+" uses the prominent role (separate glass circle, like the Phone app's search button).
+    /// Before `.prominent` existed, `.search` gets the same treatment.
+    static var editRole: TabRole {
+        if #available(iOS 27.0, *) {
+            return .prominent
+        } else {
+            return .search
+        }
+    }
+}
+
+// MARK: - Previews
+
+#Preview("Home · Tabs") {
+    HomeTabsView()
+        .environmentObject(AppModel(previewDemo: true))
+}
+
+#Preview("Home · Editing") {
+    HomeTabsView(startEditing: true)
+        .environmentObject(AppModel(previewDemo: true))
+}
+
+#Preview("Home · Dark") {
+    HomeTabsView()
+        .environmentObject(AppModel(previewDemo: true))
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Controls Page") {
+    NavigationStack {
+        ControlsPage().navigationTitle("Controls")
+    }
+    .environmentObject(AppModel(previewDemo: true))
+}
+
+#Preview("Card Gallery") {
+    CardGallerySheet(layout: KCWidgetLayoutStore(platform: .phone, inMemory: true), data: .demo())
 }

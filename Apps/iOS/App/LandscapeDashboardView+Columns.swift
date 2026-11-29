@@ -6,7 +6,6 @@ import KangChargeUI
 
 extension LandscapeDashboardView {
     func leftHeroColumn(_ snapshot: ChargerSnapshot) -> some View {
-        let fraction = snapshot.maxPower > 0 ? snapshot.totalPower / snapshot.maxPower : 0
         return VStack(alignment: .leading, spacing: 12) {
             // Top bar: device name + status + quick controls
             HStack(spacing: 8) {
@@ -75,26 +74,10 @@ extension LandscapeDashboardView {
 
             Spacer(minLength: 0)
 
-            // Big StandBy power readout + circular load ring
+            // Big StandBy power readout + car-style load gauge (style chosen in Settings)
             HStack(alignment: .center, spacing: 14) {
-                ZStack {
-                    Circle()
-                        .stroke(Color.primary.opacity(0.10), lineWidth: 6.5)
-                    Circle()
-                        .trim(from: 0, to: min(max(fraction, 0), 1))
-                        .stroke(KCStyle.accent, style: StrokeStyle(lineWidth: 6.5, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    VStack(spacing: 0) {
-                        Text("\(Int((fraction * 100).rounded()))%")
-                            .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .monospacedDigit()
-                        Text("\(Int(snapshot.maxPower))W")
-                            .font(.system(size: 9, weight: .medium))
-                            .foregroundStyle(.tertiary)
-                            .monospacedDigit()
-                    }
-                }
-                .frame(width: 66, height: 66)
+                KCStoredPowerGauge(watts: snapshot.totalPower, maxWatts: snapshot.maxPower)
+                    .frame(width: 80, height: 80)
 
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text(KCFormat.watts(snapshot.totalPower))

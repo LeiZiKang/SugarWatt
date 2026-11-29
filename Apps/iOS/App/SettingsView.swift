@@ -23,6 +23,11 @@ struct SettingsView: View {
                     TextField("Device nickname", text: nickname)
                     LabeledContent("Model", value: SnapshotStore.loadFacts()?.localizedName ?? model.snapshot?.modelName ?? "—")
                     LabeledContent("Connection", value: ChargerSource.isDemo ? String(localized: "Sample data") : (AppConfig.serverURL?.host ?? "—"))
+                    NavigationLink {
+                        HardwareInfoView()
+                    } label: {
+                        Label("Hardware", systemImage: "cpu")
+                    }
                     Button("Disconnect", role: .destructive) { disconnecting = true }
                         .disabled(!model.busyPorts.isEmpty || model.controlling)
                 }
@@ -33,7 +38,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Power Gauge Style")
                 } footer: {
-                    Text("Used on the Home screen board and in Home Screen widgets.")
+                    Text("Used on the Overview and in Home Screen widgets.")
                 }
 
                 Section {
