@@ -202,6 +202,8 @@ struct MediumPowerWidget: View {
                     Text(Locale.kcPrefersChinese ? "\(snapshot.chargingCount) 口充电" : "\(snapshot.chargingCount) charging")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                    Spacer(minLength: 4)
+                    KCModeBadge()
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -248,6 +250,8 @@ struct LargePowerWidget: View {
                 }
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
+
+                KCModeBadge()
 
                 Spacer()
 

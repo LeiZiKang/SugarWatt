@@ -164,7 +164,11 @@ struct PowerWidgetView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                status
+                HStack(spacing: 6) {
+                    status
+                    Spacer(minLength: 2)
+                    KCModeBadge()
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -203,8 +207,9 @@ struct PowerWidgetView: View {
 
     private var large: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
+            HStack(spacing: 6) {
                 header
+                KCModeBadge()
                 Spacer()
                 status
                 Button(intent: RefreshIntent()) {

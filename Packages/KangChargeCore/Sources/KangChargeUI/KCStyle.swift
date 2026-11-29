@@ -169,3 +169,31 @@ public struct KCLoadBar: View {
         .frame(height: height)
     }
 }
+
+/// Compact pill badge displaying the active charging strategy across macOS and iOS widgets.
+public struct KCModeBadge: View {
+    public var strategy: ChargingStrategy
+
+    public init(strategy: ChargingStrategy = AppConfig.lastStrategy ?? .fast) {
+        self.strategy = strategy
+    }
+
+    public var body: some View {
+        HStack(spacing: 3.5) {
+            Image(systemName: strategy.symbol)
+                .font(.system(size: 8.5, weight: .semibold))
+                .foregroundStyle(KCStyle.accent)
+            Text(strategy.localizedName)
+                .font(.system(size: 9.5, weight: .semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 6.5)
+        .padding(.vertical, 2.5)
+        .background(
+            Capsule()
+                .fill(KCStyle.accent.opacity(0.14))
+                .overlay(Capsule().strokeBorder(KCStyle.accent.opacity(0.32), lineWidth: 0.6))
+        )
+    }
+}
