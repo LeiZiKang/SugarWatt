@@ -1,10 +1,10 @@
 # SugarWatt Architecture & How It Works
 
-SugarWatt is a unified Apple-native monorepo: one shared local Swift Package (`Packages/KangChargeCore`) and one XcodeGen-generated `SugarWatt.xcodeproj` (from the root `project.yml`) that builds the macOS, iOS and watchOS apps.
+SugarWatt is a unified Apple-native monorepo: one shared local Swift Package (`Packages/KangChargeCore`) and one `SugarWatt.xcodeproj` (Xcode 16 synchronized folders) that builds the macOS, iOS and watchOS apps.
 
 ```
 app/
-├── project.yml → SugarWatt.xcodeproj   # 6 targets, schemes KangCharge / KangChargeiOS / KangChargeWatch
+├── SugarWatt.xcodeproj                 # 6 targets, schemes KangCharge / KangChargeiOS / KangChargeWatch
 ├── Config/                             # Base.xcconfig + git-ignored Local.xcconfig
 ├── ci_scripts/ci_post_clone.sh         # shared Xcode Cloud hook
 ├── Packages/KangChargeCore/            # KangChargeCore · KangChargeUI · KangChargeWidgetUI

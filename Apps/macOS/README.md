@@ -33,7 +33,7 @@ SugarWatt is an independent, MIT open-source app. It talks directly to your char
 - macOS 14 Sonoma or later
 - A Wi-Fi connected CANDYSIGN CoCan charger paired in the CANDYSIGN app
 - Your charger's **MCP server URL** (`https://mcp.thecandysign.com/<serial>/<token>/sse`)
-- To build from source: Xcode 16+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+- To build from source: Xcode 16+
 
 ## Build from Source
 
@@ -42,7 +42,6 @@ The macOS app and its desktop widgets live in the single root `SugarWatt.xcodepr
 ```bash
 git clone https://github.com/LeiZiKang/SugarWatt.git
 cd SugarWatt
-brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
 
@@ -53,10 +52,9 @@ DEVELOPMENT_TEAM = ABCDE12345
 BUNDLE_ID_PREFIX = com.yourname
 ```
 
-Generate the project (it resolves the local `Packages/KangChargeCore` package), then run the `KangCharge` scheme:
+Open the project (it resolves the local `Packages/KangChargeCore` package), then run the `KangCharge` scheme:
 
 ```bash
-xcodegen generate
 open SugarWatt.xcodeproj
 ```
 

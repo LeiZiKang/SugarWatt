@@ -32,7 +32,3 @@ SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=macosx*] = \$(inherited) APP_STORE
 EOF
 
 echo "Configured Config/Local.xcconfig for Xcode Cloud build #${BUILD_NUM} (${BUNDLE_PREFIX}.kangcharge)."
-
-if command -v xcodegen >/dev/null 2>&1; then
-  xcodegen generate
-fi

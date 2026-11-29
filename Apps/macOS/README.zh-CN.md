@@ -27,14 +27,12 @@ macOS 应用与桌面小组件都在仓库根目录统一的 `SugarWatt.xcodepro
 ```bash
 git clone https://github.com/LeiZiKang/SugarWatt.git
 cd SugarWatt
-brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
 
-在 `Config/Local.xcconfig` 填入你的 `DEVELOPMENT_TEAM` 和 `BUNDLE_ID_PREFIX`，然后生成工程并运行 `KangCharge` scheme：
+在 `Config/Local.xcconfig` 填入你的 `DEVELOPMENT_TEAM` 和 `BUNDLE_ID_PREFIX`，然后打开工程并运行 `KangCharge` scheme：
 
 ```bash
-xcodegen generate
 open SugarWatt.xcodeproj
 ```
 

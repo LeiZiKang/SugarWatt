@@ -27,4 +27,3 @@ All three apps (macOS, iOS, watchOS) build from the single `SugarWatt.xcodeproj`
 2. **Sets `CURRENT_PROJECT_VERSION`** from Xcode Cloud's `CI_BUILD_NUMBER`, so frequent releases never collide on build numbers.
 3. **Skips SPM macro and plugin fingerprint prompts** for unattended builds.
 4. **Defines `APP_STORE` for macOS builds**, so the GitHub Releases update checker is compiled out per App Store Review Guideline 2.4.5.
-5. **Runs `xcodegen generate`** when XcodeGen is available on the runner.

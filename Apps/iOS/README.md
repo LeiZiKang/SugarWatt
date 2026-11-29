@@ -36,7 +36,7 @@ Free on the App Store and 100% open source under the MIT License. Powered by the
 
 - iOS 17+ / watchOS 10+
 - A Wi-Fi connected CANDYSIGN CoCan charger (or use built-in **Demo Mode** without hardware)
-- To build from source: Xcode 16+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+- To build from source: Xcode 16+
 
 ## Build from Source
 
@@ -45,14 +45,12 @@ The iOS app, its widgets, and the Apple Watch app all live in the single root `S
 ```bash
 git clone https://github.com/LeiZiKang/SugarWatt.git
 cd SugarWatt
-brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig
 ```
 
-Fill in `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig` (your developer account needs the App Groups `group.<prefix>.kangcharge` and `group.<prefix>.kangcharge.watch`), then generate and open the project:
+Fill in `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig` (your developer account needs the App Groups `group.<prefix>.kangcharge` and `group.<prefix>.kangcharge.watch`), then open the project:
 
 ```bash
-xcodegen generate
 open SugarWatt.xcodeproj
 ```
 
