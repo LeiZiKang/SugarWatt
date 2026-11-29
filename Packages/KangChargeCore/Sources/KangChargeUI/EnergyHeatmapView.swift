@@ -10,12 +10,24 @@ public struct CalendarHeatmapCell: Hashable, Identifiable, Sendable {
     public let level: Int
     /// Optional human-readable value shown on hover/tap (e.g. "148 Wh").
     public let valueText: String
+    /// Optional fun real-world equivalent shown on line 2 of the floating hover tooltip.
+    public let equivalentSymbol: String?
+    public let equivalentText: String?
 
-    public init(id: String, date: Date, level: Int, valueText: String) {
+    public init(
+        id: String,
+        date: Date,
+        level: Int,
+        valueText: String,
+        equivalentSymbol: String? = nil,
+        equivalentText: String? = nil
+    ) {
         self.id = id
         self.date = date
         self.level = min(max(level, 0), 4)
         self.valueText = valueText
+        self.equivalentSymbol = equivalentSymbol
+        self.equivalentText = equivalentText
     }
 }
 
@@ -214,28 +226,48 @@ public struct CalendarHeatmapView: View {
                     #endif
                     .overlay(alignment: .topLeading) {
                         if let hoveredCell, let pt = hoveredPoint {
-                            let clampedX = min(max(pt.x, 78), max(78, geo.size.width - 78))
-                            let tipY = max(-22, pt.y - 30)
-                            HStack(spacing: 6) {
-                                Circle()
-                                    .fill(palette[hoveredCell.level])
-                                    .frame(width: 7, height: 7)
-                                Text(hoveredCell.date.formatted(date: .abbreviated, time: .omitted))
-                                    .font(.caption2.weight(.medium))
-                                    .foregroundStyle(.secondary)
-                                Text("·")
-                                    .foregroundStyle(.tertiary)
-                                Text(hoveredCell.valueText)
-                                    .font(.caption2.weight(.semibold))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.primary)
+                            let hasEq = hoveredCell.equivalentText != nil
+                            let halfWidth: CGFloat = hasEq ? 105 : 78
+                            let clampedX = min(max(pt.x, halfWidth), max(halfWidth, geo.size.width - halfWidth))
+                            let tipY = max(hasEq ? -30 : -22, pt.y - (hasEq ? 38 : 30))
+                            VStack(alignment: .leading, spacing: 3) {
+                                HStack(spacing: 6) {
+                                    Circle()
+                                        .fill(palette[hoveredCell.level])
+                                        .frame(width: 7, height: 7)
+                                    Text(hoveredCell.date.formatted(date: .abbreviated, time: .omitted))
+                                        .font(.caption2.weight(.medium))
+                                        .foregroundStyle(.secondary)
+                                    Text("·")
+                                        .foregroundStyle(.tertiary)
+                                    Text(hoveredCell.valueText)
+                                        .font(.caption2.weight(.semibold))
+                                        .monospacedDigit()
+                                        .foregroundStyle(.primary)
+                                }
+                                if let eqText = hoveredCell.equivalentText {
+                                    HStack(spacing: 5) {
+                                        if let sym = hoveredCell.equivalentSymbol {
+                                            Image(systemName: sym)
+                                                .font(.system(size: 9.5, weight: .semibold))
+                                                .foregroundStyle(KCStyle.accent)
+                                        }
+                                        Text(eqText)
+                                            .font(.system(size: 10, weight: .medium))
+                                            .foregroundStyle(.secondary)
+                                            .monospacedDigit()
+                                    }
+                                }
                             }
                             .fixedSize()
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 5)
-                            .background(.regularMaterial, in: Capsule())
-                            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.75))
-                            .shadow(color: .black.opacity(0.22), radius: 8, y: 3)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, hasEq ? 7 : 5)
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: hasEq ? 10 : 14, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: hasEq ? 10 : 14, style: .continuous)
+                                    .strokeBorder(Color.primary.opacity(0.14), lineWidth: 0.75)
+                            )
+                            .shadow(color: .black.opacity(0.24), radius: 10, y: 4)
                             .position(x: clampedX, y: tipY)
                             .allowsHitTesting(false)
                             .transition(.opacity)
@@ -292,12 +324,21 @@ public struct EnergyHeatmapView: View {
 
     private var heatmapCells: [CalendarHeatmapCell] {
         let maxWh = scaleMaxWh
-        return summary.days.map { day in
-            CalendarHeatmapCell(
+        let zh = Locale.kcPrefersChinese
+        return summary.days.enumerated().map { idx, day in
+            let eq = day.wattHours >= 2
+                ? EnergyEquivalentsCatalog.equivalents(forTotalWattHours: day.wattHours, limit: 1, page: idx).first
+                : nil
+            let eqText = eq.map { item in
+                zh ? "≈ \(item.formattedAmount) \(item.title)" : "≈ \(item.formattedAmount) \(item.title)"
+            }
+            return CalendarHeatmapCell(
                 id: day.id,
                 date: day.date,
                 level: day.level(maxWattHours: maxWh),
-                valueText: KCFormat.energy(wattHours: day.wattHours)
+                valueText: KCFormat.energy(wattHours: day.wattHours),
+                equivalentSymbol: eq?.symbol,
+                equivalentText: eqText
             )
         }
     }
@@ -380,4 +421,26 @@ public struct EnergyHeatmapView: View {
                 .foregroundStyle(.tertiary)
         }
     }
+}
+
+#Preview("Heatmap · Hover Tooltip with Fun Equivalent") {
+    VStack(alignment: .leading, spacing: 14) {
+        Text("Hover or click any green day to see exact Wh + daily fun equivalent")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        EnergyHeatmapView(
+            summary: KCDemo.energySummary(weeks: 26),
+            tint: KCStyle.charging,
+            cellSpacing: 4,
+            cornerRadius: 3.5,
+            maxCellSize: 13,
+            interactive: true,
+            showLegend: true,
+            showHeader: true,
+            showAxisLabels: true
+        )
+    }
+    .padding(28)
+    .frame(width: 560, height: 240)
+    .preferredColorScheme(.dark)
 }
