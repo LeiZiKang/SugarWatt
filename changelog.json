@@ -45,7 +45,7 @@
       "Controls now shows all five charging modes at once, and both thermal policies explain what they do.",
       "Fixes: tap anywhere on a gallery card to add it, fun equivalents no longer get cut off, and going offline shows one notice instead of repeating, with Retry for screen settings.",
       "Tap the power gauge for a full-screen live chart with time and watt axes; drag along the curve to read any moment.",
-      "New charging Live Activity on the Lock Screen and in the Dynamic Island (full screen in StandBy), a big-number StandBy widget, and a blur-in landscape desk."
+      "New charging Live Activity on the Lock Screen (three styles: Ports, Gauge or LED Meter, chosen in Settings) and in the Dynamic Island (capacity ring when compact), a big-number StandBy widget, and a StandBy Mode entrance when you turn your iPhone sideways."
     ],
     "highlightsZh": [
       "全新 Liquid Glass 标签栏首页：总览、用电、控制三页，端口列表直接放在总览里。",
@@ -56,7 +56,7 @@
       "「控制」页一次显示全部 5 种充电模式，两种温控策略都附上说明。",
       "修复：点击卡片画廊里卡片的任意位置即可添加；趣味换算不再被截断；充电器离线只提示一次，屏幕设置加载失败可重试。",
       "点击功率仪表盘即可进入全屏实时曲线，带时间轴与功率轴，沿曲线拖动可查看任意时刻。",
-      "新增充电实时活动（锁定屏幕与灵动岛，待机显示时全屏）、待机大数字小组件，以及横屏桌面的模糊渐入动画。"
+      "新增充电实时活动：锁定屏幕有端口、仪表盘、LED 灯条三种样式（在设置中切换），灵动岛收起时显示容量圆环；另有待机大数字小组件，以及横放 iPhone 时的「待机模式」入场动画。"
     ]
   },
   {

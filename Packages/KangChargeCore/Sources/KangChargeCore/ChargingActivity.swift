@@ -6,18 +6,35 @@ import ActivityKit
 /// Shows on the Lock Screen, in the Dynamic Island, and full-screen in StandBy while charging.
 public struct ChargingActivityAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable, Sendable {
+        /// Per-port reading for the Lock Screen "Ports" style.
+        public struct PortWatts: Codable, Hashable, Sendable {
+            public var label: String
+            public var watts: Double
+            public var isUSBA: Bool
+
+            public init(label: String, watts: Double, isUSBA: Bool) {
+                self.label = label
+                self.watts = watts
+                self.isUSBA = isUSBA
+            }
+        }
+
         public var totalWatts: Double
         public var chargingCount: Int
         public var modeRaw: Int?
         public var topDeviceName: String?
         public var updatedAt: Date
+        /// Optional so activities started by older builds still decode.
+        public var ports: [PortWatts]?
 
-        public init(totalWatts: Double, chargingCount: Int, modeRaw: Int?, topDeviceName: String?, updatedAt: Date) {
+        public init(totalWatts: Double, chargingCount: Int, modeRaw: Int?, topDeviceName: String?,
+                    updatedAt: Date, ports: [PortWatts]? = nil) {
             self.totalWatts = totalWatts
             self.chargingCount = chargingCount
             self.modeRaw = modeRaw
             self.topDeviceName = topDeviceName
             self.updatedAt = updatedAt
+            self.ports = ports
         }
 
         public var mode: ChargingStrategy? { modeRaw.flatMap(ChargingStrategy.init(rawValue:)) }
@@ -29,7 +46,11 @@ public struct ChargingActivityAttributes: ActivityAttributes {
                 chargingCount: snapshot.chargingCount,
                 modeRaw: strategy?.rawValue,
                 topDeviceName: top.map { $0.deviceName ?? $0.name },
-                updatedAt: date
+                updatedAt: date,
+                ports: snapshot.ports
+                    // USB-C ports first (C1…C4), the USB-A port last, matching the charger's face.
+                    .sorted { ($0.connector == "A" ? 1 : 0, $0.name) < ($1.connector == "A" ? 1 : 0, $1.name) }
+                    .map { PortWatts(label: $0.name, watts: $0.isCharging ? $0.power : 0, isUSBA: $0.connector == "A") }
             )
         }
     }

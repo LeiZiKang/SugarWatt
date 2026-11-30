@@ -9,6 +9,8 @@ struct SettingsView: View {
     @AppStorage("kc.desk.keepAwake") private var deskKeepAwake = true
     @AppStorage("kc.desk.oledBlack") private var deskOLED = true
     @AppStorage(LiveActivityController.enabledKey) private var liveActivity = true
+    @AppStorage(KCLiveActivityStyle.storageKey, store: AppConfig.defaults)
+    private var liveActivityStyle: KCLiveActivityStyle = KCLiveActivityStyle.defaultStyle
     @State private var iCloudSync = AppConfig.iCloudEnergySyncEnabled
     @State private var disconnecting = false
     @State private var clearingEnergy = false
@@ -56,6 +58,14 @@ struct SettingsView: View {
                         .onChange(of: liveActivity) { _, on in
                             if !on { LiveActivityController.shared.endAll() }
                         }
+                    if liveActivity {
+                        Picker("Lock Screen Style", selection: $liveActivityStyle) {
+                            ForEach(KCLiveActivityStyle.allCases) { Text($0.title).tag($0) }
+                        }
+                        .onChange(of: liveActivityStyle) { _, _ in
+                            LiveActivityController.shared.redrawOnNextPoll()
+                        }
+                    }
                 } footer: {
                     Text("Shows live watts on the Lock Screen and in the Dynamic Island while devices charge, and full screen in StandBy. Updates while SugarWatt is open or refreshing in the background.")
                 }

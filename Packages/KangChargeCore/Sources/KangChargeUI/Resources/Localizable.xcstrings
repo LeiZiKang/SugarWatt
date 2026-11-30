@@ -1,14 +1,38 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "—" : {
+    "%@ W" : {
 
     },
-    "·" : {
-
+    "%@ W free" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余量 %@ W"
+          }
+        }
+      }
     },
-    "/ %lldW" : {
-
+    "%@ W headroom free" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余可用余量 %@ W"
+          }
+        }
+      }
+    },
+    "%@ W of %lld W · drag to see the needle and redline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ W of %2$lld W · drag to see the needle and redline"
+          }
+        }
+      }
     },
     "%@ active days" : {
       "localizations" : {
@@ -62,39 +86,6 @@
         }
       }
     },
-    "%@ W" : {
-
-    },
-    "%@ W free" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "余量 %@ W"
-          }
-        }
-      }
-    },
-    "%@ W headroom free" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剩余可用余量 %@ W"
-          }
-        }
-      }
-    },
-    "%@ W of %lld W · drag to see the needle and redline" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ W of %2$lld W · drag to see the needle and redline"
-          }
-        }
-      }
-    },
     "%lld" : {
 
     },
@@ -114,8 +105,40 @@
         }
       }
     },
+    "%lld W" : {
+
+    },
+    "%lld Wh" : {
+
+    },
     "%lld active days" : {
 
+    },
+    "%lld charging" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 台充电中"
+          }
+        }
+      }
+    },
+    "%lld charging · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld charging · %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 台充电中 · %2$@"
+          }
+        }
+      }
     },
     "%lld charging · %@ W free" : {
       "localizations" : {
@@ -175,24 +198,8 @@
         }
       }
     },
-    "%lld W" : {
-
-    },
-    "%lld Wh" : {
-
-    },
     "%lld%%" : {
 
-    },
-    "%lldd streak" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "连续 %lld 天"
-          }
-        }
-      }
     },
     "%lldW" : {
 
@@ -207,27 +214,31 @@
         }
       }
     },
+    "%lldd streak" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续 %lld 天"
+          }
+        }
+      }
+    },
     "+%@" : {
 
     },
     "+%lld W" : {
 
     },
-    "≈ %@" : {
+    "/ %lldW" : {
 
     },
-    "≈ %@ %@" : {
+    "100% full" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "≈ %1$@ %2$@"
-          }
-        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "≈ %1$@ %2$@"
+            "value" : "满额分配"
           }
         }
       }
@@ -235,18 +246,14 @@
     "1×1" : {
 
     },
+    "21:48" : {
+
+    },
     "2×1" : {
 
     },
-    "7d · %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "近 7 天 · %@"
-          }
-        }
-      }
+    "4 of 5 charging" : {
+
     },
     "7d %@" : {
       "localizations" : {
@@ -258,15 +265,18 @@
         }
       }
     },
-    "100% full" : {
+    "7d · %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "满额分配"
+            "value" : "近 7 天 · %@"
           }
         }
       }
+    },
+    "88 W" : {
+
     },
     "Add to board" : {
       "localizations" : {
@@ -497,6 +507,16 @@
     "Energy" : {
 
     },
+    "Energy Equivalent" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "趣味换算"
+          }
+        }
+      }
+    },
     "Energy by Port" : {
       "localizations" : {
         "zh-Hans" : {
@@ -507,12 +527,12 @@
         }
       }
     },
-    "Energy Equivalent" : {
+    "Gauge" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "趣味换算"
+            "value" : "仪表盘"
           }
         }
       }
@@ -536,6 +556,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "空闲 · 最高 %lld W"
+          }
+        }
+      }
+    },
+    "LED Meter" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LED 灯条"
           }
         }
       }
@@ -620,8 +650,18 @@
         }
       }
     },
-    "of %lldW" : {
+    "OFF" : {
 
+    },
+    "OLED Preview" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕亮度预览"
+          }
+        }
+      }
     },
     "Off" : {
       "localizations" : {
@@ -633,25 +673,12 @@
         }
       }
     },
-    "OFF" : {
-
-    },
     "Offline" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "离线"
-          }
-        }
-      }
-    },
-    "OLED Preview" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "屏幕亮度预览"
           }
         }
       }
@@ -755,6 +782,9 @@
         }
       }
     },
+    "Replay" : {
+
+    },
     "Reset" : {
 
     },
@@ -814,6 +844,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "速度表"
+          }
+        }
+      }
+    },
+    "StandBy Mode" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待机模式"
           }
         }
       }
@@ -954,6 +994,9 @@
     "W" : {
 
     },
+    "WATTS" : {
+
+    },
     "Wake" : {
       "localizations" : {
         "zh-Hans" : {
@@ -965,9 +1008,6 @@
       }
     },
     "Watts" : {
-
-    },
-    "WATTS" : {
 
     },
     "Wh" : {
@@ -989,6 +1029,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "组件商店"
+          }
+        }
+      }
+    },
+    "of %lld W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共 %lld W"
+          }
+        }
+      }
+    },
+    "of %lldW" : {
+
+    },
+    "·" : {
+
+    },
+    "–" : {
+
+    },
+    "—" : {
+
+    },
+    "≈ %@" : {
+
+    },
+    "≈ %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "≈ %1$@ %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≈ %1$@ %2$@"
           }
         }
       }

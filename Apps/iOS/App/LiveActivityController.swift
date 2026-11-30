@@ -71,6 +71,12 @@ final class LiveActivityController {
         }
     }
 
+    /// Forces the next poll to push, so a new Lock Screen style shows up right away.
+    func redrawOnNextPoll() {
+        lastPushed = nil
+        lastPushDate = .distantPast
+    }
+
     private func remember(_ state: ChargingActivityAttributes.ContentState) {
         lastPushed = state
         lastPushDate = .now

@@ -4,33 +4,6 @@
     "" : {
 
     },
-    "—" : {
-
-    },
-    "·" : {
-
-    },
-    "· Sample" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· 示例"
-          }
-        }
-      }
-    },
-    "%@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
     "%@ License · Free on App Store" : {
 
     },
@@ -67,6 +40,16 @@
         }
       }
     },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@W" : {
 
     },
@@ -76,6 +59,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
+          }
+        }
+      }
+    },
+    "%lld W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W"
+          }
+        }
+      }
+    },
+    "%lld W · %lld charging" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W · %lld 个正在充电"
+          }
+        }
+      }
+    },
+    "%lld W · %lld charging · %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W · %lld 个端口充电中 · %@前"
           }
         }
       }
@@ -91,6 +105,7 @@
       }
     },
     "%lld charging · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -138,37 +153,6 @@
     "%lld samples" : {
 
     },
-    "%lld W" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W"
-          }
-        }
-      }
-    },
-    "%lld W · %lld charging" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W · %lld 个正在充电"
-          }
-        }
-      }
-    },
-    "%lld W · %lld charging · %@" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld W · %lld 个端口充电中 · %@前"
-          }
-        }
-      }
-    },
     "%lld%%" : {
 
     },
@@ -182,34 +166,14 @@
         }
       }
     },
+    "%lldW" : {
+
+    },
     "%lldd" : {
 
     },
     "%lldd streak" : {
 
-    },
-    "%lldW" : {
-
-    },
-    "≈ %@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "≈ %1$@ %2$@"
-          }
-        }
-      }
-    },
-    "⚡︎ %@ W" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⚡︎ %@ W"
-          }
-        }
-      }
     },
     "1×1" : {
 
@@ -227,6 +191,16 @@
     "2×1" : {
 
     },
+    "30 min" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 分钟"
+          }
+        }
+      }
+    },
     "5 min" : {
       "localizations" : {
         "zh-Hans" : {
@@ -240,21 +214,14 @@
     "7 Days" : {
 
     },
-    "7d · %@" : {
-
-    },
     "7d %@" : {
 
     },
-    "30 min" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30 分钟"
-          }
-        }
-      }
+    "7d · %@" : {
+
+    },
+    "AWAKE" : {
+
     },
     "About" : {
       "localizations" : {
@@ -299,6 +266,9 @@
         }
       }
     },
+    "Add Widget" : {
+
+    },
     "Add the Kang Charge widget to your Home Screen or Lock Screen to see power at a glance." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -309,9 +279,6 @@
           }
         }
       }
-    },
-    "Add Widget" : {
-
     },
     "All Cards Added" : {
       "localizations" : {
@@ -362,9 +329,6 @@
           }
         }
       }
-    },
-    "AWAKE" : {
-
     },
     "Brightness" : {
       "localizations" : {
@@ -538,13 +502,13 @@
     "Charts ›" : {
 
     },
-    "Clear daily energy history?" : {
-
-    },
     "Clear Energy History" : {
 
     },
     "Clear History" : {
+
+    },
+    "Clear daily energy history?" : {
 
     },
     "Clipboard is empty." : {
@@ -847,6 +811,9 @@
     "Extracted MCP server URL from copied text." : {
 
     },
+    "FPGA" : {
+
+    },
     "Family" : {
       "localizations" : {
         "zh-Hans" : {
@@ -889,9 +856,6 @@
           }
         }
       }
-    },
-    "FPGA" : {
-
     },
     "Gentle output on every port. Cool and quiet for the night." : {
       "extractionState" : "stale",
@@ -964,9 +928,6 @@
         }
       }
     },
-    "Idle · Up to %lld W" : {
-
-    },
     "Idle Screen" : {
       "localizations" : {
         "zh-Hans" : {
@@ -976,6 +937,9 @@
           }
         }
       }
+    },
+    "Idle · Up to %lld W" : {
+
     },
     "In the CANDYSIGN app, open your charger's MCP settings and copy the server URL. It looks like https://mcp.thecandysign.com/…/sse." : {
       "extractionState" : "stale",
@@ -1073,6 +1037,16 @@
         }
       }
     },
+    "Lock Screen Style" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁屏样式"
+          }
+        }
+      }
+    },
     "Lost the connection to the charger." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1096,6 +1070,28 @@
     },
     "Low Draw" : {
 
+    },
+    "MCP server URL" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 服务器地址"
+          }
+        }
+      }
+    },
+    "MIT License" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIT 许可证"
+          }
+        }
+      }
     },
     "Make Overview Yours" : {
       "localizations" : {
@@ -1139,30 +1135,8 @@
         }
       }
     },
-    "MCP server URL" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MCP 服务器地址"
-          }
-        }
-      }
-    },
     "Minimalist power monitor and control center for your CANDYSIGN CoCan charger." : {
 
-    },
-    "MIT License" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIT 许可证"
-          }
-        }
-      }
     },
     "Mode" : {
       "localizations" : {
@@ -1219,33 +1193,15 @@
         }
       }
     },
-    "of %@ W" : {
-      "extractionState" : "stale",
+    "OK" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "总功率 %@ W"
+            "value" : "好"
           }
         }
       }
-    },
-    "of %@ W · %lld charging" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "总功率 %@ W · %lld 个端口充电中"
-          }
-        }
-      }
-    },
-    "of %lld W" : {
-
-    },
-    "of %lldW" : {
-
     },
     "Off" : {
       "extractionState" : "stale",
@@ -1265,16 +1221,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "离线 · 更新于 %@前"
-          }
-        }
-      }
-    },
-    "OK" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "好"
           }
         }
       }
@@ -1435,16 +1381,6 @@
         }
       }
     },
-    "Power and charging ports at a glance." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一眼查看功率和充电端口。"
-          }
-        }
-      }
-    },
     "Power First" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1456,6 +1392,26 @@
         }
       }
     },
+    "Power Gauge Style" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率仪表盘样式"
+          }
+        }
+      }
+    },
+    "Power and charging ports at a glance." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一眼查看功率和充电端口。"
+          }
+        }
+      }
+    },
     "Power follows each device. Best for everyday use." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1463,16 +1419,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按每台设备的需求分配功率，适合日常使用。"
-          }
-        }
-      }
-    },
-    "Power Gauge Style" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "功率仪表盘样式"
           }
         }
       }
@@ -1601,6 +1547,9 @@
         }
       }
     },
+    "Sample Data" : {
+
+    },
     "Sample data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1610,9 +1559,6 @@
           }
         }
       }
-    },
-    "Sample Data" : {
-
     },
     "Screen Priority" : {
       "localizations" : {
@@ -1784,10 +1730,10 @@
     "SugarWatt is an independent open-source app and is not affiliated with CANDYSIGN." : {
 
     },
-    "Switch charging mode to ${mode}" : {
+    "Switch Mode" : {
 
     },
-    "Switch Mode" : {
+    "Switch charging mode to ${mode}" : {
 
     },
     "Switch right panel: Ports, Calendar Heatmap, or Custom Widget Grid" : {
@@ -1980,6 +1926,16 @@
         }
       }
     },
+    "Turn ${port} ${isOn}" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 ${port} 设为 ${isOn}"
+          }
+        }
+      }
+    },
     "Turn %@ %@" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1987,16 +1943,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将 %@ 设为 %@"
-          }
-        }
-      }
-    },
-    "Turn ${port} ${isOn}" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将 ${port} 设为 ${isOn}"
           }
         }
       }
@@ -2063,6 +2009,19 @@
         }
       }
     },
+    "USB PD & Cable Telemetry" : {
+
+    },
+    "USB-A" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB-A"
+          }
+        }
+      }
+    },
     "Updated %@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2079,19 +2038,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新于 %@前"
-          }
-        }
-      }
-    },
-    "USB PD & Cable Telemetry" : {
-
-    },
-    "USB-A" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "USB-A"
           }
         }
       }
@@ -2193,6 +2139,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前处于离线状态。"
+          }
+        }
+      }
+    },
+    "of %@ W" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总功率 %@ W"
+          }
+        }
+      }
+    },
+    "of %@ W · %lld charging" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总功率 %@ W · %lld 个端口充电中"
+          }
+        }
+      }
+    },
+    "of %lld W" : {
+
+    },
+    "of %lldW" : {
+
+    },
+    "·" : {
+
+    },
+    "· Sample" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· 示例"
+          }
+        }
+      }
+    },
+    "—" : {
+
+    },
+    "≈ %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "≈ %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "⚡︎ %@ W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡︎ %@ W"
           }
         }
       }

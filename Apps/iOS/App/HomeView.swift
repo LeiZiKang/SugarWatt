@@ -6,29 +6,52 @@ import KangChargeUI
 /// Root of the configured app: StandBy desk dashboard in landscape, Liquid Glass tabs in portrait.
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var ceremony: StandByCeremonyPhase = .idle
+    /// True once the ceremony for the current landscape session has started.
+    @State private var ceremonyStarted = false
+    @State private var ceremonyTask: Task<Void, Never>?
 
     var body: some View {
         GeometryReader { geo in
             let isLandscape = geo.size.width > geo.size.height && geo.size.width >= 500
+            // Cover the very first landscape frame with black before the task starts.
+            let phase: StandByCeremonyPhase = isLandscape && !ceremonyStarted && !reduceMotion ? .blackout : ceremony
             Group {
                 if isLandscape {
-                    LandscapeDashboardView()
-                        // A small ceremony when docking sideways: the desk dashboard
-                        // resolves out of a Gaussian blur, like the system StandBy.
-                        .transition(.asymmetric(
-                            insertion: .modifier(active: DeskEntrance(progress: 0), identity: DeskEntrance(progress: 1)),
-                            removal: .opacity
-                        ))
+                    // Docking sideways plays a short ceremony: black screen, frosted glass with
+                    // "StandBy Mode", then the desk dashboard fades in underneath.
+                    StandByCeremony(phase: phase) { LandscapeDashboardView() }
+                        .transition(reduceMotion ? .opacity : .identity)
                 } else {
                     HomeTabsView()
                         .transition(.opacity)
                 }
             }
-            .animation(isLandscape ? .easeOut(duration: 0.7) : .easeInOut(duration: 0.22), value: isLandscape)
+            .animation(.easeInOut(duration: 0.22), value: isLandscape)
+            .onAppear { if isLandscape { startCeremony() } }
+            .onChange(of: isLandscape) { _, landscape in
+                if landscape { startCeremony() } else { stopCeremony() }
+            }
         }
         .fullScreenCover(isPresented: $model.showsPowerDetail) {
             PowerDetailView().environmentObject(model)
         }
+    }
+
+    private func startCeremony() {
+        ceremonyTask?.cancel()
+        ceremonyStarted = true
+        guard !reduceMotion else { ceremony = .idle; return }
+        ceremony = .blackout
+        ceremonyTask = Task { await StandByCeremonyPhase.play { ceremony = $0 } }
+    }
+
+    private func stopCeremony() {
+        ceremonyTask?.cancel()
+        ceremonyTask = nil
+        ceremonyStarted = false
+        ceremony = .idle
     }
 }
 
@@ -287,19 +310,6 @@ struct HomeTabsView: View {
             strategy: model.strategy,
             thermal: model.thermal
         )
-    }
-}
-
-/// Blur + slight zoom used when the landscape desk dashboard appears.
-private struct DeskEntrance: ViewModifier {
-    var progress: Double
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        content
-            .blur(radius: reduceMotion ? 0 : (1 - progress) * 24)
-            .scaleEffect(reduceMotion ? 1 : 1.04 - 0.04 * progress)
-            .opacity(progress)
     }
 }
 
