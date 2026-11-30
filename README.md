@@ -9,6 +9,10 @@
 [![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
 [![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Relay%20%C2%B7%20Keychain%20Only-2563EB?style=flat-square)](ARCHITECTURE.md)
 
+<a href="https://apps.apple.com/app/sugarwatt/id6838418277"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="48" /></a>
+
+<sub>iPhone & Apple Watch · Mac App Store version in review</sub>
+
 [macOS App](Apps/macOS) · [iOS & watchOS App](Apps/iOS) · [Shared SPM (`KangChargeCore`)](Packages/KangChargeCore) · [Architecture](ARCHITECTURE.md) · [Energy Equivalents JSON](https://github.com/LeiZiKang/sugarwatt-equivalents)
 
 </div>
