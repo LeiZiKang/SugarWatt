@@ -27,9 +27,12 @@ public struct KCLiveChargeModel: Sendable {
     public var chargingCount: Int
     public var topDevice: String?
     public var ports: [Port]
+    /// When the charger reading was taken; shown as "3 min ago" because the app can only
+    /// refresh the activity while it is polling.
+    public var updatedAt: Date
 
     public init(chargerName: String, watts: Double, maxWatts: Double, mode: ChargingStrategy?,
-                chargingCount: Int, topDevice: String?, ports: [Port]) {
+                chargingCount: Int, topDevice: String?, ports: [Port], updatedAt: Date = .now) {
         self.chargerName = chargerName
         self.watts = watts
         self.maxWatts = maxWatts
@@ -37,6 +40,7 @@ public struct KCLiveChargeModel: Sendable {
         self.chargingCount = chargingCount
         self.topDevice = topDevice
         self.ports = ports
+        self.updatedAt = updatedAt
     }
 
     var fraction: Double { maxWatts > 0 ? min(max(watts / maxWatts, 0), 1) : 0 }
@@ -57,7 +61,8 @@ public struct KCLiveChargeModel: Sendable {
             .init(label: "C3", watts: 8.0, isUSBA: false),
             .init(label: "C4", watts: 0, isUSBA: false),
             .init(label: "A", watts: 4.8, isUSBA: true)
-        ]
+        ],
+        updatedAt: .now.addingTimeInterval(-3 * 60)
     )
 }
 
@@ -94,13 +99,43 @@ public extension KCLiveChargeModel {
             mode: state.mode,
             chargingCount: state.chargingCount,
             topDevice: state.topDeviceName,
-            ports: (state.ports ?? []).map { Port(label: $0.label, watts: $0.watts, isUSBA: $0.isUSBA) }
+            ports: (state.ports ?? []).map { Port(label: $0.label, watts: $0.watts, isUSBA: $0.isUSBA) },
+            updatedAt: state.updatedAt
         )
     }
 }
 #endif
 
 // MARK: - Shared atoms
+
+/// Self-updating "3 min ago" for surfaces the app can't refresh continuously (Live Activities).
+/// The system re-renders it every minute without waking the app.
+public struct KCUpdatedAgoText: View {
+    let date: Date
+
+    public init(_ date: Date) { self.date = date }
+
+    public var body: some View {
+        if #available(iOS 18, macOS 15, watchOS 11, *) {
+            Text(.currentDate, format: .reference(to: date, allowedFields: [.day, .hour, .minute]))
+        } else {
+            Text(date, style: .relative)
+        }
+    }
+}
+
+/// Clock glyph plus `KCUpdatedAgoText`, sized for Live Activity captions.
+private struct UpdatedAgo: View {
+    let date: Date
+
+    var body: some View {
+        Label { KCUpdatedAgoText(date) } icon: { Image(systemName: "clock") }
+            .labelStyle(.titleAndIcon)
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+    }
+}
 
 private struct BigWatts: View {
     let model: KCLiveChargeModel
@@ -240,6 +275,7 @@ public struct KCLiveActivityLockScreen: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                UpdatedAgo(date: model.updatedAt)
             }
             Spacer(minLength: 0)
         }
@@ -252,6 +288,7 @@ public struct KCLiveActivityLockScreen: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(KCStyle.accent)
                 Spacer()
+                UpdatedAgo(date: model.updatedAt)
                 if let mode = model.mode { ModeChip(mode: mode) }
             }
             HStack(alignment: .bottom, spacing: 14) {
@@ -281,6 +318,7 @@ public struct KCLiveActivityLockScreen: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                    UpdatedAgo(date: model.updatedAt)
                 }
             }
             LEDMeter(fraction: model.fraction)
@@ -324,10 +362,14 @@ public struct KCLiveIslandParts {
     public var expandedBottom: some View {
         VStack(alignment: .leading, spacing: 6) {
             LEDMeter(fraction: model.fraction, segments: 28, height: 8)
-            Text(model.statusLine)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            HStack {
+                Text(model.statusLine)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Spacer(minLength: 6)
+                UpdatedAgo(date: model.updatedAt)
+            }
         }
         .padding(.horizontal, 6)
     }

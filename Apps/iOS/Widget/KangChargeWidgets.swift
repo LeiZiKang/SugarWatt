@@ -23,7 +23,14 @@ struct PowerProvider: TimelineProvider {
         nonisolated(unsafe) let completion = completion
         Task {
             let entry = await ChargerEntry.load()
-            completion(Timeline(entries: [entry], policy: .after(Date(timeIntervalSinceNow: entry.state == .stale ? 5 * 60 : 15 * 60))))
+            let next = Date(timeIntervalSinceNow: entry.state == .stale ? 5 * 60 : 15 * 60)
+            // Same reading, re-rendered each minute so the "x min ago" label keeps counting.
+            let entries = KCDataAge.minuteSteps(from: entry.date, until: next).map { date in
+                var minute = entry
+                minute.date = date
+                return minute
+            }
+            completion(Timeline(entries: entries, policy: .after(next)))
         }
     }
 }

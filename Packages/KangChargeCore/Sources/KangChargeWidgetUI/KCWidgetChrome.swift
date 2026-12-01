@@ -60,20 +60,19 @@ struct KCWidgetHeader: View {
     }
 }
 
-/// Live / stale status dot.
+/// Freshness dot plus the reading's age ("Just now", "3 min ago"). Widgets only refresh every
+/// few minutes, so they never claim to be live; the age counts up through per-minute entries.
 struct KCWidgetStatus: View {
     let entry: KCWidgetEntry
 
     var body: some View {
+        let fresh = !entry.isStale && entry.dataAge < KCDataAge.freshInterval * 2
         HStack(spacing: 4) {
             Circle()
-                .fill(entry.isStale ? Color.secondary : KCStyle.charging)
+                .fill(fresh ? KCStyle.charging : Color.secondary)
                 .frame(width: 5, height: 5)
-            if entry.isStale {
-                Text(entry.snapshot.fetchedAt, style: .relative)
-            } else {
-                Text(String(localized: "Live", bundle: .module)).foregroundStyle(KCStyle.charging)
-            }
+            Text(entry.dataAgeLabel)
+                .foregroundStyle(fresh ? AnyShapeStyle(KCStyle.charging) : AnyShapeStyle(.secondary))
         }
         .font(.caption2.weight(.medium))
         .lineLimit(1)

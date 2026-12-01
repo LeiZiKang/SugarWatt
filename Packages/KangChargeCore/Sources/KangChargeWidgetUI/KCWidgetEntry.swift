@@ -34,6 +34,12 @@ public struct KCWidgetEntry: TimelineEntry {
         self.strategy = strategy
     }
 
+    /// Seconds between the charger reading and this entry's render time.
+    public var dataAge: TimeInterval { date.timeIntervalSince(snapshot.fetchedAt) }
+
+    /// "Just now" / "3 min ago", as of this entry's render time.
+    public var dataAgeLabel: String { KCDataAge.label(since: snapshot.fetchedAt, now: date) }
+
     public var loadFraction: Double {
         snapshot.maxPower > 0 ? min(max(snapshot.totalPower / snapshot.maxPower, 0), 1) : 0
     }

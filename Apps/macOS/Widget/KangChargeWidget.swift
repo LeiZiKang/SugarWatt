@@ -37,7 +37,13 @@ struct ChargerProvider: TimelineProvider {
             let entry = await loadEntry()
             let next = Calendar.current.date(byAdding: .minute, value: entry.errorMessage == nil ? 5 : 2, to: .now)
                 ?? .now.addingTimeInterval(300)
-            completion(Timeline(entries: [entry], policy: .after(next)))
+            // Same reading, re-rendered each minute so the "x min ago" label keeps counting.
+            let entries = KCDataAge.minuteSteps(from: entry.date, until: next).map { date in
+                var minute = entry
+                minute.date = date
+                return minute
+            }
+            completion(Timeline(entries: entries, policy: .after(next)))
         }
     }
 

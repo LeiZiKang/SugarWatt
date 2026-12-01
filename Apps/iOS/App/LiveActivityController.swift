@@ -28,7 +28,8 @@ final class LiveActivityController {
             endAll()
             return
         }
-        let state = ChargingActivityAttributes.ContentState(snapshot: snapshot, strategy: strategy)
+        // Stamp the reading's own time, so the "x min ago" label reflects the data, not the push.
+        let state = ChargingActivityAttributes.ContentState(snapshot: snapshot, strategy: strategy, at: snapshot.fetchedAt)
         guard state.chargingCount > 0 else {
             endAll(finalState: state)
             return

@@ -46,7 +46,7 @@ private let previewPorts: [ChargingActivityAttributes.ContentState.PortWatts] = 
     ChargingLiveActivity()
 } contentStates: {
     ChargingActivityAttributes.ContentState(totalWatts: 92.4, chargingCount: 4, modeRaw: 0, topDeviceName: "MacBook Pro", updatedAt: .now, ports: previewPorts)
-    ChargingActivityAttributes.ContentState(totalWatts: 18.2, chargingCount: 1, modeRaw: 1, topDeviceName: "iPhone 16 Pro", updatedAt: .now)
+    ChargingActivityAttributes.ContentState(totalWatts: 18.2, chargingCount: 1, modeRaw: 1, topDeviceName: "iPhone 16 Pro", updatedAt: .now.addingTimeInterval(-7 * 60))
 }
 
 #Preview("Live Activity · Dynamic Island", as: .dynamicIsland(.expanded), using: ChargingActivityAttributes(chargerName: "Desk Charger", maxWatts: 160)) {
