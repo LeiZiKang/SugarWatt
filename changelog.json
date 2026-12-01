@@ -42,13 +42,15 @@
       "New: optional notification when a device finishes charging, for example when your iPhone is full (Settings → Notifications).",
       "Widgets and the Live Activity now always show how old the reading is (\"Just now\", \"3 min ago\").",
       "Siri and Shortcuts now ask before turning a port off.",
-      "Settings links to the Privacy Policy and Terms of Use."
+      "Settings links to the Privacy Policy and Terms of Use.",
+      "New Siri & Shortcuts tips in Settings, including how to call SugarWatt by a name of your own."
     ],
     "highlightsZh": [
       "新增：设备充满时可选通知，例如 iPhone 充满时（设置 → 通知）。",
       "小组件与实时活动始终显示数据时间（「刚刚」「3 分钟前」）。",
       "Siri 与快捷指令关闭端口前会先确认。",
-      "设置中新增隐私政策与使用条款链接。"
+      "设置中新增隐私政策与使用条款链接。",
+      "设置中新增「Siri 与快捷指令」说明，教你用自己起的名字呼叫 SugarWatt。"
     ]
   },
   {

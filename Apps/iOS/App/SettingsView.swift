@@ -1,4 +1,5 @@
 import SwiftUI
+import AppIntents
 import WidgetKit
 import KangChargeCore
 import KangChargeUI
@@ -69,6 +70,22 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text("Shows live watts on the Lock Screen and in the Dynamic Island while devices charge, and full screen in StandBy. Updates while SugarWatt is open or refreshing in the background.")
+                }
+
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Default name: SugarWatt")
+                            .font(.subheadline.weight(.semibold))
+                        Text("Try saying “Hey Siri, switch SugarWatt to Smart mode” or “Hey Siri, refresh SugarWatt”.")
+                            .font(.subheadline)
+                    }
+                    .padding(.vertical, 2)
+                    ShortcutsLink()
+                        .shortcutsLinkStyle(.automaticOutline)
+                } header: {
+                    Text("Siri & Shortcuts")
+                } footer: {
+                    Text("Want your own name, like “Desk Charger”? In Shortcuts, tap + to create a new shortcut, add a SugarWatt action (for example Set Mode), then rename the shortcut. Say its name to Siri to run it.")
                 }
 
                 Section {

@@ -690,6 +690,16 @@
         }
       }
     },
+    "Default name: SugarWatt" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "默认名称：SugarWatt"
+          }
+        }
+      }
+    },
     "Desk Charger" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1629,6 +1639,16 @@
     "Single Port" : {
 
     },
+    "Siri & Shortcuts" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri 与快捷指令"
+          }
+        }
+      }
+    },
     "Sleep" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1905,6 +1925,16 @@
         }
       }
     },
+    "Try saying “Hey Siri, switch SugarWatt to Smart mode” or “Hey Siri, refresh SugarWatt”." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试着说「嘿 Siri，把 SugarWatt 切换为自由流模式」或「嘿 Siri，刷新 SugarWatt」。"
+          }
+        }
+      }
+    },
     "Try with Sample Data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2098,6 +2128,16 @@
     },
     "Wake" : {
 
+    },
+    "Want your own name, like “Desk Charger”? In Shortcuts, tap + to create a new shortcut, add a SugarWatt action (for example Set Mode), then rename the shortcut. Say its name to Siri to run it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想用自己的名字，比如「书桌充电器」？在「快捷指令」App 中点 + 新建快捷指令，添加一个 SugarWatt 操作（例如「设置模式」），再给快捷指令改名。之后对 Siri 说出这个名字即可运行。"
+          }
+        }
+      }
     },
     "Warm" : {
       "extractionState" : "stale",
