@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ is charged" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已充满"
+          }
+        }
+      }
+    },
+    "%@ is down to %@ W after adding %@ Wh." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 已降到 %2$@ W，本次充入 %3$@ Wh。"
+          }
+        }
+      }
+    },
+    "%@ is down to a %@ W trickle." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 已降到 %2$@ W 涓流。"
+          }
+        }
+      }
+    },
     "C1 Only" : {
       "localizations" : {
         "zh-Hans" : {
@@ -101,6 +131,16 @@
         }
       }
     },
+    "Just now" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刚刚"
+          }
+        }
+      }
+    },
     "Lost the connection to the charger." : {
       "localizations" : {
         "zh-Hans" : {
@@ -131,12 +171,12 @@
         }
       }
     },
-    "Open Kang Charge to connect your charger." : {
+    "Open SugarWatt to connect your charger." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还没有设置 MCP 地址，请打开 Kang Charge 完成连接"
+            "value" : "还没有设置 MCP 地址，请打开 SugarWatt 完成连接"
           }
         }
       }
@@ -147,6 +187,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无线损"
+          }
+        }
+      }
+    },
+    "Port %@ finished charging" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 口已充满"
           }
         }
       }

@@ -60,7 +60,7 @@ public enum AppConfig {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
 
-        let pattern = #"https?://[^\s`"'<>()\[\]{}「」『』《》，。；、]+"#
+        let pattern = #"https://[^\s`"'<>()\[\]{}「」『』《》，。；、]+"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {
             return nil
         }
@@ -78,7 +78,7 @@ public enum AppConfig {
             }
             guard let url = URL(string: token),
                   let scheme = url.scheme?.lowercased(),
-                  scheme == "https" || scheme == "http",
+                  scheme == "https",
                   let host = url.host, !host.isEmpty else { continue }
             if url.path.lowercased().hasSuffix(".md") { continue }
             candidates.append(url)

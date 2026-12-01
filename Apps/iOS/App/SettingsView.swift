@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage(KCLiveActivityStyle.storageKey, store: AppConfig.defaults)
     private var liveActivityStyle: KCLiveActivityStyle = KCLiveActivityStyle.defaultStyle
     @State private var iCloudSync = AppConfig.iCloudEnergySyncEnabled
+    @State private var chargeAlerts = ChargeCompleteAlerts.shared.isEnabled
     @State private var disconnecting = false
     @State private var clearingEnergy = false
 
@@ -68,6 +69,26 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text("Shows live watts on the Lock Screen and in the Dynamic Island while devices charge, and full screen in StandBy. Updates while SugarWatt is open or refreshing in the background.")
+                }
+
+                Section {
+                    Toggle("Notify when a device is charged", isOn: Binding(
+                        get: { chargeAlerts },
+                        set: { value in
+                            chargeAlerts = value
+                            Task {
+                                if value {
+                                    chargeAlerts = await ChargeCompleteAlerts.shared.enable()
+                                } else {
+                                    ChargeCompleteAlerts.shared.isEnabled = false
+                                }
+                            }
+                        }
+                    ))
+                } header: {
+                    Text("Notifications")
+                } footer: {
+                    Text("Alerts when a port drops to a trickle after charging, for example when your iPhone is full. Works while SugarWatt is open or refreshing in the background.")
                 }
 
                 Section {

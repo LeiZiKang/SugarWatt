@@ -34,6 +34,6 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>SugarWatt — Unofficial macOS Control Center for CANDYSIGN CoCan</string>
+	<string>Copyright © 2026 Levi Lei. MIT License.</string>
 </dict>
 </plist>

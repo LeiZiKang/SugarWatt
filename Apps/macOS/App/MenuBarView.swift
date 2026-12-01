@@ -209,6 +209,7 @@ struct SettingsView: View {
     @State private var confirmResetEnergy = false
     @State private var showChangelog = false
     @State private var iCloudSync = AppConfig.iCloudEnergySyncEnabled
+    @State private var chargeAlerts = ChargeCompleteAlerts.shared.isEnabled
 
     var body: some View {
         TabView {
@@ -258,6 +259,29 @@ struct SettingsView: View {
                 Text(String(localized: "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            }
+
+            Section(String(localized: "Notifications")) {
+                Toggle(isOn: Binding(
+                    get: { chargeAlerts },
+                    set: { value in
+                        chargeAlerts = value
+                        Task {
+                            if value {
+                                chargeAlerts = await ChargeCompleteAlerts.shared.enable()
+                            } else {
+                                ChargeCompleteAlerts.shared.isEnabled = false
+                            }
+                        }
+                    }
+                )) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(String(localized: "Notify when a device is charged"))
+                        Text(String(localized: "Alerts when a port drops to a trickle after charging, for example when your iPhone is full. Needs notification permission."))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
 
             Section {
@@ -342,32 +366,34 @@ struct SettingsView: View {
                 }
 
                 #if !APP_STORE
-                Toggle(String(localized: "Automatically check for updates"), isOn: $updater.autoCheckEnabled)
+                if !UpdateChecker.isAppStoreSigned {
+                    Toggle(String(localized: "Automatically check for updates"), isOn: $updater.autoCheckEnabled)
 
-                HStack {
-                    Button(String(localized: "Check Now")) {
-                        Task { await updater.checkNow(silent: false) }
-                    }
-                    .disabled(updater.status == .checking)
+                    HStack {
+                        Button(String(localized: "Check Now")) {
+                            Task { await updater.checkNow(silent: false) }
+                        }
+                        .disabled(updater.status == .checking)
 
-                    Spacer()
+                        Spacer()
 
-                    switch updater.status {
-                    case .idle:
-                        EmptyView()
-                    case .checking:
-                        ProgressView().controlSize(.small)
-                    case .upToDate:
-                        Label(String(localized: "Up to date"), systemImage: "checkmark.circle.fill")
-                            .font(.caption)
-                            .foregroundStyle(KCStyle.charging)
-                    case .available(let version, let url, _):
-                        Link(String(localized: "Download v\(version)"), destination: url)
-                            .font(.caption.weight(.semibold))
-                    case .failed:
-                        Text(String(localized: "Couldn't reach GitHub"))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        switch updater.status {
+                        case .idle:
+                            EmptyView()
+                        case .checking:
+                            ProgressView().controlSize(.small)
+                        case .upToDate:
+                            Label(String(localized: "Up to date"), systemImage: "checkmark.circle.fill")
+                                .font(.caption)
+                                .foregroundStyle(KCStyle.charging)
+                        case .available(let version, let url, _):
+                            Link(String(localized: "Download v\(version)"), destination: url)
+                                .font(.caption.weight(.semibold))
+                        case .failed:
+                            Text(String(localized: "Couldn't reach GitHub"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 #endif

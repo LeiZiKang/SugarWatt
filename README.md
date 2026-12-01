@@ -7,7 +7,7 @@
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014+%20%7C%20iOS%2017+%20%7C%20watchOS%2010+-111111?style=flat-square&logo=apple)](ARCHITECTURE.md)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](Packages/KangChargeCore/Package.swift)
 [![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
-[![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Relay%20%C2%B7%20Keychain%20Only-2563EB?style=flat-square)](ARCHITECTURE.md)
+[![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Relay%20%C2%B7%20Local%20Only-2563EB?style=flat-square)](ARCHITECTURE.md)
 
 <a href="https://apps.apple.com/app/sugarwatt/id6838418277"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="48" /></a>
 
@@ -70,7 +70,7 @@ Click any directory below to jump straight into its source code and documentatio
 
 ```mermaid
 flowchart TB
-    MCP["CANDYSIGN Charger<br/>Official ionbridge-mcp (HTTP + SSE)"] <-->|"Direct HTTPS/SSE<br/>(Keychain token)"| CORE["Packages/KangChargeCore<br/>(KangChargeCore + KangChargeUI + KangChargeWidgetUI)"]
+    MCP["CANDYSIGN Charger<br/>Official ionbridge-mcp (HTTP + SSE)"] <-->|"Direct HTTPS/SSE<br/>(token stays on device)"| CORE["Packages/KangChargeCore<br/>(KangChargeCore + KangChargeUI + KangChargeWidgetUI)"]
     EQ["Read-Only Static JSON<br/>sugarwatt-equivalents"] -.->|"Optional GET + offline fallback"| CORE
     CORE --> MAC["Apps/macOS<br/>macOS 14+ · Menu Bar · Widgets"]
     CORE --> IOS["Apps/iOS + Apps/watchOS<br/>iOS 17+ · watchOS 10+ · StandBy Desk · Widgets"]
@@ -78,7 +78,7 @@ flowchart TB
     IOS <--> SYNC
 ```
 
-- **Zero relay backend**: Paste your charger's MCP URL once; SugarWatt stores it strictly in your local **Apple Keychain** and polls your device directly over HTTP+SSE.
+- **Zero relay backend**: Paste your charger's MCP URL once; SugarWatt keeps it on your device (Keychain on iPhone and Apple Watch, the sandboxed App Group container on Mac) and polls your device directly over HTTP+SSE.
 - **Instant offline Demo Mode**: No physical charger on hand? Toggle **Demo Mode** to explore realistic live multi-port wattage, charts, and widgets completely offline.
 - **One project, one local Swift Package**: [`Apps/macOS`](Apps/macOS), [`Apps/iOS`](Apps/iOS) and [`Apps/watchOS`](Apps/watchOS) are all targets of a single `SugarWatt.xcodeproj` (Xcode 16 synchronized folders: new files are picked up automatically) and depend on [`Packages/KangChargeCore`](Packages/KangChargeCore) via relative path. Edit shared code once and every platform updates.
 
@@ -110,7 +110,7 @@ Schemes: `KangCharge` (macOS app + desktop widgets), `KangChargeiOS` (iOS app + 
 
 ## Privacy & Disclaimer
 
-- **No telemetry, no ads, no custom servers.** Your MCP URL contains your charger serial and access token and never leaves your Apple Keychain except to talk directly to your charger.
+- **No telemetry, no ads, no custom servers.** Your MCP URL contains your charger serial and access token and never leaves your devices except to talk directly to your charger. See the [Privacy Policy](https://sugarwatt.levicraft.app/en/privacy/) and [Terms of Use](https://sugarwatt.levicraft.app/en/terms/).
 - Daily energy history stays in your local App Group and optionally syncs only through your private Apple iCloud Key-Value Store.
 - SugarWatt is an independent open-source project and is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂).
 

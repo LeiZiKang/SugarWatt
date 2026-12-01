@@ -136,6 +136,7 @@ final class AppModel: ObservableObject {
             guard epoch == generation, !Task.isCancelled else { return }
             guard busyPorts.isEmpty, !controlling else { return }
             snapshot = fresh
+            if !ChargerSource.isDemo { ChargeCompleteAlerts.shared.process(fresh) }
             energySummary = ChargerSource.currentEnergySummary(weeks: 14)
             isOnline = true
             schedule.record(success: true)

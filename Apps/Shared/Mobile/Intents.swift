@@ -61,9 +61,43 @@ struct SetPortIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        try await ChargerSource.setPort(port.rawValue, on: isOn)
-        WidgetCenter.shared.reloadAllTimelines()
+        if !isOn {
+            // Siri / Shortcuts can fire by accident; cutting power is immediate, so ask first.
+            let confirmed = try await $isOn.requestConfirmation(
+                for: false,
+                dialog: "Turn off this port? Anything plugged into it loses power immediately."
+            )
+            guard confirmed else { return .result() }
+        }
+        try await PortToggleIntent.apply(port: port.rawValue, on: isOn)
         return .result()
+    }
+}
+
+/// Widget-button variant of `SetPortIntent`: the tap itself is the confirmation, so no dialog.
+/// Hidden from Shortcuts and Siri.
+struct PortToggleIntent: AppIntent {
+    static let title: LocalizedStringResource = "Toggle Charger Port"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Port") var port: PortChoice
+    @Parameter(title: "On") var isOn: Bool
+
+    init() {}
+
+    init(port: Int, isOn: Bool) {
+        self.port = PortChoice(rawValue: port) ?? .c1
+        self.isOn = isOn
+    }
+
+    func perform() async throws -> some IntentResult {
+        try await Self.apply(port: port.rawValue, on: isOn)
+        return .result()
+    }
+
+    static func apply(port: Int, on: Bool) async throws {
+        try await ChargerSource.setPort(port, on: on)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 

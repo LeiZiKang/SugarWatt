@@ -224,6 +224,9 @@ final class ChargerStore: ObservableObject {
             facts: facts, details: details, status: status ?? self.status,
             temperatureMode: temperatureMode?.rawValue, previous: self.snapshot ?? SnapshotStore.load(), date: now
         )
+        if !isDemo {
+            ChargeCompleteAlerts.shared.process(snapshot, batteries: pd.compactMapValues(\.batteryFraction), at: now)
+        }
         withAnimation(.easeInOut(duration: 0.3)) {
             self.snapshot = snapshot
             self.totalHistory = snapshot.history

@@ -51,7 +51,7 @@ struct ChargerWidgetView: View {
                         }
                         .buttonStyle(.plain)
                     } portAccessory: { port in
-                        Button(intent: SetPortPowerIntent(portIndex: port.index, turnOn: !port.enabled)) {
+                        Button(intent: PortToggleIntent(portIndex: port.index, turnOn: !port.enabled)) {
                             PortSwitch(isOn: port.enabled, style: .widget)
                         }
                         .buttonStyle(.plain)

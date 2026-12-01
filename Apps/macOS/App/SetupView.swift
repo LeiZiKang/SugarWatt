@@ -168,6 +168,11 @@ struct SetupView: View {
                     .buttonStyle(.link)
                     .font(.caption)
                 }
+
+                Text("Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/).")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(28)
             .background(

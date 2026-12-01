@@ -40,17 +40,6 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>INAlternativeAppNames</key>
-	<array>
-		<dict>
-			<key>INAlternativeAppName</key>
-			<string>小电拼</string>
-		</dict>
-		<dict>
-			<key>INAlternativeAppName</key>
-			<string>制糖工厂</string>
-		</dict>
-	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>KCAppGroup</key>

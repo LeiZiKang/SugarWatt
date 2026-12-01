@@ -1,4 +1,5 @@
 import Foundation
+import Security
 import SwiftUI
 import KangChargeCore
 
@@ -41,8 +42,23 @@ final class UpdateChecker: ObservableObject {
         self.autoCheckEnabled = defaults.object(forKey: Key.autoCheck) as? Bool ?? true
     }
 
+    /// True when Apple signed this binary for the Mac App Store or TestFlight.
+    /// Backs up the `APP_STORE` compile flag: a store build must never ship its own updater,
+    /// even if it was archived locally without the flag.
+    static let isAppStoreSigned: Bool = {
+        var code: SecCode?
+        var requirement: SecRequirement?
+        // Leaf certificate OID 1.2.840.113635.100.6.1.9 marks Apple's Mac App Store signing.
+        let text = "anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9] exists" as CFString
+        guard SecCodeCopySelf([], &code) == errSecSuccess, let code,
+              SecRequirementCreateWithString(text, [], &requirement) == errSecSuccess, let requirement else {
+            return false
+        }
+        return SecCodeCheckValidity(code, [], requirement) == errSecSuccess
+    }()
+
     func checkOnLaunchIfNeeded() {
-        guard autoCheckEnabled else { return }
+        guard autoCheckEnabled, !Self.isAppStoreSigned else { return }
         if let last = UserDefaults.standard.object(forKey: Key.lastChecked) as? Date,
            Date().timeIntervalSince(last) < 24 * 3600 {
             return
@@ -51,6 +67,7 @@ final class UpdateChecker: ObservableObject {
     }
 
     func checkNow(silent: Bool = false) async {
+        guard !Self.isAppStoreSigned else { return }
         if !silent { status = .checking }
         var request = URLRequest(url: releasesAPI)
         request.timeoutInterval = 10

@@ -28,6 +28,8 @@ struct PowerWidgetView: View {
     private var family: WidgetFamily { overrideFamily ?? envFamily }
     private var snapshot: ChargerSnapshot { entry.snapshot }
     private var stale: Bool { entry.state == .stale }
+    /// "Just now" / "3 min ago": widgets aren't live, so every face says how old its reading is.
+    private var age: String { KCDataAge.label(since: snapshot.fetchedAt, now: entry.date) }
     private var topPort: PortSnapshot? { snapshot.ports.filter(\.isCharging).max(by: { $0.power < $1.power }) }
 
     var body: some View {
@@ -42,11 +44,7 @@ struct PowerWidgetView: View {
                 case .accessoryRectangular:
                     rectangular
                 case .accessoryInline:
-                    if stale {
-                        Text("\(Int(snapshot.totalPower.rounded())) W · \(snapshot.chargingCount) charging · \(snapshot.fetchedAt, style: .relative)")
-                    } else {
-                        Text("\(Int(snapshot.totalPower.rounded())) W · \(snapshot.chargingCount) charging")
-                    }
+                    Text("\(Int(snapshot.totalPower.rounded())) W · \(snapshot.chargingCount) charging · \(age)")
                 case .systemMedium:
                     KCMediumPowerWidget(entry: kcEntry)
                 case .systemLarge:
@@ -59,13 +57,13 @@ struct PowerWidgetView: View {
                         .buttonStyle(.plain)
                     } portAccessory: { port in
                         if port.isCharging {
-                            Button(intent: SetPortIntent(port: port.index, isOn: false)) {
+                            Button(intent: PortToggleIntent(port: port.index, isOn: false)) {
                                 PortSwitch(isOn: true, style: .widget)
                             }
                             .buttonStyle(.plain)
                             .widgetAccentable()
                         } else {
-                            Button(intent: SetPortIntent(port: port.index, isOn: true)) {
+                            Button(intent: PortToggleIntent(port: port.index, isOn: true)) {
                                 Text("Idle")
                                     .font(.caption2.weight(.medium))
                                     .foregroundStyle(.tertiary)
@@ -118,8 +116,7 @@ struct PowerWidgetView: View {
                     .font(.footnote.weight(.semibold))
                     .lineLimit(1)
             }
-            Text(stale ? String(localized: "Updated \(snapshot.fetchedAt.formatted(.relative(presentation: .named)))")
-                       : String(localized: "\(snapshot.chargingCount) charging"))
+            Text("\(snapshot.chargingCount) charging · \(age)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -153,6 +150,10 @@ struct PowerWidgetView: View {
                 Text("\(snapshot.chargingCount) charging")
                     .font(.caption)
             }
+            Text(age)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
     }
 }

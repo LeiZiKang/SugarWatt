@@ -31,6 +31,7 @@ struct KangChargeApp: App {
             if let snapshot = try? await ChargerSource.fetch() {
                 await MainActor.run {
                     LiveActivityController.shared.update(snapshot: snapshot, strategy: AppConfig.lastStrategy)
+                    ChargeCompleteAlerts.shared.process(snapshot)
                 }
             }
             WidgetCenter.shared.reloadAllTimelines()

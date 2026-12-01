@@ -47,9 +47,44 @@ struct SetPortPowerIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
+        if !turnOn {
+            // Siri / Shortcuts can fire by accident; cutting power is immediate, so ask first.
+            let confirmed = try await $turnOn.requestConfirmation(
+                for: false,
+                dialog: "Turn off this port? Anything plugged into it loses power immediately."
+            )
+            guard confirmed else { return .result() }
+        }
+        try await PortToggleIntent.apply(port: port.rawValue, on: turnOn)
+        return .result()
+    }
+}
+
+/// Widget-button variant of `SetPortPowerIntent`: the tap itself is the confirmation, so no dialog.
+/// Hidden from Shortcuts and Siri.
+struct PortToggleIntent: AppIntent {
+    static let title: LocalizedStringResource = "Toggle Charger Port"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Port") var port: ChargerPort
+    @Parameter(title: "Turn On") var turnOn: Bool
+
+    init() {}
+
+    init(portIndex: Int, turnOn: Bool) {
+        self.port = ChargerPort(rawValue: portIndex) ?? .c1
+        self.turnOn = turnOn
+    }
+
+    func perform() async throws -> some IntentResult {
+        try await Self.apply(port: port.rawValue, on: turnOn)
+        return .result()
+    }
+
+    static func apply(port: Int, on turnOn: Bool) async throws {
         let api = try ChargerAPI.current()
-        try await api.setPorts([port.rawValue], on: turnOn)
-        if var snapshot = SnapshotStore.load(), let i = snapshot.ports.firstIndex(where: { $0.index == port.rawValue }) {
+        try await api.setPorts([port], on: turnOn)
+        if var snapshot = SnapshotStore.load(), let i = snapshot.ports.firstIndex(where: { $0.index == port }) {
             snapshot.ports[i].enabled = turnOn
             if !turnOn { snapshot.ports[i].power = 0 }
             SnapshotStore.save(snapshot)
@@ -57,7 +92,6 @@ struct SetPortPowerIntent: AppIntent {
         try? await Task.sleep(nanoseconds: 800_000_000)
         _ = try? await api.fetchSnapshot()
         WidgetCenter.shared.reloadAllTimelines()
-        return .result()
     }
 }
 

@@ -65,3 +65,7 @@ Use the `KangChargeiOS` scheme (it embeds the iOS widget and the Watch app) or `
 ## License
 
 [MIT](../../LICENSE)
+
+## Disclaimer
+
+SugarWatt is an independent, unofficial open-source app and is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂). All trademarks belong to their respective owners. Port and mode controls act on real hardware; use them at your own risk. See the [Terms of Use](https://sugarwatt.levicraft.app/en/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/en/privacy/).

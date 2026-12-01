@@ -84,12 +84,11 @@
       }
     },
     "%lld W · %lld charging · %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld W · %lld 个端口充电中 · %@前"
+            "value" : "%lld W · %lld 个正在充电 · %@"
           }
         }
       }
@@ -105,7 +104,6 @@
       }
     },
     "%lld charging · %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -116,7 +114,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld 台充电中 · %2$@"
+            "value" : "%1$lld 个正在充电 · %2$@"
           }
         }
       }
@@ -220,6 +218,16 @@
     "7d · %@" : {
 
     },
+    "Alerts when a port drops to a trickle after charging, for example when your iPhone is full. Works while SugarWatt is open or refreshing in the background." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端口充电后降到涓流时提醒你，例如 iPhone 充满时。SugarWatt 打开或在后台刷新时生效。"
+          }
+        }
+      }
+    },
     "AWAKE" : {
 
     },
@@ -268,17 +276,6 @@
     },
     "Add Widget" : {
 
-    },
-    "Add the Kang Charge widget to your Home Screen or Lock Screen to see power at a glance." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将 Kang Charge 小组件添加到主屏幕或锁定屏幕，随时查看充电功率。"
-          }
-        }
-      }
     },
     "All Cards Added" : {
       "localizations" : {
@@ -336,6 +333,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕亮度"
+          }
+        }
+      }
+    },
+    "By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接即表示你同意[使用条款](https://sugarwatt.levicraft.app/terms/)与[隐私政策](https://sugarwatt.levicraft.app/privacy/)。"
           }
         }
       }
@@ -958,28 +965,6 @@
     "Instant switch" : {
 
     },
-    "Kang Charge" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kang Charge"
-          }
-        }
-      }
-    },
-    "Kang Charge is an independent app and is not affiliated with CANDYSIGN." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kang Charge 是独立应用，与 CANDYSIGN 无关联。"
-          }
-        }
-      }
-    },
     "Keeps live wattage and port readings front and center." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1193,6 +1178,26 @@
         }
       }
     },
+    "Notifications" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        }
+      }
+    },
+    "Notify when a device is charged" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备充满时通知我"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1242,39 +1247,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅 C1 输出，最高 140 W。其他端口将关闭。"
-          }
-        }
-      }
-    },
-    "Open Kang Charge on your iPhone to connect." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在 iPhone 上打开 Kang Charge 以连接。"
-          }
-        }
-      }
-    },
-    "Open Kang Charge to connect" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开 Kang Charge 进行连接"
-          }
-        }
-      }
-    },
-    "Open Kang Charge to connect your charger." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请打开 Kang Charge 连接充电器。"
           }
         }
       }
@@ -1727,8 +1699,15 @@
     "SugarWatt" : {
 
     },
-    "SugarWatt is an independent open-source app and is not affiliated with CANDYSIGN." : {
-
+    "SugarWatt is an independent, unofficial open-source app and is not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SugarWatt 是独立的非官方开源应用，与制糖工厂（CANDYSIGN）无隶属关系。端口与模式控制会作用于真实硬件，风险由你自行承担。"
+          }
+        }
+      }
     },
     "Switch Mode" : {
 
@@ -1889,6 +1868,16 @@
     "Today %@" : {
 
     },
+    "Toggle Charger Port" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开关充电器端口"
+          }
+        }
+      }
+    },
     "Toggle OLED dark mode" : {
 
     },
@@ -1995,6 +1984,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭此充电端口？"
+          }
+        }
+      }
+    },
+    "Turn off this port? Anything plugged into it loses power immediately." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要关闭这个端口吗？插在上面的设备会立即断电。"
           }
         }
       }

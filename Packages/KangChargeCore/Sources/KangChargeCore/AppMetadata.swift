@@ -85,8 +85,8 @@ public enum AppMetadataStore {
       "releasesAPIURL": "https://api.github.com/repos/LeiZiKang/SugarWatt/releases?per_page=30",
       "websiteURL": "https://sugarwatt.levicraft.app",
       "license": "MIT",
-      "disclaimerEn": "SugarWatt is an independent open-source app and is not affiliated with CANDYSIGN.",
-      "disclaimerZh": "SugarWatt 为独立开源应用，与制糖工厂（CANDYSIGN）无隶属关系。",
+      "disclaimerEn": "SugarWatt is an independent, unofficial open-source app and is not affiliated with, endorsed by, or sponsored by CANDYSIGN. All trademarks belong to their respective owners. Port and mode controls act on real hardware; use them at your own risk.",
+      "disclaimerZh": "SugarWatt 为独立非官方开源应用，与制糖工厂（CANDYSIGN）无任何隶属、背书或赞助关系，所有商标归各自权利人所有。端口与模式控制会作用于真实硬件，风险由你自行承担。",
       "links": [
         {
           "id": "github_source",
@@ -101,6 +101,20 @@ public enum AppMetadataStore {
           "titleZh": "SugarWatt 官网",
           "url": "https://sugarwatt.levicraft.app",
           "symbol": "globe"
+        },
+        {
+          "id": "privacy",
+          "titleEn": "Privacy Policy",
+          "titleZh": "隐私政策",
+          "url": "https://sugarwatt.levicraft.app/privacy/",
+          "symbol": "hand.raised"
+        },
+        {
+          "id": "terms",
+          "titleEn": "Terms of Use",
+          "titleZh": "使用条款",
+          "url": "https://sugarwatt.levicraft.app/terms/",
+          "symbol": "doc.text"
         }
       ],
       "changelog": [
@@ -120,7 +134,8 @@ public enum AppMetadataStore {
             "Under the hood: one shared widget board for Mac and iPhone, Swift 6 strict concurrency, and a single unified Xcode project.",
             "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere.",
             "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move.",
-            "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English."
+            "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English.",
+            "New: optional notification when a device finishes charging (Settings → General). Siri and Shortcuts now ask before turning a port off, and Settings links to the Privacy Policy and Terms of Use."
           ],
           "highlightsZh": [
             "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
@@ -131,7 +146,28 @@ public enum AppMetadataStore {
             "底层升级：Mac 与 iPhone 共用同一套组件看板，全面启用 Swift 6 严格并发，并合并为单一 Xcode 工程。",
             "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。",
             "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。",
-            "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。"
+            "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。",
+            "新增：设备充满时可选通知（设置 → 通用）。Siri 与快捷指令关闭端口前会先确认；设置中新增隐私政策与使用条款链接。"
+          ]
+        },
+        {
+          "id": "ios-1.3.1",
+          "version": "1.3.1",
+          "date": "2026-12-01",
+          "platforms": ["iOS", "watchOS"],
+          "titleEn": "Charge-Complete Alerts & Clearer Widgets",
+          "titleZh": "充满提醒与更清晰的小组件",
+          "highlightsEn": [
+            "New: optional notification when a device finishes charging, for example when your iPhone is full (Settings → Notifications).",
+            "Widgets and the Live Activity now always show how old the reading is (\"Just now\", \"3 min ago\").",
+            "Siri and Shortcuts now ask before turning a port off.",
+            "Settings links to the Privacy Policy and Terms of Use."
+          ],
+          "highlightsZh": [
+            "新增：设备充满时可选通知，例如 iPhone 充满时（设置 → 通知）。",
+            "小组件与实时活动始终显示数据时间（「刚刚」「3 分钟前」）。",
+            "Siri 与快捷指令关闭端口前会先确认。",
+            "设置中新增隐私政策与使用条款链接。"
           ]
         },
         {
@@ -194,13 +230,13 @@ public enum AppMetadataStore {
           "titleEn": "Siri Voice Modes, Watch Crown Cards & Widget Store",
           "titleZh": "Siri 语音切模式、表冠翻页卡片与小组件商店",
           "highlightsEn": [
-            "Added native Siri voice shortcuts to switch charging modes hands-free (e.g. \"Switch SugarWatt to Small Appliance mode\" or Chinese alias \"小电拼\").",
+            "Added native Siri voice shortcuts to switch charging modes hands-free (e.g. \"Switch SugarWatt to Small Appliance mode\").",
             "Added Apple Watch Digital Crown vertical paging mode cards from the Overview power ring pill.",
             "Redesigned iOS navigation bar with frosted + & ••• controls, Widget Store gallery, SpringBoard jiggle edit mode, and safe detail-only port switching.",
             "Switched Energy Equivalents catalog to the public GitHub feed with automatic mirror fallback and bundled offline rules."
           ],
           "highlightsZh": [
-            "新增原生 Siri 语音快捷指令：可直接说「把小电拼切换为小家电模式」，后台通过 MCP 自动切换并语音播报结果。",
+            "新增原生 Siri 语音快捷指令：可直接说「把 SugarWatt 切换为小家电模式」，后台通过 MCP 自动切换并语音播报结果。",
             "Apple Watch 新增表冠切模式：首页圆环下方点击模式胶囊，即可用数码表冠上下翻页切换 5 种充电模式。",
             "重构 iOS 首页磨砂导航栏、小组件商店画廊、SpringBoard 抖动编辑动效与安全防误触端口开关。",
             "趣味道理换算切换至公开 GitHub 仓库源，支持自动镜像重试与离线兜底。"

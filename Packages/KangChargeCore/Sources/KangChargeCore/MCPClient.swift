@@ -15,7 +15,7 @@ public enum MCPError: LocalizedError, Sendable {
         case .badURL:
             return String(localized: "That MCP server address doesn't look right.", bundle: .module)
         case .notConfigured:
-            return String(localized: "Open Kang Charge to connect your charger.", bundle: .module)
+            return String(localized: "Open SugarWatt to connect your charger.", bundle: .module)
         case .timeout:
             return String(localized: "The charger didn't respond in time.", bundle: .module)
         case .disconnected:
@@ -36,6 +36,10 @@ public enum MCPError: LocalizedError, Sendable {
 /// GET the SSE stream → receive an `endpoint` event → POST JSON-RPC messages there,
 /// responses arrive back on the SSE stream and are matched by id.
 public final class MCPClient: @unchecked Sendable {
+    /// Honest client identity sent in `initialize`, so the vendor can recognise SugarWatt traffic.
+    static let clientVersion: String =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+
     public let sseURL: URL
 
     private let session: URLSession
@@ -140,7 +144,7 @@ public final class MCPClient: @unchecked Sendable {
         _ = try await send("initialize", params: [
             "protocolVersion": "2024-11-05",
             "capabilities": [String: Any](),
-            "clientInfo": ["name": "KangCharge", "version": "1.1"],
+            "clientInfo": ["name": "SugarWatt", "version": Self.clientVersion],
         ], timeout: 20)
         try await notify("notifications/initialized")
     }

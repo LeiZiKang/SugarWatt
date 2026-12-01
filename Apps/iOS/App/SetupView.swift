@@ -99,7 +99,10 @@ struct SetupView: View {
                     Button("Try with Sample Data") { model.startDemo() }
                         .disabled(model.connecting)
                 } footer: {
-                    Text("SugarWatt is an independent open-source app and is not affiliated with CANDYSIGN.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("SugarWatt is an independent, unofficial open-source app and is not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk.")
+                        Text("By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/).")
+                    }
                 }
             }
             .disabled(model.connecting)
