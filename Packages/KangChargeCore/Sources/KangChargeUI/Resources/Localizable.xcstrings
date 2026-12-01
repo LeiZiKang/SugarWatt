@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ of %lld watts in use, %@ watts free" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用 %1$@ / %2$lld 瓦，剩余 %3$@ 瓦"
+          }
+        }
+      }
+    },
     "%@ W" : {
 
     },
@@ -278,6 +288,16 @@
     "88 W" : {
 
     },
+    "About the charging mode" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于充电模式"
+          }
+        }
+      }
+    },
     "Add to board" : {
       "localizations" : {
         "zh-Hans" : {
@@ -451,6 +471,16 @@
         }
       }
     },
+    "Daily energy heatmap" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日用电热力图"
+          }
+        }
+      }
+    },
     "Dashed = avg" : {
       "localizations" : {
         "zh-Hans" : {
@@ -506,6 +536,16 @@
     },
     "Energy" : {
 
+    },
+    "Energy by port" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各端口用电"
+          }
+        }
+      }
     },
     "Energy Equivalent" : {
       "localizations" : {
@@ -736,6 +776,16 @@
         }
       }
     },
+    "Power budget" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率预算"
+          }
+        }
+      }
+    },
     "Power Gauge · Speedometer / Tachometer" : {
 
     },
@@ -794,6 +844,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "恢复默认"
+          }
+        }
+      }
+    },
+    "Screen brightness" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕亮度"
           }
         }
       }
@@ -888,6 +948,16 @@
         }
       }
     },
+    "The charger can't report its current mode, so SugarWatt shows the one you last chose here or on your other devices. If you changed it in the CANDYSIGN app, SugarWatt has no way to know." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "充电器无法告诉我们它当前的模式，所以这里显示的是你上次在 SugarWatt（本机或你的其他设备）里选的模式。如果你在制糖工厂官方 App 里改过模式，SugarWatt 在技术上没办法知道。"
+          }
+        }
+      }
+    },
     "The connected device" : {
       "localizations" : {
         "zh-Hans" : {
@@ -904,6 +974,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "温控"
+          }
+        }
+      }
+    },
+    "This is the last mode you set" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是你上次设置的模式"
           }
         }
       }
@@ -927,6 +1007,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日 %@"
+          }
+        }
+      }
+    },
+    "Today %lld Wh, last 7 days %lld Wh, busiest day %lld Wh" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天 %1$lld Wh，近 7 天 %2$lld Wh，最多的一天 %3$lld Wh"
           }
         }
       }

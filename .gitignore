@@ -10,3 +10,4 @@ Config/Local.xcconfig
 Apps/*/Config/Local.xcconfig
 build/
 .agent-memory/
+.env

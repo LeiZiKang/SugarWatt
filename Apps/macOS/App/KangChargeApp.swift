@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import KangChargeCore
 import KangChargeUI
 
@@ -52,6 +53,7 @@ struct MainRootView: View {
         }
         .onAppear {
             guard !ChargerStore.isRunningInPreview else { return }
+            try? Tips.configure()
             visibility.applyActivationPolicy()
             StatusBarController.shared.attach(store: store) {
                 NSApp.activate(ignoringOtherApps: true)

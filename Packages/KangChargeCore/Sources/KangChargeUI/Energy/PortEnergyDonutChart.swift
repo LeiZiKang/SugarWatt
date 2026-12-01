@@ -23,6 +23,17 @@ public struct PortEnergyDonutChart: View {
 
 
     public var body: some View {
+        content
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(String(localized: "Energy by port", bundle: .module)))
+            .accessibilityValue(Text(accessibilitySummary))
+    }
+
+    private var accessibilitySummary: String {
+        shares.map { "\($0.name) \(Int(($0.fraction * 100).rounded()))%" }.joined(separator: ", ")
+    }
+
+    @ViewBuilder private var content: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(String(localized: "Energy by Port", bundle: .module))

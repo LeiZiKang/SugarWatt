@@ -124,7 +124,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Daily Energy")
                 } footer: {
-                    Text("Automatically merges daily charging energy across your Mac and iPhone using your private iCloud Key-Value Store.")
+                    Text("Keeps daily charging energy and the last charging mode you chose in step across your Mac and iPhone, using your private iCloud Key-Value Store.")
                 }
 
                 Section {

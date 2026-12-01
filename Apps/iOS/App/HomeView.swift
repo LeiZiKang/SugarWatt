@@ -17,15 +17,18 @@ struct HomeView: View {
             let isLandscape = geo.size.width > geo.size.height && geo.size.width >= 500
             // Cover the very first landscape frame with black before the task starts.
             let phase: StandByCeremonyPhase = isLandscape && !ceremonyStarted && !reduceMotion ? .blackout : ceremony
-            Group {
+            ZStack {
+                // Kept alive (just hidden) in landscape, so the selected tab, edit mode,
+                // open sheets and scroll position survive a rotation.
+                HomeTabsView()
+                    .opacity(isLandscape ? 0 : 1)
+                    .allowsHitTesting(!isLandscape)
+                    .accessibilityHidden(isLandscape)
                 if isLandscape {
                     // Docking sideways plays a short ceremony: black screen, frosted glass with
                     // "StandBy Mode", then the desk dashboard fades in underneath.
                     StandByCeremony(phase: phase) { LandscapeDashboardView() }
                         .transition(reduceMotion ? .opacity : .identity)
-                } else {
-                    HomeTabsView()
-                        .transition(.opacity)
                 }
             }
             .animation(.easeInOut(duration: 0.22), value: isLandscape)

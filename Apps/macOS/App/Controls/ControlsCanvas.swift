@@ -75,6 +75,7 @@ struct ControlsCanvas: View {
                     HStack {
                         Text(String(localized: "Charging Mode"))
                             .font(.headline)
+                        LastModeHintButton()
                         Spacer()
                         if store.busy.contains("strategy") {
                             HStack(spacing: 6) {

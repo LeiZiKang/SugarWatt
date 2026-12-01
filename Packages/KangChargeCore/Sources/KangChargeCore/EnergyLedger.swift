@@ -166,6 +166,7 @@ public final class EnergyLedger: @unchecked Sendable {
             self.cloudStore = store
             store.synchronize()
             mergeFromCloudLocked()
+            AppConfig.mergeStrategyFromCloud()
             cloudObserver = NotificationCenter.default.addObserver(
                 forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
                 object: store,
@@ -286,6 +287,7 @@ public final class EnergyLedger: @unchecked Sendable {
 
     public func pullFromCloud() {
         guard AppConfig.iCloudEnergySyncEnabled else { return }
+        AppConfig.mergeStrategyFromCloud()
         lock.lock()
         let changed = mergeFromCloudLocked()
         lock.unlock()

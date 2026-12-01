@@ -63,6 +63,13 @@ public struct EnergyHeatmapView: View {
     }
 
     public var body: some View {
+        content
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(String(localized: "Daily energy heatmap", bundle: .module)))
+            .accessibilityValue(Text(String(localized: "Today \(Int(summary.todayWattHours.rounded())) Wh, last 7 days \(Int(summary.last7DaysWattHours.rounded())) Wh, busiest day \(Int(summary.peakWattHours.rounded())) Wh", bundle: .module)))
+    }
+
+    @ViewBuilder private var content: some View {
         VStack(alignment: .leading, spacing: 10) {
             if showHeader {
                 headerRow

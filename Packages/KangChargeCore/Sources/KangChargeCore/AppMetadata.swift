@@ -135,7 +135,8 @@ public enum AppMetadataStore {
             "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere.",
             "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move.",
             "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English.",
-            "New: optional notification when a device finishes charging (Settings → General). Siri and Shortcuts now ask before turning a port off, and Settings links to the Privacy Policy and Terms of Use."
+            "New: optional notification when a device finishes charging (Settings → General). Siri and Shortcuts now ask before turning a port off, and Settings links to the Privacy Policy and Terms of Use.",
+            "The charging mode now syncs between your Mac and iPhone via iCloud, with a tip explaining it is the last mode you set. VoiceOver can read the gauges, charts and brightness slider."
           ],
           "highlightsZh": [
             "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
@@ -147,7 +148,8 @@ public enum AppMetadataStore {
             "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。",
             "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。",
             "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。",
-            "新增：设备充满时可选通知（设置 → 通用）。Siri 与快捷指令关闭端口前会先确认；设置中新增隐私政策与使用条款链接。"
+            "新增：设备充满时可选通知（设置 → 通用）。Siri 与快捷指令关闭端口前会先确认；设置中新增隐私政策与使用条款链接。",
+            "充电模式通过 iCloud 在 Mac 与 iPhone 间同步，并提示这是你上次设置的模式；VoiceOver 可以朗读仪表盘、图表和亮度滑条。"
           ]
         },
         {
@@ -162,14 +164,18 @@ public enum AppMetadataStore {
             "Widgets and the Live Activity now always show how old the reading is (\"Just now\", \"3 min ago\").",
             "Siri and Shortcuts now ask before turning a port off.",
             "Settings links to the Privacy Policy and Terms of Use.",
-            "New Siri & Shortcuts tips in Settings, including how to call SugarWatt by a name of your own."
+            "New Siri & Shortcuts tips in Settings, including how to call SugarWatt by a name of your own.",
+            "The charging mode now syncs between your iPhone and Mac via iCloud, and a small tip explains it is the last mode you set (the charger can't report it).",
+            "Rotating your iPhone no longer resets the open tab, sheets or edit mode, and VoiceOver can read the gauges, charts and brightness slider."
           ],
           "highlightsZh": [
             "新增：设备充满时可选通知，例如 iPhone 充满时（设置 → 通知）。",
             "小组件与实时活动始终显示数据时间（「刚刚」「3 分钟前」）。",
             "Siri 与快捷指令关闭端口前会先确认。",
             "设置中新增隐私政策与使用条款链接。",
-            "设置中新增「Siri 与快捷指令」说明，教你用自己起的名字呼叫 SugarWatt。"
+            "设置中新增「Siri 与快捷指令」说明，教你用自己起的名字呼叫 SugarWatt。",
+            "充电模式通过 iCloud 在 iPhone 与 Mac 间同步，并新增小提示：这里显示的是你上次设置的模式（充电器无法回报当前模式）。",
+            "旋转 iPhone 不再重置当前标签页、弹窗和编辑状态；VoiceOver 可以朗读仪表盘、图表和亮度滑条。"
           ]
         },
         {

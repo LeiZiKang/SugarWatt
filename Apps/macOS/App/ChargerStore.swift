@@ -47,6 +47,7 @@ final class ChargerStore: ObservableObject {
     private var toastTask: Task<Void, Never>?
     // Written once on the main actor; read only in deinit, when no other references remain.
     nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var strategyObserver: NSObjectProtocol?
 
     static var isRunningInPreview: Bool {
         ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
@@ -102,10 +103,22 @@ final class ChargerStore: ObservableObject {
                 self.energyAnalytics = EnergyLedger.shared.analytics(portNames: self.portLabelMap())
             }
         }
+        // A mode chosen on another of the user's devices arrived through iCloud.
+        strategyObserver = NotificationCenter.default.addObserver(
+            forName: AppConfig.strategyDidSyncNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isDemo else { return }
+                self.lastStrategy = AppConfig.lastStrategy
+            }
+        }
     }
 
     deinit {
         if let ledgerObserver { NotificationCenter.default.removeObserver(ledgerObserver) }
+        if let strategyObserver { NotificationCenter.default.removeObserver(strategyObserver) }
     }
 
     // MARK: Derived

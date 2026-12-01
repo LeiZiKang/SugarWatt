@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 import BackgroundTasks
 import AppIntents
+import TipKit
 import KangChargeCore
 import KangChargeUI
 
@@ -10,6 +11,10 @@ struct KangChargeApp: App {
     @StateObject private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
     nonisolated private var refreshID: String { (Bundle.main.bundleIdentifier ?? "KangCharge") + ".refresh" }
+
+    init() {
+        try? Tips.configure()
+    }
 
     var body: some Scene {
         WindowGroup {

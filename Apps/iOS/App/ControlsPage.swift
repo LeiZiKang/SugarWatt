@@ -48,6 +48,8 @@ struct ControlsPage: View {
                 Label("Charging Mode", systemImage: "bolt.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
+                LastModeHintButton()
+                    .font(.caption)
                 Spacer()
                 if model.controlling { ProgressView().controlSize(.small) }
             }

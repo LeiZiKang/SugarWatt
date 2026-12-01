@@ -28,6 +28,21 @@ public struct IndustrialBrightnessSlider: View {
     }
 
     public var body: some View {
+        content
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(String(localized: "Screen brightness", bundle: .module)))
+            .accessibilityValue(Text(level.localizedName))
+            .accessibilityAdjustableAction { direction in
+                let index = levels.firstIndex(of: level) ?? 0
+                switch direction {
+                case .increment: if index + 1 < levels.count { level = levels[index + 1] }
+                case .decrement: if index > 0 { level = levels[index - 1] }
+                @unknown default: break
+                }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
         let activeColor = Self.color(for: level)
         let step = stepIndex(for: level)
 

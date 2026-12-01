@@ -60,6 +60,13 @@ public struct PowerBudgetDonut: View {
     }
 
     public var body: some View {
+        content
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(String(localized: "Power budget", bundle: .module)))
+            .accessibilityValue(Text(String(localized: "\(KCFormat.watts(total)) of \(Int(budget)) watts in use, \(KCFormat.watts(freeWatts)) watts free", bundle: .module)))
+    }
+
+    @ViewBuilder private var content: some View {
         ZStack {
             // Unallocated track ring
             Circle()
