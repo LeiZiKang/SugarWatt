@@ -158,6 +158,9 @@ final class StatusBarController: NSObject {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Closing the window must not let macOS reap the windowless app: it keeps polling
+        // the charger and recording energy until the user quits explicitly (⌘Q / menu bar).
+        ProcessInfo.processInfo.disableAutomaticTermination("Recording charger energy in the background")
         Task { @MainActor in
             AppVisibility.shared.applyActivationPolicy()
             #if DEBUG

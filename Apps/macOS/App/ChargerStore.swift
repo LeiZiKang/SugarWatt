@@ -40,6 +40,8 @@ final class ChargerStore: ObservableObject {
 
     private var api: ChargerAPI?
     private var pollTask: Task<Void, Never>?
+    /// Opts out of App Nap while polling, so recording keeps its rhythm after the window closes.
+    private var pollActivity: NSObjectProtocol?
     /// Shared polling rhythm (KangChargeCore/PollSchedule): fast in front, slower idle, backs off offline.
     private var schedule = PollSchedule()
     private var tick = 0
@@ -144,6 +146,10 @@ final class ChargerStore: ObservableObject {
             connection = .offline(MCPError.notConfigured.localizedDescription)
             return
         }
+        pollActivity = ProcessInfo.processInfo.beginActivity(
+            options: .userInitiatedAllowingIdleSystemSleep,
+            reason: "Live charger polling and energy recording"
+        )
         pollTask = Task { [weak self] in
             await self?.refreshAll()
             while !Task.isCancelled {
@@ -158,11 +164,19 @@ final class ChargerStore: ObservableObject {
         }
     }
 
+    private func stopPolling() {
+        pollTask?.cancel()
+        pollTask = nil
+        if let pollActivity {
+            ProcessInfo.processInfo.endActivity(pollActivity)
+            self.pollActivity = nil
+        }
+    }
+
     func reconnect() {
         schedule.reset()
         isDemo = false
-        pollTask?.cancel()
-        pollTask = nil
+        stopPolling()
         api?.client.close()
         api = try? ChargerAPI.current()
         isConfigured = api != nil
@@ -393,8 +407,7 @@ final class ChargerStore: ObservableObject {
     }
 
     func disconnect() {
-        pollTask?.cancel()
-        pollTask = nil
+        stopPolling()
         api?.client.close()
         api = nil
         isDemo = false
@@ -441,8 +454,7 @@ final class ChargerStore: ObservableObject {
     /// Enters interactive sample-data mode (available both in Debug and Release so anyone can preview without hardware).
     func loadDemo() {
         isDemo = true
-        pollTask?.cancel()
-        pollTask = nil
+        stopPolling()
         api = nil
         isConfigured = true
         facts = .fallback
