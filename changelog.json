@@ -17,7 +17,8 @@
       "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move.",
       "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English.",
       "New: optional notification when a device finishes charging (Settings → General). Siri and Shortcuts now ask before turning a port off, and Settings links to the Privacy Policy and Terms of Use.",
-      "The charging mode now syncs between your Mac and iPhone via iCloud, with a tip explaining it is the last mode you set. VoiceOver can read the gauges, charts and brightness slider."
+      "The charging mode now syncs between your Mac and iPhone via iCloud, with a tip explaining it is the last mode you set. VoiceOver can read the gauges, charts and brightness slider.",
+      "Closing the window keeps SugarWatt recording in the background (it no longer slows down when hidden). The first time, a note shows where it lives, that recording pauses while your Mac sleeps, and that ⌘Q quits."
     ],
     "highlightsZh": [
       "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
@@ -30,7 +31,8 @@
       "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。",
       "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。",
       "新增：设备充满时可选通知（设置 → 通用）。Siri 与快捷指令关闭端口前会先确认；设置中新增隐私政策与使用条款链接。",
-      "充电模式通过 iCloud 在 Mac 与 iPhone 间同步，并提示这是你上次设置的模式；VoiceOver 可以朗读仪表盘、图表和亮度滑条。"
+      "充电模式通过 iCloud 在 Mac 与 iPhone 间同步，并提示这是你上次设置的模式；VoiceOver 可以朗读仪表盘、图表和亮度滑条。",
+      "关闭窗口后 SugarWatt 会在后台继续记录（隐藏时不再被系统降速）；第一次关闭时会提示它在哪里、Mac 睡眠时暂停记录，以及按 ⌘Q 退出。"
     ]
   },
   {

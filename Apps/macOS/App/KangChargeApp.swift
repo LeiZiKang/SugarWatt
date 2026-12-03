@@ -53,6 +53,7 @@ struct MainRootView: View {
         }
         .onAppear {
             guard !ChargerStore.isRunningInPreview else { return }
+            BackgroundNoticeController.shared.dismiss()
             try? Tips.configure()
             visibility.applyActivationPolicy()
             StatusBarController.shared.attach(store: store) {
@@ -70,6 +71,10 @@ struct MainRootView: View {
             #if DEBUG
             DebugSnapshot.runIfRequested(store: store)
             #endif
+        }
+        .onDisappear {
+            // The window closed but the app keeps recording: say so the first time.
+            BackgroundNoticeController.shared.mainWindowDidClose()
         }
         .onReceive(NotificationCenter.default.publisher(for: AppVisibility.reopenMainWindowNotification)) { _ in
             openWindow(id: "main")

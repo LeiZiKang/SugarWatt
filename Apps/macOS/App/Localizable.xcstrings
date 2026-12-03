@@ -234,12 +234,12 @@
         }
       }
     },
-    "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background." : {
+    "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps recording in the background. Recording pauses while your Mac sleeps and resumes when it wakes." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dock 与菜单栏至少保留一项，防止无法找回窗口。关闭主窗口后程序会在后台继续记录用电量。"
+            "value" : "Dock 与菜单栏至少保留一项，防止无法找回窗口。关闭主窗口后程序会在后台继续记录用电量；Mac 睡眠时暂停记录，唤醒后自动继续。"
           }
         }
       }
@@ -2133,6 +2133,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "是"
+          }
+        }
+      }
+    },
+    "SugarWatt keeps recording" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SugarWatt 仍在后台记录"
+          }
+        }
+      }
+    },
+    "Still running in the menu bar" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍在菜单栏中运行"
+          }
+        }
+      }
+    },
+    "Still running in the Dock" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍在程序坞中运行"
+          }
+        }
+      }
+    },
+    "Pauses while your Mac sleeps, resumes on wake" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac 睡眠时暂停，唤醒后自动继续"
+          }
+        }
+      }
+    },
+    "Press ⌘Q to quit completely" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 ⌘Q 完全退出"
+          }
+        }
+      }
+    },
+    "Got it" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知道了"
           }
         }
       }

@@ -256,7 +256,7 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                Text(String(localized: "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps polling in the background."))
+                Text(String(localized: "At least one of Dock or Menu Bar stays enabled so you can always reach SugarWatt. Closing the window keeps recording in the background. Recording pauses while your Mac sleeps and resumes when it wakes."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }

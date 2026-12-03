@@ -110,6 +110,12 @@ final class StatusBarController: NSObject {
             .store(in: &cancellables)
     }
 
+    /// Screen frame of the menu bar icon, or nil when it is hidden.
+    var buttonFrameOnScreen: NSRect? {
+        guard let button = statusItem?.button, let window = button.window else { return nil }
+        return window.convertToScreen(button.convert(button.bounds, to: nil))
+    }
+
     func setVisible(_ visible: Bool) {
         guard !ChargerStore.isRunningInPreview else { return }
         if visible {
@@ -169,6 +175,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             #endif
         }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        BackgroundNoticeController.shared.isTerminating = true
+        return .terminateNow
     }
 
     /// Stay resident in Dock and/or Menu Bar when the main window closes so live polling
