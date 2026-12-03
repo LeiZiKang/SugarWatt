@@ -44,6 +44,8 @@
 	<false/>
 	<key>KCAppGroup</key>
 	<string>group.$(BUNDLE_ID_PREFIX).kangcharge</string>
+	<key>KCiCloudSyncAvailable</key>
+	<true/>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>
