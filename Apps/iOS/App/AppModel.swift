@@ -44,6 +44,7 @@ final class AppModel: ObservableObject {
     private var toastTask: Task<Void, Never>?
     // Written once on the main actor; read only in deinit, when no other references remain.
     nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var strategyObserver: NSObjectProtocol?
 
     /// Xcode Preview model: in-memory sample data, never touches the network.
     let isPreviewDemo: Bool
@@ -75,10 +76,26 @@ final class AppModel: ObservableObject {
                 self.energyAnalytics = EnergyLedger.shared.analytics()
             }
         }
+        strategyObserver = NotificationCenter.default.addObserver(
+            forName: AppConfig.strategyDidSyncNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !ChargerSource.isDemo else { return }
+                self.strategy = AppConfig.lastStrategy
+                if let snapshot = self.snapshot {
+                    LiveActivityController.shared.update(snapshot: snapshot, strategy: self.strategy)
+                }
+                self.reload(force: true)
+                WatchSync.shared.push()
+            }
+        }
     }
 
     deinit {
         if let ledgerObserver { NotificationCenter.default.removeObserver(ledgerObserver) }
+        if let strategyObserver { NotificationCenter.default.removeObserver(strategyObserver) }
     }
 
     func start() {
@@ -192,6 +209,7 @@ final class AppModel: ObservableObject {
         do {
             try await ChargerSource.setStrategy(value)
             strategy = value
+            WatchSync.shared.push()
         } catch {
             failed(error)
         }

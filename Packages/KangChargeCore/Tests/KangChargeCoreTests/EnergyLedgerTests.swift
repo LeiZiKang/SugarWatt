@@ -89,4 +89,36 @@ final class EnergyLedgerTests: XCTestCase {
         XCTAssertEqual(extracted?.url.absoluteString, "https://mcp.thecandysign.com/0000000000000000/deadbeef/sse")
         XCTAssertEqual(extracted?.extractedFromText, false)
     }
+
+    func testAdoptStrategyIfNewerRespectsTimestamps() {
+        let defaults = makeDefaults()
+        nonisolated(unsafe) var notified: [ChargingStrategy] = []
+        let token = NotificationCenter.default.addObserver(
+            forName: AppConfig.strategyDidSyncNotification,
+            object: nil,
+            queue: nil
+        ) { note in
+            if let mode = note.object as? ChargingStrategy { notified.append(mode) }
+        }
+        defer { NotificationCenter.default.removeObserver(token) }
+
+        XCTAssertFalse(AppConfig.adoptStrategyIfNewer(.slow, at: 0, in: defaults))
+        XCTAssertTrue(AppConfig.adoptStrategyIfNewer(.slow, at: 100, in: defaults))
+        XCTAssertEqual(defaults.object(forKey: AppConfig.Key.lastStrategy) as? Int, ChargingStrategy.slow.rawValue)
+        XCTAssertEqual(defaults.double(forKey: AppConfig.Key.lastStrategyAt), 100)
+
+        // Older or equal timestamps must not overwrite the newer mode.
+        XCTAssertFalse(AppConfig.adoptStrategyIfNewer(.fast, at: 90, in: defaults))
+        XCTAssertFalse(AppConfig.adoptStrategyIfNewer(.fast, at: 100, in: defaults))
+        XCTAssertEqual(defaults.object(forKey: AppConfig.Key.lastStrategy) as? Int, ChargingStrategy.slow.rawValue)
+
+        // Same strategy with a newer timestamp advances timestamp without firing a change notification.
+        XCTAssertFalse(AppConfig.adoptStrategyIfNewer(.slow, at: 150, in: defaults))
+        XCTAssertEqual(defaults.double(forKey: AppConfig.Key.lastStrategyAt), 150)
+
+        // Newer different strategy adopts and posts a notification.
+        XCTAssertTrue(AppConfig.adoptStrategyIfNewer(.usbA, at: 200, in: defaults))
+        XCTAssertEqual(defaults.object(forKey: AppConfig.Key.lastStrategy) as? Int, ChargingStrategy.usbA.rawValue)
+        XCTAssertEqual(notified, [.slow, .usbA])
+    }
 }

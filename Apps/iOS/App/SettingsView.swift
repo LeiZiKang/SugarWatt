@@ -118,13 +118,14 @@ struct SettingsView: View {
                                 EnergyLedger.shared.pullFromCloud()
                                 EnergyLedger.shared.pushToCloudNow()
                             }
+                            WatchSync.shared.push()
                         }
                     ))
                     Button("Clear Energy History", role: .destructive) { clearingEnergy = true }
                 } header: {
                     Text("Daily Energy")
                 } footer: {
-                    Text("Keeps daily charging energy and the last charging mode you chose in step across your Mac and iPhone, using your private iCloud Key-Value Store.")
+                    Text("Keeps daily charging energy and the last charging mode you chose in step across your Mac, iPhone, and Apple Watch, using your private iCloud Key-Value Store.")
                 }
 
                 Section {

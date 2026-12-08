@@ -27,6 +27,9 @@ final class WatchModel: ObservableObject {
     private var active = false
     private var generation = 0
     private var sync: WatchSync?
+    // Written once on the main actor; read only in deinit, when no other references remain.
+    nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var strategyObserver: NSObjectProtocol?
 
     init(previewDemo: Bool = false) {
         self.isPreviewDemo = previewDemo
@@ -36,7 +39,37 @@ final class WatchModel: ObservableObject {
             self.isConfigured = true
             self.isOnline = true
             self.currentStrategy = .fast
+            return
         }
+        ledgerObserver = NotificationCenter.default.addObserver(
+            forName: EnergyLedger.didUpdateNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !ChargerSource.isDemo else { return }
+                self.energySummary = ChargerSource.currentEnergySummary(weeks: 4)
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+        strategyObserver = NotificationCenter.default.addObserver(
+            forName: AppConfig.strategyDidSyncNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !ChargerSource.isDemo else { return }
+                if let synced = AppConfig.lastStrategy {
+                    self.currentStrategy = synced
+                }
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+    }
+
+    deinit {
+        if let ledgerObserver { NotificationCenter.default.removeObserver(ledgerObserver) }
+        if let strategyObserver { NotificationCenter.default.removeObserver(strategyObserver) }
     }
 
     func setActive(_ active: Bool) {
@@ -44,6 +77,12 @@ final class WatchModel: ObservableObject {
         if sync == nil { sync = WatchSync(model: self) }
         polling?.cancel(); polling = nil
         guard active, isConfigured else { return }
+        if !ChargerSource.isDemo {
+            EnergyLedger.shared.pullFromCloud()
+            if let synced = AppConfig.lastStrategy {
+                currentStrategy = synced
+            }
+        }
         polling = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refresh()
@@ -61,27 +100,65 @@ final class WatchModel: ObservableObject {
         do {
             let fresh = try await task.value
             guard generation == epoch, !Task.isCancelled, busyPorts.isEmpty else { return }
-            snapshot = fresh; energySummary = ChargerSource.currentEnergySummary(weeks: 4); isOnline = true; errorMessage = nil
+            snapshot = fresh
+            energySummary = ChargerSource.currentEnergySummary(weeks: 4)
+            if let synced = AppConfig.lastStrategy {
+                currentStrategy = synced
+            }
+            isOnline = true
+            errorMessage = nil
         } catch {
             guard generation == epoch, !Task.isCancelled else { return }
             isOnline = false
         }
     }
 
-    func applyConfiguration(url: URL?, demo: Bool, nickname: String?) async {
-        generation += 1
-        let epoch = generation
-        polling?.cancel(); polling = nil
-        _ = try? await fetchTask?.value
-        _ = try? await controlTask?.value
-        guard generation == epoch else { return }
-        if AppConfig.serverURL != url || ChargerSource.isDemo != demo { AppConfig.resetDeviceData() }
-        AppConfig.setServerURL(url)
-        ChargerSource.isDemo = demo
-        AppConfig.customDeviceName = nickname
-        snapshot = SnapshotStore.load(); isConfigured = ChargerSource.isConfigured; isOnline = false
-        setActive(active)
-        await refresh()
+    func applyConfiguration(
+        url: URL?,
+        demo: Bool,
+        nickname: String?,
+        iCloudSync: Bool? = nil,
+        strategy: ChargingStrategy? = nil,
+        strategyAt: TimeInterval? = nil
+    ) async {
+        if let iCloudSync {
+            AppConfig.iCloudEnergySyncEnabled = iCloudSync
+        }
+        let normalizedNickname = nickname.flatMap { $0.isEmpty ? nil : $0 }
+        let configChanged = AppConfig.serverURL != url
+            || ChargerSource.isDemo != demo
+            || AppConfig.customDeviceName != normalizedNickname
+
+        if configChanged {
+            generation += 1
+            let epoch = generation
+            polling?.cancel(); polling = nil
+            _ = try? await fetchTask?.value
+            _ = try? await controlTask?.value
+            guard generation == epoch else { return }
+            if AppConfig.serverURL != url || ChargerSource.isDemo != demo { AppConfig.resetDeviceData() }
+            AppConfig.setServerURL(url)
+            ChargerSource.isDemo = demo
+            AppConfig.customDeviceName = normalizedNickname
+            snapshot = SnapshotStore.load(); isConfigured = ChargerSource.isConfigured; isOnline = false
+        }
+
+        if !demo {
+            if let strategy, let strategyAt {
+                AppConfig.adoptStrategyIfNewer(strategy, at: strategyAt)
+            }
+            if iCloudSync == true {
+                EnergyLedger.shared.pullFromCloud()
+            }
+            if let synced = AppConfig.lastStrategy {
+                currentStrategy = synced
+            }
+        }
+
+        if configChanged {
+            setActive(active)
+            await refresh()
+        }
     }
 
     func startDemo() async {
@@ -123,6 +200,9 @@ final class WatchModel: ObservableObject {
             try await ChargerSource.setStrategy(strategy)
             guard generation == epoch else { return }
             currentStrategy = strategy
+            if !ChargerSource.isDemo {
+                sync?.pushStrategy(strategy, at: AppConfig.lastStrategyAt)
+            }
             errorMessage = nil
         } catch {
             guard generation == epoch else { return }

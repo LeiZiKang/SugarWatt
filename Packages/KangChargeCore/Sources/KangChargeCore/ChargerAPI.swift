@@ -132,44 +132,6 @@ public enum AppConfig {
         set { defaults.set(newValue, forKey: Key.deviceName) }
     }
 
-    /// Last mode chosen in SugarWatt. ionbridge-mcp can't report the charger's current mode,
-    /// so this is the best we know; it is shared across the user's devices via iCloud KVS.
-    public static var lastStrategy: ChargingStrategy? {
-        get { defaults.object(forKey: Key.lastStrategy).flatMap { ($0 as? Int).flatMap(ChargingStrategy.init(rawValue:)) } }
-        set {
-            defaults.set(newValue?.rawValue, forKey: Key.lastStrategy)
-            let now = Date().timeIntervalSince1970
-            defaults.set(now, forKey: Key.lastStrategyAt)
-            if let newValue { pushStrategyToCloud(newValue, at: now) }
-        }
-    }
-
-    /// Posted when a newer mode arrived from another device through iCloud.
-    public static let strategyDidSyncNotification = Notification.Name("SugarWatt.StrategyDidSync")
-    private static let strategyCloudKey = "sugarwatt.lastStrategy.v1"
-
-    private static var strategyCloudStore: NSUbiquitousKeyValueStore? {
-        guard iCloudEnergySyncEnabled, EnergyLedger.hasICloudKVSEntitlement() else { return nil }
-        return .default
-    }
-
-    private static func pushStrategyToCloud(_ strategy: ChargingStrategy, at time: TimeInterval) {
-        strategyCloudStore?.set(["mode": strategy.rawValue, "at": time], forKey: strategyCloudKey)
-    }
-
-    /// Adopts the iCloud copy when it is newer than the local one. Returns true if it changed.
-    @discardableResult
-    public static func mergeStrategyFromCloud() -> Bool {
-        guard let entry = strategyCloudStore?.dictionary(forKey: strategyCloudKey),
-              let raw = entry["mode"] as? Int, let strategy = ChargingStrategy(rawValue: raw),
-              let time = entry["at"] as? Double,
-              time > defaults.double(forKey: Key.lastStrategyAt) else { return false }
-        defaults.set(raw, forKey: Key.lastStrategy)
-        defaults.set(time, forKey: Key.lastStrategyAt)
-        NotificationCenter.default.post(name: strategyDidSyncNotification, object: strategy)
-        return true
-    }
-
     /// Opt-in iCloud Key-Value Store sync for daily energy history (defaults to true when iCloud entitlement is present).
     public static var iCloudEnergySyncEnabled: Bool {
         get {
@@ -182,7 +144,7 @@ public enum AppConfig {
     }
 
     public static func resetDeviceData() {
-        for key in [Key.snapshot, Key.facts, Key.lastStrategy] { defaults.removeObject(forKey: key) }
+        for key in [Key.snapshot, Key.facts, Key.lastStrategy, Key.lastStrategyAt] { defaults.removeObject(forKey: key) }
     }
 }
 
