@@ -29,6 +29,8 @@
 	<false/>
 	<key>KCAppGroup</key>
 	<string>group.$(BUNDLE_ID_PREFIX).kangcharge.watch</string>
+	<key>KCKeychainGroup</key>
+	<string>$(TeamIdentifierPrefix)$(BUNDLE_ID_PREFIX).kangcharge</string>
 	<key>KCiCloudSyncAvailable</key>
 	<true/>
 	<key>WKApplication</key>

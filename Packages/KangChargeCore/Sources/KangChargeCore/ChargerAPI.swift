@@ -22,6 +22,13 @@ public enum AppConfig {
         return value
     }()
 
+    /// Shared Keychain Access Group used across macOS, iOS, watchOS, and widgets for iCloud Keychain sync.
+    public static let keychainGroup: String? = {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "KCKeychainGroup") as? String,
+              !value.isEmpty, !value.contains("$(") else { return nil }
+        return value
+    }()
+
     public static let widgetKind = "KangChargeWidget"
     public static let heatmapWidgetKind = "KangChargeHeatmapWidget"
 
@@ -38,21 +45,33 @@ public enum AppConfig {
         public static let iCloudEnergySync = "iCloudEnergySync.v1"
     }
 
-    /// Personal MCP SSE endpoint copied from the CANDYSIGN app. Stored locally only.
+    /// Personal MCP SSE endpoint copied from the CANDYSIGN app.
+    /// Stored in Keychain and synced end-to-end encrypted via iCloud Keychain when iCloud sync is enabled.
     public static var serverURL: URL? {
-        #if os(macOS)
-        return defaults.string(forKey: Key.serverURL).flatMap(validatedServerURL)
-        #else
-        return SecureStore.string(forKey: Key.serverURL).flatMap(validatedServerURL)
-        #endif
+        if let stored = SecureStore.string(forKey: Key.serverURL).flatMap(validatedServerURL) {
+            if iCloudEnergySyncEnabled, keychainGroup != nil, !SecureStore.hasSynchronizable(forKey: Key.serverURL) {
+                SecureStore.set(stored.absoluteString, forKey: Key.serverURL, synchronizable: true)
+            }
+            return stored
+        }
+        // Migrate legacy macOS plaintext address from App Group UserDefaults into Keychain.
+        if let legacy = defaults.string(forKey: Key.serverURL).flatMap(validatedServerURL) {
+            if SecureStore.set(legacy.absoluteString, forKey: Key.serverURL, synchronizable: iCloudEnergySyncEnabled),
+               SecureStore.string(forKey: Key.serverURL) == legacy.absoluteString {
+                defaults.removeObject(forKey: Key.serverURL)
+            }
+            return legacy
+        }
+        return nil
     }
 
     public static func setServerURL(_ url: URL?) {
-        #if os(macOS)
-        defaults.set(url?.absoluteString, forKey: Key.serverURL)
-        #else
-        SecureStore.set(url?.absoluteString, forKey: Key.serverURL)
-        #endif
+        let saved = SecureStore.set(url?.absoluteString, forKey: Key.serverURL, synchronizable: iCloudEnergySyncEnabled)
+        if url == nil || saved {
+            defaults.removeObject(forKey: Key.serverURL)
+        } else {
+            defaults.set(url?.absoluteString, forKey: Key.serverURL)
+        }
     }
 
     /// Extracts the MCP server URL from either a bare URL or a full share snippet copied from the CANDYSIGN app.
@@ -140,6 +159,10 @@ public enum AppConfig {
         }
         set {
             defaults.set(newValue, forKey: Key.iCloudEnergySync)
+            if keychainGroup != nil,
+               let stored = SecureStore.string(forKey: Key.serverURL).flatMap(validatedServerURL) {
+                SecureStore.set(stored.absoluteString, forKey: Key.serverURL, synchronizable: newValue)
+            }
         }
     }
 
