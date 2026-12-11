@@ -27,6 +27,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>KCAppGroup</key>
 	<string>group.$(BUNDLE_ID_PREFIX).kangcharge</string>
+	<key>KCKeychainGroup</key>
+	<string>$(TeamIdentifierPrefix)$(BUNDLE_ID_PREFIX).kangcharge</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
