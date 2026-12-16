@@ -41,6 +41,8 @@ struct OverviewBody: View {
                 Spacer()
             }
 
+            MacPowerCard()
+
                 // Borderless hero power (circular ring gauge) + live curve
                 HStack(alignment: .center, spacing: 32) {
                     VStack(alignment: .leading, spacing: 14) {

@@ -1,5 +1,21 @@
 [
   {
+    "id": "macos-2.2.1",
+    "version": "2.2.1",
+    "date": "2026-12-17",
+    "platforms": ["macOS"],
+    "titleEn": "This Mac Power",
+    "titleZh": "本机实时功率",
+    "highlightsEn": [
+      "See Mac usage and incoming power on supported Macs, even before connecting a desk charger.",
+      "Check battery flow in Overview or the menu bar. Choose Mac Power Capsule or Desk Charger Wattage in Settings."
+    ],
+    "highlightsZh": [
+      "在支持的 Mac 上，无需连接桌面充电器即可查看本机使用功率与当前供电。",
+      "在总览或菜单栏查看电池充放电情况。可在设置中切换本机功率胶囊与桌面充电器功率。"
+    ]
+  },
+  {
     "id": "macos-2.2.0",
     "version": "2.2.0",
     "date": "2026-11-29",

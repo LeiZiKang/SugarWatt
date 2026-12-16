@@ -131,63 +131,69 @@ struct SetupView: View {
     @EnvironmentObject private var store: ChargerStore
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            VStack(alignment: .leading, spacing: 20) {
-                HStack(spacing: 14) {
-                    Image(nsImage: NSApp.applicationIconImage)
-                        .resizable()
-                        .frame(width: 56, height: 56)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("SugarWatt")
-                            .font(.title.weight(.semibold))
-                        Text(String(localized: "Connect your CANDYSIGN CoCan charger over MCP."))
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    SetupStepRow(index: 1, text: String(localized: "Open the CANDYSIGN app and locate your charger's MCP settings."))
-                    SetupStepRow(index: 2, text: String(localized: "Tap Copy in the MCP panel — you can copy the entire prompt text as-is."))
-                    SetupStepRow(index: 3, text: String(localized: "Click Paste below. SugarWatt extracts the /sse URL automatically and verifies once."))
-                }
-
-                ConnectionForm()
-
-                Divider()
-
-                HStack {
-                    Label(String(localized: "Stored locally only. Never uploaded."), systemImage: "lock.fill")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Button(String(localized: "Try Sample Data")) {
-                        store.loadDemo()
-                    }
-                    .buttonStyle(.link)
-                    .font(.caption)
-                }
-
-                Text("Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/).")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+        ScrollView {
+            VStack(spacing: 16) {
+                MacPowerCard()
+                connectionCard
             }
-            .padding(28)
-            .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Color(nsColor: .controlBackgroundColor))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.75)
-            )
-            .frame(maxWidth: 480)
-            Spacer()
+            .frame(maxWidth: 560)
+            .padding(24)
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private var connectionCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 14) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 56, height: 56)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("SugarWatt")
+                        .font(.title.weight(.semibold))
+                    Text(String(localized: "Connect your CANDYSIGN CoCan charger over MCP."))
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                SetupStepRow(index: 1, text: String(localized: "Open the CANDYSIGN app and locate your charger's MCP settings."))
+                SetupStepRow(index: 2, text: String(localized: "Tap Copy in the MCP panel — you can copy the entire prompt text as-is."))
+                SetupStepRow(index: 3, text: String(localized: "Click Paste below. SugarWatt extracts the /sse URL automatically and verifies once."))
+            }
+
+            ConnectionForm()
+
+            Divider()
+
+            HStack {
+                Label(String(localized: "Stored locally only. Never uploaded."), systemImage: "lock.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button(String(localized: "Try Sample Data")) {
+                    store.loadDemo()
+                }
+                .buttonStyle(.link)
+                .font(.caption)
+            }
+
+            Text("Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/).")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(28)
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(nsColor: .controlBackgroundColor))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.75)
+        )
     }
 }
 

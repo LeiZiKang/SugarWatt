@@ -12,7 +12,17 @@ final class AppVisibility: ObservableObject {
     static let shared = AppVisibility()
     static let reopenMainWindowNotification = Notification.Name("KangCharge.ReopenMainWindow")
 
+    enum MenuDisplay: String { case mac, charger }
+
+    @Published var menuDisplay: MenuDisplay {
+        didSet {
+            UserDefaults.standard.set(menuDisplay.rawValue, forKey: Key.menuDisplay)
+            StatusBarController.shared.refreshDisplay()
+        }
+    }
+
     private enum Key {
+        static let menuDisplay = "kc.menuDisplay"
         static let showInDock = "kc.showInDock"
         static let showInMenuBar = "kc.showInMenuBar"
         static let showFloatingPill = "kc.showFloatingPill"
@@ -51,6 +61,7 @@ final class AppVisibility: ObservableObject {
 
     private init() {
         let defaults = UserDefaults.standard
+        menuDisplay = defaults.string(forKey: Key.menuDisplay).flatMap(MenuDisplay.init) ?? .mac
         self.showFloatingPill = defaults.bool(forKey: Key.showFloatingPill)
         let dock = defaults.object(forKey: Key.showInDock) as? Bool ?? true
         let menuBar = defaults.object(forKey: Key.showInMenuBar) as? Bool ?? true
@@ -72,40 +83,46 @@ final class AppVisibility: ObservableObject {
 
 /// Native NSStatusItem + NSPopover controller for reliable live wattage display and instant show/hide toggling.
 @MainActor
-final class StatusBarController: NSObject {
+final class StatusBarController: NSObject, NSPopoverDelegate {
     static let shared = StatusBarController()
 
     private var statusItem: NSStatusItem?
     private var popover: NSPopover?
     private var cancellables: Set<AnyCancellable> = []
-    private var configured = false
+    private weak var store: ChargerStore?
+    private var lastPill: MacPowerPill?
+    let power = MacPowerMonitor()
 
     func attach(store: ChargerStore, onOpenMainWindow: @escaping () -> Void) {
-        guard !ChargerStore.isRunningInPreview, !configured else { return }
-        configured = true
+        guard !ChargerStore.isRunningInPreview, self.store == nil else { return }
+        self.store = store
+        power.onChange = { [weak self] in self?.updateTitle() }
+        power.start()
 
         let pop = NSPopover()
+        pop.delegate = self
         pop.behavior = .transient
         pop.animates = true
         let rootView = MenuBarPanel(onOpenMainWindow: { [weak self] in
             self?.popover?.performClose(nil)
             onOpenMainWindow()
         })
+        .environment(power)
         .environmentObject(store)
         .environmentObject(AppVisibility.shared)
         .tint(KCStyle.accent)
-        pop.contentViewController = NSHostingController(rootView: rootView)
+        let host = NSHostingController(rootView: rootView)
+        host.sizingOptions = [.preferredContentSize]
+        pop.contentViewController = host
         self.popover = pop
 
         setVisible(AppVisibility.shared.showInMenuBar)
-        updateTitle(store: store)
 
         store.$snapshot
             .combineLatest(store.$isConfigured)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self, weak store] _, _ in
-                guard let self, let store else { return }
-                self.updateTitle(store: store)
+            .sink { [weak self] _, _ in
+                if AppVisibility.shared.menuDisplay == .charger { self?.updateTitle() }
             }
             .store(in: &cancellables)
     }
@@ -121,9 +138,8 @@ final class StatusBarController: NSObject {
         if visible {
             if statusItem == nil {
                 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+                item.autosaveName = "SugarWatt.MainStatusItem"
                 if let button = item.button {
-                    button.image = NSImage(systemSymbolName: "bolt.fill", accessibilityDescription: "SugarWatt")
-                    button.imagePosition = .imageLeading
                     button.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium)
                     button.target = self
                     button.action = #selector(togglePopover(_:))
@@ -138,10 +154,31 @@ final class StatusBarController: NSObject {
                 statusItem = nil
             }
         }
+        refreshDisplay()
     }
 
-    private func updateTitle(store: ChargerStore) {
-        guard let button = statusItem?.button else { return }
+    func refreshDisplay() {
+        lastPill = nil
+        power.capsuleVisible = statusItem != nil && AppVisibility.shared.menuDisplay == .mac
+        updateTitle()
+    }
+
+    private func updateTitle() {
+        guard let button = statusItem?.button, let store else { return }
+        if AppVisibility.shared.menuDisplay == .mac {
+            let pill = MacPowerPill(power.reading?.snapshot ?? .init())
+            guard pill != lastPill else { return }
+            lastPill = pill
+            button.title = ""
+            button.imagePosition = .imageOnly
+            button.image = pill.image(height: min(22, NSStatusBar.system.thickness))
+            button.toolTip = pill.description
+            button.setAccessibilityLabel(pill.description)
+            return
+        }
+        button.imagePosition = .imageLeading
+        button.toolTip = String(localized: "Desk Charger Wattage")
+        button.setAccessibilityLabel(button.toolTip)
         if store.isConfigured {
             button.image = NSImage(systemSymbolName: "bolt.fill", accessibilityDescription: "SugarWatt")
             button.title = " \(KCFormat.watts(store.totalPower))W"
@@ -150,6 +187,9 @@ final class StatusBarController: NSObject {
             button.title = ""
         }
     }
+
+    func popoverWillShow(_ notification: Notification) { power.panelVisible = true }
+    func popoverDidClose(_ notification: Notification) { power.panelVisible = false }
 
     @objc private func togglePopover(_ sender: AnyObject?) {
         guard let button = statusItem?.button, let popover else { return }
@@ -162,8 +202,22 @@ final class StatusBarController: NSObject {
     }
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let store = ChargerStore()
+    var openMainWindow: (() -> Void)?
+
+    func attachStatusItem() {
+        guard !ChargerStore.isRunningInPreview else { return }
+        StatusBarController.shared.attach(store: store) { [weak self] in
+            NSApp.activate(ignoringOtherApps: true)
+            self?.openMainWindow?()
+        }
+        store.start()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        attachStatusItem()
         // Closing the window must not let macOS reap the windowless app: it keeps polling
         // the charger and recording energy until the user quits explicitly (⌘Q / menu bar).
         ProcessInfo.processInfo.disableAutomaticTermination("Recording charger energy in the background")
@@ -178,6 +232,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        StatusBarController.shared.power.stop()
         BackgroundNoticeController.shared.isTerminating = true
         return .terminateNow
     }
