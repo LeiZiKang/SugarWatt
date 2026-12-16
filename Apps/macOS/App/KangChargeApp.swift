@@ -6,11 +6,19 @@ import KangChargeUI
 @main
 struct KangChargeApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var store = ChargerStore()
+    @Environment(\.openWindow) private var openWindow
+    private var store: ChargerStore { appDelegate.store }
+
+    private func installWindowAction(_ action: OpenWindowAction) {
+        appDelegate.openMainWindow = { action(id: "main") }
+    }
 
     var body: some Scene {
+        let _ = installWindowAction(openWindow)
         Window("SugarWatt", id: "main") {
             MainRootView()
+                .environment(StatusBarController.shared.power)
+                .background(PowerWindowObserver(monitor: StatusBarController.shared.power))
                 .environmentObject(store)
                 .environmentObject(AppVisibility.shared)
                 .environmentObject(UpdateChecker.shared)
@@ -56,15 +64,10 @@ struct MainRootView: View {
             BackgroundNoticeController.shared.dismiss()
             try? Tips.configure()
             visibility.applyActivationPolicy()
-            StatusBarController.shared.attach(store: store) {
-                NSApp.activate(ignoringOtherApps: true)
-                openWindow(id: "main")
-            }
             FloatingPillController.shared.attach(store: store) {
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "main")
             }
-            store.start()
             #if !APP_STORE
             updater.checkOnLaunchIfNeeded()
             #endif

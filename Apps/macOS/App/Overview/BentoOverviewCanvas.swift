@@ -56,6 +56,8 @@ struct BentoOverviewCanvas: View {
                     if isEditing { doneButton }
                 }
 
+                MacPowerCard()
+
                 KCBentoBoard(
                     layout: layout,
                     data: boardData,

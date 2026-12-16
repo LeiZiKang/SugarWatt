@@ -1,81 +1,56 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    "Alerts when a port drops to a trickle after charging, for example when your iPhone is full. Needs notification permission." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "端口充电后降到涓流时提醒你，例如 iPhone 充满时。需要允许通知。"
-          }
-        }
-      }
-    },
-    "Notifications" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知"
-          }
-        }
-      }
-    },
-    "Notify when a device is charged" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备充满时通知我"
-          }
-        }
-      }
-    },
-    "Turn off this port? Anything plugged into it loses power immediately." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "要关闭这个端口吗？插在上面的设备会立即断电。"
-          }
-        }
-      }
-    },
-    "Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/)." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "非官方应用，与制糖工厂（CANDYSIGN）无隶属关系。端口与模式控制会作用于真实硬件，风险由你自行承担。连接即表示你同意[使用条款](https://sugarwatt.levicraft.app/terms/)与[隐私政策](https://sugarwatt.levicraft.app/privacy/)。"
-          }
-        }
-      }
-    },
-    "—" : {
-
-    },
-    "·" : {
-
-    },
-    "%@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
+    "" : {},
     "%@ %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ W" : {},
+    "%@ W battery assist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ W battery assist"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电池补充供电 %@ W"
+          }
+        }
+      }
+    },
+    "%@ W discharging" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ W discharging"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电池放电 %@ W"
+          }
+        }
+      }
+    },
+    "%@ W headroom free" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余可用余量 %@ W"
           }
         }
       }
@@ -100,28 +75,40 @@
         }
       }
     },
-    "%@ W" : {
-
-    },
-    "%@ W headroom free" : {
+    "%@ · %@" : {
       "localizations" : {
-        "zh-Hans" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "剩余可用余量 %@ W"
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
           }
         }
       }
     },
-    "%lld" : {
-
-    },
+    "%lld" : {},
     "%lld / %lld W" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld / %2$lld W"
+          }
+        }
+      }
+    },
+    "%lld W" : {},
+    "%lld W adapter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W adapter"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld W 适配器"
           }
         }
       }
@@ -152,17 +139,21 @@
         }
       }
     },
-    "%lld W" : {
-
-    },
-    "→" : {
-
-    },
-    "⌘," : {
-
-    },
-    "⌘R" : {
-
+    "+%@ W charging" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%@ W charging"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电池充电 +%@ W"
+          }
+        }
+      }
     },
     "About" : {
       "localizations" : {
@@ -200,6 +191,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前生效：%@"
+          }
+        }
+      }
+    },
+    "Alerts when a port drops to a trickle after charging, for example when your iPhone is full. Needs notification permission." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端口充电后降到涓流时提醒你，例如 iPhone 充满时。需要允许通知。"
           }
         }
       }
@@ -264,6 +265,38 @@
         }
       }
     },
+    "Battery flow unavailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery flow unavailable"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无电池功率"
+          }
+        }
+      }
+    },
+    "Battery idle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery idle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电池闲置"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "localizations" : {
         "zh-Hans" : {
@@ -284,21 +317,11 @@
         }
       }
     },
-    "C1" : {
-
-    },
-    "C1 Only" : {
-
-    },
-    "C2" : {
-
-    },
-    "C3" : {
-
-    },
-    "C4" : {
-
-    },
+    "C1" : {},
+    "C1 Only" : {},
+    "C2" : {},
+    "C3" : {},
+    "C4" : {},
     "Cable" : {
       "localizations" : {
         "zh-Hans" : {
@@ -409,16 +432,6 @@
         }
       }
     },
-    "Clear daily energy history?" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "清除所有每日用电量记录？"
-          }
-        }
-      }
-    },
     "Clear Energy History…" : {
       "localizations" : {
         "zh-Hans" : {
@@ -439,8 +452,15 @@
         }
       }
     },
-    "Click any mode or thermal chip to test switching. Small Appliance & C1 Only show inline confirmation." : {
-
+    "Clear daily energy history?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除所有每日用电量记录？"
+          }
+        }
+      }
     },
     "Click Paste below. SugarWatt extracts the /sse URL automatically and verifies once." : {
       "localizations" : {
@@ -452,6 +472,7 @@
         }
       }
     },
+    "Click any mode or thermal chip to test switching. Small Appliance & C1 Only show inline confirmation." : {},
     "Click to open SugarWatt · drag to move" : {
       "localizations" : {
         "zh-Hans" : {
@@ -642,12 +663,8 @@
         }
       }
     },
-    "Dark" : {
-
-    },
-    "Dark Mode" : {
-
-    },
+    "Dark" : {},
+    "Dark Mode" : {},
     "Data Speed" : {
       "localizations" : {
         "zh-Hans" : {
@@ -668,6 +685,54 @@
         }
       }
     },
+    "Desk Charger" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desk Charger"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桌面充电器"
+          }
+        }
+      }
+    },
+    "Desk Charger Wattage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desk Charger Wattage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桌面充电器功率"
+          }
+        }
+      }
+    },
+    "Desk Charger · Sample" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desk Charger · Sample"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桌面充电器 · 示例"
+          }
+        }
+      }
+    },
     "Desk Trio" : {
       "localizations" : {
         "zh-Hans" : {
@@ -678,9 +743,7 @@
         }
       }
     },
-    "Device icon + USB-PD battery ring + session Wh + industrial LED pressure matrix." : {
-
-    },
+    "Device icon + USB-PD battery ring + session Wh + industrial LED pressure matrix." : {},
     "Disconnect & Clear" : {
       "localizations" : {
         "zh-Hans" : {
@@ -781,22 +844,28 @@
         }
       }
     },
-    "e.g. Desk Charger" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "例如：书桌小电拼"
-          }
-        }
-      }
-    },
     "EPR Rated" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "EPR 线材"
+          }
+        }
+      }
+    },
+    "External power" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External power"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用外接电源"
           }
         }
       }
@@ -831,9 +900,7 @@
         }
       }
     },
-    "Fetch the latest power readings from your charger." : {
-
-    },
+    "Fetch the latest power readings from your charger." : {},
     "Finish editing (Esc)" : {
       "localizations" : {
         "zh-Hans" : {
@@ -864,9 +931,7 @@
         }
       }
     },
-    "Floating Control Dock · Redesign Options" : {
-
-    },
+    "Floating Control Dock · Redesign Options" : {},
     "Floating power pill" : {
       "localizations" : {
         "zh-Hans" : {
@@ -883,6 +948,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通用"
+          }
+        }
+      }
+    },
+    "Got it" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知道了"
           }
         }
       }
@@ -1007,11 +1082,17 @@
         }
       }
     },
-    "Large Heatmap Widget" : {
-
-    },
-    "Large Power Widget" : {
-
+    "Large Heatmap Widget" : {},
+    "Large Power Widget" : {},
+    "Last 46 weeks" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近 46 周"
+          }
+        }
+      }
     },
     "Last 7 Days" : {
       "localizations" : {
@@ -1023,19 +1104,7 @@
         }
       }
     },
-    "Last 46 weeks" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "近 46 周"
-          }
-        }
-      }
-    },
-    "Layout" : {
-
-    },
+    "Layout" : {},
     "License" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1056,12 +1125,8 @@
         }
       }
     },
-    "Light" : {
-
-    },
-    "Light Mode" : {
-
-    },
+    "Light" : {},
+    "Light Mode" : {},
     "Live Load" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1082,8 +1147,63 @@
         }
       }
     },
-    "macOS Desktop Widgets · Shared KangChargeWidgetUI" : {
-
+    "MCP Server URL" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 服务器地址"
+          }
+        }
+      }
+    },
+    "Mac Power Capsule" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Power Capsule"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本机功率胶囊"
+          }
+        }
+      }
+    },
+    "Mac Usage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Usage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用"
+          }
+        }
+      }
+    },
+    "Mac Usage %@ W, Power In %@ W" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac Usage %@ W, Power In %@ W"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用 %@ W，当前供电 %@ W"
+          }
+        }
+      }
     },
     "Max Current" : {
       "localizations" : {
@@ -1115,12 +1235,18 @@
         }
       }
     },
-    "MCP Server URL" : {
+    "Menu Bar Display" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu Bar Display"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MCP 服务器地址"
+            "value" : "菜单栏显示"
           }
         }
       }
@@ -1135,9 +1261,7 @@
         }
       }
     },
-    "Mode" : {
-
-    },
+    "Mode" : {},
     "Mode set to %@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1178,6 +1302,16 @@
         }
       }
     },
+    "No PD negotiation data available." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无 PD 协商信息"
+          }
+        }
+      }
+    },
     "No cable telemetry available." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1194,16 +1328,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未协商快充协议"
-          }
-        }
-      }
-    },
-    "No PD negotiation data available." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂无 PD 协商信息"
           }
         }
       }
@@ -1228,6 +1352,26 @@
         }
       }
     },
+    "Notifications" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        }
+      }
+    },
+    "Notify when a device is charged" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设备充满时通知我"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1244,6 +1388,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开启"
+          }
+        }
+      }
+    },
+    "On Battery" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On Battery"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用电池"
           }
         }
       }
@@ -1318,16 +1478,6 @@
         }
       }
     },
-    "Paste and auto-extract the MCP server URL from your clipboard" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从剪贴板粘贴并自动提取 MCP 服务器地址"
-          }
-        }
-      }
-    },
     "Paste CANDYSIGN MCP text or https://…/sse" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1338,12 +1488,32 @@
         }
       }
     },
+    "Paste and auto-extract the MCP server URL from your clipboard" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从剪贴板粘贴并自动提取 MCP 服务器地址"
+          }
+        }
+      }
+    },
     "Pasted MCP server URL." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已粘贴 MCP 地址。"
+          }
+        }
+      }
+    },
+    "Pauses while your Mac sleeps, resumes on wake" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac 睡眠时暂停，唤醒后自动继续"
           }
         }
       }
@@ -1378,9 +1548,7 @@
         }
       }
     },
-    "Performance" : {
-
-    },
+    "Performance" : {},
     "Petals — Gentle falling petals ambient animation." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1401,9 +1569,7 @@
         }
       }
     },
-    "Port" : {
-
-    },
+    "Port" : {},
     "Port is off." : {
       "localizations" : {
         "zh-Hans" : {
@@ -1444,6 +1610,32 @@
         }
       }
     },
+    "Power Gauge Style" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率仪表盘样式"
+          }
+        }
+      }
+    },
+    "Power In" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power In"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前供电"
+          }
+        }
+      }
+    },
     "Power allocation applied" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1454,12 +1646,44 @@
         }
       }
     },
-    "Power Gauge Style" : {
+    "Power data out of date" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power data out of date"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功率数据已过期"
+          }
+        }
+      }
+    },
+    "Power data unavailable on this Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power data unavailable on this Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 Mac 暂无功率数据"
+          }
+        }
+      }
+    },
+    "Press ⌘Q to quit completely" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "功率仪表盘样式"
+            "value" : "按 ⌘Q 完全退出"
           }
         }
       }
@@ -1534,6 +1758,22 @@
         }
       }
     },
+    "Read %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取于 %@"
+          }
+        }
+      }
+    },
     "Reconnects" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1554,12 +1794,8 @@
         }
       }
     },
-    "Refresh Charger" : {
-
-    },
-    "Refresh Charger Status" : {
-
-    },
+    "Refresh Charger" : {},
+    "Refresh Charger Status" : {},
     "Reload" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1670,15 +1906,9 @@
         }
       }
     },
-    "Set ${port} to ${turnOn}" : {
-
-    },
-    "Set Charging Mode" : {
-
-    },
-    "Set Small Appliance" : {
-
-    },
+    "Set ${port} to ${turnOn}" : {},
+    "Set Charging Mode" : {},
+    "Set Small Appliance" : {},
     "Set Up" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1739,18 +1969,10 @@
         }
       }
     },
-    "Simulate Controls Tab (Mode Bar Hidden)" : {
-
-    },
-    "Sleep" : {
-
-    },
-    "Small Appliance" : {
-
-    },
-    "Smart" : {
-
-    },
+    "Simulate Controls Tab (Mode Bar Hidden)" : {},
+    "Sleep" : {},
+    "Small Appliance" : {},
+    "Smart" : {},
     "Specifications" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1771,9 +1993,7 @@
         }
       }
     },
-    "Split Floating Dock · iOS 26 Phone Style" : {
-
-    },
+    "Split Floating Dock · iOS 26 Phone Style" : {},
     "Standard" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1800,6 +2020,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "状态温度"
+          }
+        }
+      }
+    },
+    "Still running in the Dock" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍在程序坞中运行"
+          }
+        }
+      }
+    },
+    "Still running in the menu bar" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍在菜单栏中运行"
           }
         }
       }
@@ -1834,8 +2074,16 @@
         }
       }
     },
-    "SugarWatt" : {
-
+    "SugarWatt" : {},
+    "SugarWatt keeps recording" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SugarWatt 仍在后台记录"
+          }
+        }
+      }
     },
     "Supported" : {
       "localizations" : {
@@ -1867,9 +2115,7 @@
         }
       }
     },
-    "Switch the charging strategy on your charger." : {
-
-    },
+    "Switch the charging strategy on your charger." : {},
     "Switch to %@?" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1950,9 +2196,39 @@
         }
       }
     },
-    "Time" : {
-
+    "This Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本机功率"
+          }
+        }
+      }
     },
+    "This Mac Power" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac Power"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本机实时功率"
+          }
+        }
+      }
+    },
+    "Time" : {},
     "Today" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1963,12 +2239,8 @@
         }
       }
     },
-    "Toggle Charger Port" : {
-
-    },
-    "Toggle Port" : {
-
-    },
+    "Toggle Charger Port" : {},
+    "Toggle Port" : {},
     "Try Sample Data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1978,9 +2250,6 @@
           }
         }
       }
-    },
-    "Turn a SugarWatt charger port on or off." : {
-
     },
     "Turn Off" : {
       "localizations" : {
@@ -1992,6 +2261,8 @@
         }
       }
     },
+    "Turn On" : {},
+    "Turn a SugarWatt charger port on or off." : {},
     "Turn off %@?" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2002,8 +2273,36 @@
         }
       }
     },
-    "Turn On" : {
-
+    "Turn off this port? Anything plugged into it loses power immediately." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要关闭这个端口吗？插在上面的设备会立即断电。"
+          }
+        }
+      }
+    },
+    "USB PD Negotiation" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB PD 协商"
+          }
+        }
+      }
+    },
+    "USB-A" : {},
+    "Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非官方应用，与制糖工厂（CANDYSIGN）无隶属关系。端口与模式控制会作用于真实硬件，风险由你自行承担。连接即表示你同意[使用条款](https://sugarwatt.levicraft.app/terms/)与[隐私政策](https://sugarwatt.levicraft.app/privacy/)。"
+          }
+        }
+      }
     },
     "Up to date" : {
       "localizations" : {
@@ -2025,19 +2324,6 @@
         }
       }
     },
-    "USB PD Negotiation" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "USB PD 协商"
-          }
-        }
-      }
-    },
-    "USB-A" : {
-
-    },
     "Used on the Overview and in desktop widgets." : {
       "localizations" : {
         "zh-Hans" : {
@@ -2047,9 +2333,6 @@
           }
         }
       }
-    },
-    "v%@" : {
-
     },
     "Version & Release Notes" : {
       "localizations" : {
@@ -2091,12 +2374,8 @@
         }
       }
     },
-    "W" : {
-
-    },
-    "Watts" : {
-
-    },
+    "W" : {},
+    "Watts" : {},
     "What's New" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2137,66 +2416,23 @@
         }
       }
     },
-    "SugarWatt keeps recording" : {
+    "e.g. Desk Charger" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SugarWatt 仍在后台记录"
+            "value" : "例如：书桌小电拼"
           }
         }
       }
     },
-    "Still running in the menu bar" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仍在菜单栏中运行"
-          }
-        }
-      }
-    },
-    "Still running in the Dock" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仍在程序坞中运行"
-          }
-        }
-      }
-    },
-    "Pauses while your Mac sleeps, resumes on wake" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac 睡眠时暂停，唤醒后自动继续"
-          }
-        }
-      }
-    },
-    "Press ⌘Q to quit completely" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按 ⌘Q 完全退出"
-          }
-        }
-      }
-    },
-    "Got it" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "知道了"
-          }
-        }
-      }
-    }
+    "macOS Desktop Widgets · Shared KangChargeWidgetUI" : {},
+    "v%@" : {},
+    "·" : {},
+    "—" : {},
+    "→" : {},
+    "⌘," : {},
+    "⌘R" : {}
   },
   "version" : "1.0"
 }
