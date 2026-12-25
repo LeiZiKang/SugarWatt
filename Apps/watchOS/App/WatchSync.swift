@@ -36,8 +36,8 @@ final class WatchSync: NSObject, WCSessionDelegate, @unchecked Sendable {
         let url = (context["serverURL"] as? String).flatMap(AppConfig.validatedServerURL)
         let nickname = context["nickname"] as? String
         let iCloudSync = context["iCloudSync"] as? Bool
-        let strategy = (context["lastStrategy"] as? Int).flatMap(ChargingStrategy.init(rawValue:))
-        let strategyAt = context["lastStrategyAt"] as? Double
+        let strategy = (context["lastStrategy"] as? NSNumber).flatMap { ChargingStrategy(rawValue: $0.intValue) }
+        let strategyAt = (context["lastStrategyAt"] as? NSNumber)?.doubleValue
         let model = self.model // capture the main-actor model, not the delegate
         Task { @MainActor in
             await model.applyConfiguration(

@@ -2294,12 +2294,12 @@
       }
     },
     "USB-A" : {},
-    "Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://sugarwatt.levicraft.app/terms/) and [Privacy Policy](https://sugarwatt.levicraft.app/privacy/)." : {
+    "Unofficial app, not affiliated with CANDYSIGN. Port and mode controls act on real hardware; use them at your own risk. By connecting, you agree to the [Terms of Use](https://leizikang.github.io/SugarWatt/terms/) and [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/)." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非官方应用，与制糖工厂（CANDYSIGN）无隶属关系。端口与模式控制会作用于真实硬件，风险由你自行承担。连接即表示你同意[使用条款](https://sugarwatt.levicraft.app/terms/)与[隐私政策](https://sugarwatt.levicraft.app/privacy/)。"
+            "value" : "非官方应用，与制糖工厂（CANDYSIGN）无隶属关系。端口与模式控制会作用于真实硬件，风险由你自行承担。连接即表示你同意[使用条款](https://leizikang.github.io/SugarWatt/zh/terms/)与[隐私政策](https://leizikang.github.io/SugarWatt/zh/privacy/)。"
           }
         }
       }

@@ -50,6 +50,8 @@ final class ChargerStore: ObservableObject {
     // Written once on the main actor; read only in deinit, when no other references remain.
     nonisolated(unsafe) private var ledgerObserver: NSObjectProtocol?
     nonisolated(unsafe) private var strategyObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var activeObserver: NSObjectProtocol?
+    nonisolated(unsafe) private var wakeObserver: NSObjectProtocol?
 
     static var isRunningInPreview: Bool {
         ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
@@ -114,6 +116,32 @@ final class ChargerStore: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self, !self.isDemo else { return }
                 self.lastStrategy = AppConfig.lastStrategy
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+        self.lastStrategy = AppConfig.lastStrategy
+        EnergyLedger.shared.pullFromCloud()
+
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isDemo else { return }
+                EnergyLedger.shared.pullFromCloud()
+                self.lastStrategy = AppConfig.lastStrategy
+            }
+        }
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !self.isDemo else { return }
+                EnergyLedger.shared.pullFromCloud()
+                self.lastStrategy = AppConfig.lastStrategy
             }
         }
     }
@@ -121,6 +149,8 @@ final class ChargerStore: ObservableObject {
     deinit {
         if let ledgerObserver { NotificationCenter.default.removeObserver(ledgerObserver) }
         if let strategyObserver { NotificationCenter.default.removeObserver(strategyObserver) }
+        if let activeObserver { NotificationCenter.default.removeObserver(activeObserver) }
+        if let wakeObserver { NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver) }
     }
 
     // MARK: Derived
@@ -196,6 +226,8 @@ final class ChargerStore: ObservableObject {
             return
         }
         guard let api else { return }
+        EnergyLedger.shared.pullFromCloud()
+        lastStrategy = AppConfig.lastStrategy
         if let facts = try? await api.machineFacts() {
             self.facts = facts
             SnapshotStore.saveFacts(facts)
@@ -224,6 +256,8 @@ final class ChargerStore: ObservableObject {
 
     func refreshSlow() async {
         guard let api else { return }
+        EnergyLedger.shared.pullFromCloud()
+        lastStrategy = AppConfig.lastStrategy
         async let temperatureTask = api.temperatureMode()
         async let displayTask = api.displayConfig()
         async let infoTask = api.deviceInfo()
@@ -396,6 +430,7 @@ final class ChargerStore: ObservableObject {
         AppConfig.setServerURL(url)
         AppConfig.customDeviceName = nickname.trimmingCharacters(in: .whitespacesAndNewlines)
         SnapshotStore.saveFacts(facts)
+        EnergyLedger.shared.pullFromCloud()
         self.facts = facts
         snapshot = nil
         details = []

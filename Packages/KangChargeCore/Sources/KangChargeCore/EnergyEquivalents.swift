@@ -61,7 +61,7 @@ public enum EnergyEquivalentsCatalog {
     /// Primary read-only static JSON feed hosted in the public community repository.
     public static let remoteURL = URL(string: "https://raw.githubusercontent.com/LeiZiKang/sugarwatt-equivalents/main/equivalents.json")!
     /// Secondary static mirror used automatically when the primary endpoint is unreachable.
-    public static let fallbackRemoteURL = URL(string: "https://sugarwatt.levicraft.app/api/equivalents.json")!
+    public static let fallbackRemoteURL = URL(string: "https://leizikang.github.io/SugarWatt/api/equivalents.json")!
     /// Ordered remote endpoints tried sequentially before falling back to cached or bundled rules.
     public static let remoteURLs: [URL] = [remoteURL, fallbackRemoteURL]
     private static let cacheKey = "sugarwatt.equivalents.cache.v1"

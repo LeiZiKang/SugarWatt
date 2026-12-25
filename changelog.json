@@ -1,5 +1,37 @@
 [
   {
+    "id": "macos-2.2.2",
+    "version": "2.2.2",
+    "date": "2026-12-25",
+    "platforms": ["macOS"],
+    "titleEn": "Reliable Mode Sync & GitHub Pages",
+    "titleZh": "跨端充电模式同步修复与开源官网迁移",
+    "highlightsEn": [
+      "Fixed bidirectional iCloud charging mode sync across Mac, iPhone, and Apple Watch on launch, wake, and foregrounding.",
+      "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+    ],
+    "highlightsZh": [
+      "修复 Mac、iPhone 与 Apple Watch 之间通过 iCloud 同步充电模式不一致的问题，支持启动、唤醒与切回前台双向对齐。",
+      "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+    ]
+  },
+  {
+    "id": "ios-1.3.2",
+    "version": "1.3.2",
+    "date": "2026-12-25",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Reliable Mode Sync & GitHub Pages",
+    "titleZh": "跨端充电模式同步修复与开源官网迁移",
+    "highlightsEn": [
+      "Fixed bidirectional iCloud charging mode sync across iPhone, Apple Watch, and Mac, and isolated Demo Mode from overwriting real synced state.",
+      "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+    ],
+    "highlightsZh": [
+      "修复 iPhone、Apple Watch 与 Mac 间通过 iCloud 同步充电模式不一致的问题，并隔离演示模式避免覆盖真实同步状态。",
+      "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+    ]
+  },
+  {
     "id": "macos-2.2.1",
     "version": "2.2.1",
     "date": "2026-12-17",

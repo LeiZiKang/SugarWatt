@@ -48,9 +48,9 @@ final class WatchSync: NSObject, WCSessionDelegate, @unchecked Sendable {
 
     private func receive(_ context: [String: Any]) {
         guard !ChargerSource.isDemo,
-              let raw = context["lastStrategy"] as? Int,
+              let raw = (context["lastStrategy"] as? NSNumber)?.intValue,
               let strategy = ChargingStrategy(rawValue: raw),
-              let time = context["lastStrategyAt"] as? Double else { return }
+              let time = (context["lastStrategyAt"] as? NSNumber)?.doubleValue else { return }
         // Relay a newer mode chosen on Apple Watch to iCloud KVS too, so Mac stays in sync
         // even when the watch only had a Bluetooth link through the iPhone.
         AppConfig.adoptStrategyIfNewer(strategy, at: time, pushToCloud: true)

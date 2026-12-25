@@ -102,7 +102,7 @@ public struct UpdateBanner: View {
         }
         ToastPill(message: "Port C1 turned off", isError: false)
         ToastPill(message: "Charger unreachable", isError: true)
-        UpdateBanner(version: "2.2.0", url: URL(string: "https://sugarwatt.levicraft.app")!)
+        UpdateBanner(version: "2.2.2", url: URL(string: "https://leizikang.github.io/SugarWatt/")!)
             .frame(width: 420)
     }
     .padding(24)

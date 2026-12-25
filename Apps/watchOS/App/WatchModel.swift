@@ -65,6 +65,9 @@ final class WatchModel: ObservableObject {
                 WidgetCenter.shared.reloadAllTimelines()
             }
         }
+        if !ChargerSource.isDemo, let synced = AppConfig.lastStrategy {
+            self.currentStrategy = synced
+        }
     }
 
     deinit {
@@ -147,7 +150,7 @@ final class WatchModel: ObservableObject {
             if let strategy, let strategyAt {
                 AppConfig.adoptStrategyIfNewer(strategy, at: strategyAt)
             }
-            if iCloudSync == true {
+            if iCloudSync == true || AppConfig.iCloudEnergySyncEnabled {
                 EnergyLedger.shared.pullFromCloud()
             }
             if let synced = AppConfig.lastStrategy {
