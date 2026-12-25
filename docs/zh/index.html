@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SugarWatt — 制糖工厂小电拼桌面充电站全平台原生伴侣</title>
+  <meta name="description" content="SugarWatt 是专为制糖工厂小电拼系列智能桌面充电器打造的全平台免费开源原生应用，覆盖 Mac、iPhone、Apple Watch 与桌面小组件。支持本机实时功率、Bento 自由画板、锁屏实时活动与跨端 iCloud 同步，零后端、零隐私收集。">
+  <meta name="keywords" content="SugarWatt, 制糖工厂, 小电拼, AI小电拼, 小电拼Mirror, 小电拼Ultra, 小电拼桌面客户端, 充电器功率监控, 菜单栏功率计, 用电热力图">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/zh/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://leizikang.github.io/SugarWatt/">
+  <link rel="alternate" type="text/markdown" title="AI 知识摘要" href="https://leizikang.github.io/SugarWatt/llms.txt">
+  <link rel="alternate" type="text/markdown" title="AI 完整技术参考" href="https://leizikang.github.io/SugarWatt/llms-full.txt">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SugarWatt">
+  <meta property="og:title" content="SugarWatt — 制糖工厂小电拼全平台原生伴侣">
+  <meta property="og:description" content="覆盖电脑、手机、手表与桌面小组件。一键粘贴直连，实时功率仪表盘、本机实时功率、手机横屏常亮副屏与每日用电热力图。完全免费开源。">
+  <meta property="og:url" content="https://leizikang.github.io/SugarWatt/zh/">
+  <meta property="og:image" content="https://leizikang.github.io/SugarWatt/assets/macos-light.png">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') {
+        location.replace('../' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="../assets/icon.png" alt="SugarWatt 图标">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#standby">横屏副屏</a>
+        <a href="#faq">常见问题</a>
+        <a href="./guide/">配对指南</a>
+        <a href="./privacy/">隐私政策</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">开源仓库</a>
+        <div class="lang-switch" aria-label="语言切换">
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link" href="../" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Mac · iPhone · Apple Watch · MIT 免费开源</span>
+        </div>
+        <h1>把桌面上每一瓦电力，<br>雕琢成温润克制的原生仪表。</h1>
+        <p class="lead">
+          专为制糖工厂小电拼系列智能充电器打造的苹果全生态原生控制中心。<br>
+          统一 Swift 单仓代码库，通过官方接口一键粘贴直连——零自建后端、零隐私收集、零冗余打扰。
+        </p>
+        <div class="store-row">
+          <a class="store-badge" href="https://apps.apple.com/app/sugarwatt/id6838418277" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-cn" alt="在 App Store 下载" height="48"></a>
+          <span class="store-note">Mac、iPhone 与 Apple Watch 统一免费下载（暂未开放中国大陆区）</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./guide/">30 秒配对指南</a>
+          <a class="btn btn-secondary" href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>查看统一开源仓库</a>
+        </div>
+
+        <div class="hero-shot">
+          <img class="shot-light" src="../assets/macos-light.png" alt="SugarWatt 电脑版浅暖陶瓷界面：实时总功率圆环、呼吸感功率压力灯条与设备电量绿环">
+          <img class="shot-dark" src="../assets/macos-dark.png" alt="SugarWatt 电脑版深色界面">
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">为桌面日常质感而生，而非堆砌冰冷参数。</h2>
+        <p class="section-sub">
+          取自小电拼硬件机身的浅暖陶瓷白与深邃曜石黑双色系，配合车载式功率仪表盘、本机实时功率监测与诚实的单口供电开关，统一贯穿电脑、手机与手表三端。
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>本机实时功率与悬浮胶囊</h3>
+            <p>Mac 版无需连接桌面充电器即可在总览与菜单栏查看本机整机功耗与当前供电，还可在设置中开启桌面悬浮功率胶囊。</p>
+          </div>
+          <div class="card">
+            <h3>Bento 自由卡片与车载式仪表</h3>
+            <p>Mac 与 iPhone 共用同一套 Bento 组件画板，支持组件商店自由添加、拖拽排序与 1×1 / 2×1 缩放，并可选速度表 / 转速表功率仪表盘。</p>
+          </div>
+          <div class="card">
+            <h3>锁屏实时活动、Siri 与充满提醒</h3>
+            <p>iPhone 支持锁屏与灵动岛实时功率活动、Siri 语音免手切换充电模式（支持自定义中文名称），以及端口充满自动滴流通知。</p>
+          </div>
+          <div class="card">
+            <h3>每日用电热力图与四维统计</h3>
+            <p>方块日历热力图直观记录全年充电足迹，搭配各端口耗电占比环形图、24 小时与星期用电节律折线图，以及趣味生活电量换算。</p>
+          </div>
+          <div class="card">
+            <h3>整段分享文字一键智能识别</h3>
+            <p>无需手动删减链接——在制糖工厂小程序点击复制整段文字后，回到应用轻点「粘贴」，即可自动过滤说明文档并提取专属服务地址与设备昵称。</p>
+          </div>
+          <div class="card">
+            <h3>系统钥匙串与 iCloud 跨端同步</h3>
+            <p>三端统一将 MCP 地址安全存入系统钥匙串，开启 iCloud 同步后通过端到端加密的 iCloud 钥匙串与键值存储自动同步连接地址、每日电量与上次充电模式。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="standby">
+      <div class="container">
+        <h2 class="section-title">把手机横放桌边，即刻化身常亮功率副屏。</h2>
+        <p class="section-sub">
+          磁吸支架横放手机即自动进入全屏常亮仪表盘，支持纯黑护眼与暖陶瓷白一键切换；右侧视图可在「五口实时矩阵、用电日历热力图、自定义组件网格」间随心切换。
+        </p>
+        <div class="grid-2">
+          <div class="media-card">
+            <img src="../assets/ios-landscape-ports.png" alt="手机横屏常亮副屏：五口实时功率与快充状态矩阵">
+            <div class="media-caption">
+              <h3>五口实时功率与快充状态矩阵</h3>
+              <p>超大等宽瓦数、总负载仪表盘、设备电量绿环与呼吸感压力灯条一目了然。</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <img src="../assets/ios-landscape-heatmap.png" alt="手机横屏常亮副屏：每日用电日历热力图">
+            <div class="media-caption">
+              <h3>日历热力图与趣味电量换算</h3>
+              <p>让连续充电打卡方格与「相当于充了多少次手机、跑多少公里电车」常驻你的桌搭角落。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">桌面、掌心与腕间，三端体验浑然一体。</h2>
+        <p class="section-sub">
+          洞悉每天哪个时段充电最密集、哪个接口出力最多，抬手转动表冠即可查看实时总功率与单口状态。
+        </p>
+        <div class="media-card" style="margin-bottom: 24px;">
+          <img src="../assets/macos-energy.png" alt="电脑版每日用电深度分析页">
+          <div class="media-caption">
+            <h3>每日用电深度分析页</h3>
+            <p>日历热力图、趣味电量等价换算、端口耗电占比环形图，以及按 24 小时与按星期自由切换的用电节律曲线。</p>
+          </div>
+        </div>
+
+        <div class="phone-row">
+          <div class="phone-frame">
+            <img src="../assets/ios-portrait.png" alt="手机竖屏暖陶瓷主界面">
+            <p>手机竖屏 · Liquid Glass 与 Bento 看板</p>
+          </div>
+          <div class="phone-frame">
+            <img src="../assets/ios-widgets.png" alt="手机小组件自由拖拽编辑模式">
+            <p>小组件画板 · 长按摇晃自由拖拽混排</p>
+          </div>
+          <div class="phone-frame">
+            <img class="watch-img" src="../assets/watch-overview.png" alt="手表端原生表冠三页监控">
+            <p>手表应用 · 数码表冠翻页与表盘组件</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">常见问题</h2>
+        <p class="section-sub">关于支持型号、配对方法与开源安全保障。</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>支持制糖工厂哪些充电器型号？需要刷机或改硬件吗？</summary>
+            <p>完全不需要任何刷机或硬件改装。只要你的制糖工厂充电器已连接无线网络，并在官方小程序或客户端中支持开启智能服务接口（包括小电拼核心系列、小电拼镜面屏版、小电拼旗舰版等联网机型），即可直接粘贴使用。手头暂时没有设备时，Mac 版也可以直接查看本机实时功率或点击「体验演示数据」。</p>
+          </details>
+          <details class="faq-item">
+            <summary>在官方小程序复制出来的是一整段长文字，怎么填进应用？</summary>
+            <p>原封不动直接点击应用内的<strong>「粘贴」</strong>按钮即可！内置的智能识别器会自动跳过里面的说明文档链接，精准提取你的专属连接地址与充电器名字，无需手动删改任何字符。</p>
+          </details>
+          <details class="faq-item">
+            <summary>把包含访问凭证的连接地址填进第三方软件安全吗？</summary>
+            <p>全套核心库与三端源代码均统一托管在开源仓库，可以逐行核查，不包含任何开发者自建服务器、广告或统计代码。你的连接地址统一保存在系统钥匙串（Keychain）中，开启 iCloud 同步时仅通过 Apple 端到端加密的 iCloud 钥匙串在你的个人设备间同步。所有控制请求都由你的设备直接发往制糖工厂官方服务，详见<a href="./privacy/">隐私政策</a>。</p>
+          </details>
+          <details class="faq-item">
+            <summary>本应用与制糖工厂官方是什么关系？</summary>
+            <p>SugarWatt 是独立开发者基于制糖工厂公开的官方协议独立设计并免费开源的第三方生态伴侣应用，与制糖工厂无隶属、赞助或官方背书关系。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>SugarWatt</strong> · 独立免费开源作品 · 问题反馈：<a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">GitHub Issues</a><br>
+        与制糖工厂无隶属或官方背书关系，文中提及的产品名称与商标归各自权利人所有。
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="./guide/">配对指南</a>
+        <a href="./privacy/">隐私政策</a>
+        <a href="./terms/">使用条款</a>
+        <a href="../llms.txt">智能体索引</a>
+        <a href="../" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

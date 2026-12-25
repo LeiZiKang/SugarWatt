@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 — SugarWatt</title>
+  <meta name="description" content="SugarWatt 隐私政策：不收集个人信息、无第三方 SDK，并列出应用发出的全部网络请求。">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/zh/privacy/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/privacy/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/privacy/">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') {
+        location.replace('../../privacy/' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../../assets/icon.png" alt="SugarWatt 图标">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">首页</a>
+        <a href="../guide/">配对指南</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">开源仓库</a>
+        <div class="lang-switch" aria-label="语言切换">
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link" href="../../privacy/" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>隐私政策</h1>
+    <p><strong>生效日期：</strong>2026 年 12 月 25 日</p>
+    <p>SugarWatt 是由独立开发者 Levi Lei（以下简称「我们」）开发的免费开源应用。我们的原则很简单：<strong>不收集、不追踪、不出售、不存储你的任何个人信息。</strong>我们没有为本应用架设任何服务器，也没有接入任何第三方 SDK。本页列出了应用会向哪些地方发送数据，你可以对照<a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">公开源代码</a>逐条核实。</p>
+
+    <h2>1. 你的充电器（制糖工厂 CANDYSIGN）</h2>
+    <p>SugarWatt 由你的 Mac、iPhone 或 Apple Watch 直接连接你粘贴的个人 MCP 地址（<code>https://mcp.thecandysign.com/…/sse</code>），用于读取功率数据和发送你选择的控制指令。这些请求发往制糖工厂的服务器而非我们，适用制糖工厂自己的用户协议和隐私政策。SugarWatt 与制糖工厂没有任何隶属关系。</p>
+
+    <h2>2. 连接地址存放在哪里</h2>
+    <p>MCP 地址中包含你的个人访问令牌，因此安全保存在你设备的系统钥匙串（Keychain）中：</p>
+    <ul>
+      <li><strong>Mac、iPhone 与 Apple Watch：</strong>统一保存在系统钥匙串（仅与 SugarWatt 自己的小组件共享）；旧版 Mac 安装会自动将地址从沙盒 App Group 迁移入钥匙串。</li>
+      <li><strong>可选 iCloud 钥匙串同步：</strong>在 SugarWatt 设置中开启 iCloud 同步时，你的 MCP 地址会通过 Apple 端到端加密的 iCloud 钥匙串在你的个人 Mac、iPhone 与 Apple Watch 间同步，新设备无需重复配置；关闭 iCloud 同步后仅保留在本机。</li>
+      <li><strong>iPhone → Apple Watch：</strong>iPhone 也会通过 Apple 的 WatchConnectivity 把连接地址、充电器昵称和「示例数据」开关同步到配对的 Apple Watch，让手表即开即用。</li>
+    </ul>
+    <p>我们不会收到这个地址。</p>
+
+    <h2>3. 每日用电记录、上次选择的模式与 iCloud 同步</h2>
+    <p>每日充电量、各端口占比、小时与星期分布记录在你的设备上。登录 iCloud 时，这些记录以及你上次在 SugarWatt 中选择的充电模式会<strong>默认</strong>通过你私人的 Apple iCloud 键值存储同步，使 Mac、iPhone 与 Apple Watch 显示相同的数据和模式。你可以随时在 SugarWatt 设置中关闭。数据保存在你的 Apple 账户中，我们无法访问。</p>
+
+    <h2>4. 从 GitHub 读取的只读文件</h2>
+    <p>SugarWatt 会下载少量公开托管在 GitHub 的只读文件。这些请求<strong>不</strong>包含设备序列号、连接令牌、用电数值或任何用户标识；与所有网络请求一样，GitHub 服务器会收到你的 IP 地址和标准 HTTP 请求头。</p>
+    <ul>
+      <li><strong>趣味电量换算表</strong>（例如每度电可以冲几杯咖啡）：优先从 GitHub（<code>raw.githubusercontent.com</code>）获取，无法连接时改从我们的 GitHub Pages 站点（<code>leizikang.github.io</code>）获取静态备份。</li>
+      <li><strong>更新日志：</strong>来源同上。</li>
+      <li><strong>检查更新（仅限从 GitHub 直接下载的 Mac 版）：</strong>每天最多一次向 GitHub Releases 接口（<code>api.github.com</code>）查询是否有新版本，可在设置中关闭。Mac App Store 版本不会这样做。</li>
+    </ul>
+    <p>以上请求由 GitHub 按其自身的隐私政策处理，其服务器可能位于中国境外。我们没有对这些文件做任何访问统计。</p>
+
+    <h2>5. 无统计、无广告、无追踪</h2>
+    <p>SugarWatt 不包含任何第三方 SDK、统计分析组件、崩溃监控或广告框架，也不会跨应用或网站追踪你。官网只在浏览器中保存一个值（<code>sugarwatt_lang</code>）用于记住你选择的语言，不设置任何追踪 Cookie。</p>
+
+    <h2>6. 如何删除你的数据</h2>
+    <ul>
+      <li><strong>连接地址与缓存的读数：</strong>设置 → 断开连接。</li>
+      <li><strong>用电记录：</strong>设置 → 清除用电记录。如需同时清除 iCloud 中的副本，请先关闭 iCloud 同步。</li>
+      <li><strong>全部数据：</strong>删除应用即可。</li>
+    </ul>
+
+    <h2>7. 你的权利</h2>
+    <p>由于我们不收集个人信息，我们这一侧没有可供查阅、更正、导出或删除的个人数据。上述网络请求仅用于提供你正在使用的功能。我们不出售或共享任何个人信息。本应用不面向儿童。</p>
+
+    <h2>8. 政策更新</h2>
+    <p>如果应用将来需要向新的地方发送数据，我们会在该版本发布前更新本页面并修改上方日期。</p>
+
+    <h2>9. 联系方式</h2>
+    <p>如有疑问，请在 <a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">github.com/LeiZiKang/SugarWatt/issues</a> 提交 Issue。另请参阅<a href="../terms/">使用条款</a>。</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>SugarWatt · 独立免费开源应用，与制糖工厂无隶属关系。</div>
+      <div><a href="../">首页</a> · <a href="../guide/">配对指南</a> · <a href="../terms/">使用条款</a> · <a href="../../privacy/" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">English</a></div>
+    </div>
+  </footer>
+</body>
+</html>

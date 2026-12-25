@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用条款 — SugarWatt</title>
+  <meta name="description" content="SugarWatt 使用条款：独立非官方应用、硬件与用电安全、不提供担保及责任限制。">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/zh/terms/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/terms/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/terms/">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') {
+        location.replace('../../terms/' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../../assets/icon.png" alt="SugarWatt 图标">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">首页</a>
+        <a href="../guide/">配对指南</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">开源仓库</a>
+        <div class="lang-switch" aria-label="语言切换">
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link" href="../../terms/" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>使用条款与硬件安全声明</h1>
+    <p><strong>生效日期：</strong>2026 年 12 月 25 日</p>
+    <p>本条款适用于 SugarWatt 的 Mac、iPhone、Apple Watch 应用及其小组件和本网站。使用 SugarWatt 即表示你同意本条款。若你通过 App Store 或 Mac App Store 下载，Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">标准最终用户许可协议</a>同样适用。源代码另按 <a href="https://github.com/LeiZiKang/SugarWatt/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可证</a>开放。</p>
+
+    <h2>1. 独立的非官方应用</h2>
+    <p>SugarWatt 是由 Levi Lei 开发的独立、非官方开源应用，<strong>与制糖工厂（CANDYSIGN）没有任何隶属、背书或赞助关系</strong>。应用和本网站中提到的制糖工厂、CANDYSIGN、CoCan 及其他产品名称均为其各自权利人的商标，仅用于说明兼容性。提及具体产品（如手机、汽车）的电量换算仅为示意性估算，不代表这些品牌的说法。</p>
+
+    <h2>2. 硬件与用电安全</h2>
+    <p>SugarWatt 是第三方充电器的远程监控与控制面板。它使用充电器自带的 MCP 接口，不修改固件，也不会绕过充电器内置的保护机制。</p>
+    <ul>
+      <li>关闭端口、切换充电模式、调整功率分配或温控策略都会作用于真实的充电器，<strong>相关风险由你自行承担</strong>。关闭端口会立即切断该端口所连设备的供电，可能中断正在运行或保存数据的设备。</li>
+      <li>请始终遵守充电器厂商的安全说明，并依靠充电器自身的硬件保护。</li>
+      <li><strong>请勿使用 SugarWatt 为医疗、生命维持、安全关键设备或任何断电可能造成伤害的设备供电或进行控制。</strong></li>
+      <li>功率、温度、用电量等读数来自充电器，可能存在延迟或误差，请勿作为计费或安全判断的依据。</li>
+    </ul>
+
+    <h2>3. 第三方服务</h2>
+    <p>SugarWatt 依赖制糖工厂的 MCP 服务，该服务不受我们控制。制糖工厂可能随时变更、限制或停止该服务，届时部分或全部功能可能无法使用。你对该服务的使用受制糖工厂自身条款约束。</p>
+
+    <h2>4. 不提供担保</h2>
+    <p>SugarWatt 免费提供，<strong>按「现状」和「现有」提供，不附带任何明示或默示的担保</strong>，包括但不限于适用于特定用途、准确性及不侵权的担保。</p>
+
+    <h2>5. 责任限制</h2>
+    <p>在法律允许的最大范围内，开发者不对因使用 SugarWatt 而产生的任何间接、附带、特殊或后果性损失承担责任，包括设备损坏、电池损耗、过热，以及因断电导致的工作或数据丢失。</p>
+
+    <h2>6. 法定权利</h2>
+    <p>本条款不限制你依照所在地法律作为消费者享有的、不可放弃的法定权利。</p>
+
+    <h2>7. 隐私</h2>
+    <p>SugarWatt 如何处理数据，请参阅<a href="../privacy/">隐私政策</a>。</p>
+
+    <h2>8. 条款更新</h2>
+    <p>应用功能变化时我们可能更新本条款，最新版本以页首日期为准。更新后继续使用 SugarWatt 即视为接受新条款。</p>
+
+    <h2>9. 联系方式</h2>
+    <p>请在 <a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">github.com/LeiZiKang/SugarWatt/issues</a> 提交 Issue。</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>SugarWatt · 独立免费开源应用，与制糖工厂无隶属关系。</div>
+      <div><a href="../">首页</a> · <a href="../guide/">配对指南</a> · <a href="../privacy/">隐私政策</a> · <a href="../../terms/" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">English</a></div>
+    </div>
+  </footer>
+</body>
+</html>

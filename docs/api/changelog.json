@@ -1,0 +1,226 @@
+[
+  {
+    "id": "macos-2.2.2",
+    "version": "2.2.2",
+    "date": "2026-12-25",
+    "platforms": ["macOS"],
+    "titleEn": "Reliable Mode Sync & GitHub Pages",
+    "titleZh": "跨端充电模式同步修复与开源官网迁移",
+    "highlightsEn": [
+      "Fixed bidirectional iCloud charging mode sync across Mac, iPhone, and Apple Watch on launch, wake, and foregrounding.",
+      "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+    ],
+    "highlightsZh": [
+      "修复 Mac、iPhone 与 Apple Watch 之间通过 iCloud 同步充电模式不一致的问题，支持启动、唤醒与切回前台双向对齐。",
+      "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+    ]
+  },
+  {
+    "id": "ios-1.3.2",
+    "version": "1.3.2",
+    "date": "2026-12-25",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Reliable Mode Sync & GitHub Pages",
+    "titleZh": "跨端充电模式同步修复与开源官网迁移",
+    "highlightsEn": [
+      "Fixed bidirectional iCloud charging mode sync across iPhone, Apple Watch, and Mac, and isolated Demo Mode from overwriting real synced state.",
+      "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+    ],
+    "highlightsZh": [
+      "修复 iPhone、Apple Watch 与 Mac 间通过 iCloud 同步充电模式不一致的问题，并隔离演示模式避免覆盖真实同步状态。",
+      "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+    ]
+  },
+  {
+    "id": "macos-2.2.1",
+    "version": "2.2.1",
+    "date": "2026-12-17",
+    "platforms": ["macOS"],
+    "titleEn": "This Mac Power",
+    "titleZh": "本机实时功率",
+    "highlightsEn": [
+      "See Mac usage and incoming power on supported Macs, even before connecting a desk charger.",
+      "Check battery flow in Overview or the menu bar. Choose Mac Power Capsule or Desk Charger Wattage in Settings."
+    ],
+    "highlightsZh": [
+      "在支持的 Mac 上，无需连接桌面充电器即可查看本机使用功率与当前供电。",
+      "在总览或菜单栏查看电池充放电情况。可在设置中切换本机功率胶囊与桌面充电器功率。"
+    ]
+  },
+  {
+    "id": "macos-2.2.0",
+    "version": "2.2.0",
+    "date": "2026-11-29",
+    "platforms": ["macOS"],
+    "titleEn": "Bento Overview, Car-Style Power Gauge & Widget Store",
+    "titleZh": "Bento 自由卡片总览、车载式功率仪表盘与组件商店",
+    "highlightsEn": [
+      "New adaptive Bento Overview: free-composition widget cards that reflow from 3 to 2 to 1 columns as the window narrows.",
+      "New car-style power gauge (Speedometer or Tachometer, choose in Settings) on Overview and desktop widgets, so load no longer looks like a battery level.",
+      "Added a Widget Store to add, remove, reorder and resize (1×1 / 2×1) Overview cards, with your layout saved automatically.",
+      "Split floating dock: charging mode capsule on the left, Refresh, Widget Store and Settings on the right.",
+      "Desktop-density Live Power card with a live load chart (Y/X axes on wide cards, hover readout) and a Charging / Session / Today stat strip.",
+      "Under the hood: one shared widget board for Mac and iPhone, Swift 6 strict concurrency, and a single unified Xcode project.",
+      "Overview editing now has a Done button (Esc or clicking empty space also works), and each charging mode uses one name everywhere.",
+      "Optional floating power pill at the top of the screen (Settings → General): live watts and the current mode; click to open SugarWatt, drag to move.",
+      "SugarWatt for Mac and its widgets now follow your system language: the Chinese interface no longer falls back to English.",
+      "New: optional notification when a device finishes charging (Settings → General). Siri and Shortcuts now ask before turning a port off, and Settings links to the Privacy Policy and Terms of Use.",
+      "The charging mode now syncs between your Mac and iPhone via iCloud, with a tip explaining it is the last mode you set. VoiceOver can read the gauges, charts and brightness slider.",
+      "Closing the window keeps SugarWatt recording in the background (it no longer slows down when hidden). The first time, a note shows where it lives, that recording pauses while your Mac sleeps, and that ⌘Q quits."
+    ],
+    "highlightsZh": [
+      "全新自适应 Bento 总览：自由组合的组件卡片，窗口变窄时自动从 3 列重排为 2 列、1 列。",
+      "全新车载式功率仪表盘（速度表 / 转速表可在设置中切换），用于总览页和桌面小组件，负载不再被误看成电量。",
+      "新增组件商店：可添加、移除、拖动排序并切换 1×1 / 2×1 尺寸，布局自动保存。",
+      "分体悬浮 Dock：左侧充电模式胶囊，右侧刷新、组件商店与设置。",
+      "桌面级实时功率卡片：实时负载曲线（宽卡片显示坐标轴，悬停读数）以及「充电中 / 本次 / 今日」数据条。",
+      "底层升级：Mac 与 iPhone 共用同一套组件看板，全面启用 Swift 6 严格并发，并合并为单一 Xcode 工程。",
+      "总览编辑模式新增「完成」按钮（也可按 Esc 或点击空白处退出），各充电模式在所有位置统一名称。",
+      "新增可选的屏幕悬浮胶囊（设置 → 通用）：显示实时功率与当前模式，点击打开 SugarWatt，拖动可移动位置。",
+      "Mac 版及其小组件现在跟随系统语言，中文界面不会再显示成英文。",
+      "新增：设备充满时可选通知（设置 → 通用）。Siri 与快捷指令关闭端口前会先确认；设置中新增隐私政策与使用条款链接。",
+      "充电模式通过 iCloud 在 Mac 与 iPhone 间同步，并提示这是你上次设置的模式；VoiceOver 可以朗读仪表盘、图表和亮度滑条。",
+      "关闭窗口后 SugarWatt 会在后台继续记录（隐藏时不再被系统降速）；第一次关闭时会提示它在哪里、Mac 睡眠时暂停记录，以及按 ⌘Q 退出。"
+    ]
+  },
+  {
+    "id": "ios-1.3.1",
+    "version": "1.3.1",
+    "date": "2026-12-01",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Charge-Complete Alerts & Clearer Widgets",
+    "titleZh": "充满提醒与更清晰的小组件",
+    "highlightsEn": [
+      "New: optional notification when a device finishes charging, for example when your iPhone is full (Settings → Notifications).",
+      "Widgets and the Live Activity now always show how old the reading is (\"Just now\", \"3 min ago\").",
+      "Siri and Shortcuts now ask before turning a port off.",
+      "Settings links to the Privacy Policy and Terms of Use.",
+      "New Siri & Shortcuts tips in Settings, including how to call SugarWatt by a name of your own.",
+      "The charging mode now syncs between your iPhone and Mac via iCloud, and a small tip explains it is the last mode you set (the charger can't report it).",
+      "Rotating your iPhone no longer resets the open tab, sheets or edit mode, and VoiceOver can read the gauges, charts and brightness slider."
+    ],
+    "highlightsZh": [
+      "新增：设备充满时可选通知，例如 iPhone 充满时（设置 → 通知）。",
+      "小组件与实时活动始终显示数据时间（「刚刚」「3 分钟前」）。",
+      "Siri 与快捷指令关闭端口前会先确认。",
+      "设置中新增隐私政策与使用条款链接。",
+      "设置中新增「Siri 与快捷指令」说明，教你用自己起的名字呼叫 SugarWatt。",
+      "充电模式通过 iCloud 在 iPhone 与 Mac 间同步，并新增小提示：这里显示的是你上次设置的模式（充电器无法回报当前模式）。",
+      "旋转 iPhone 不再重置当前标签页、弹窗和编辑状态；VoiceOver 可以朗读仪表盘、图表和亮度滑条。"
+    ]
+  },
+  {
+    "id": "ios-1.3.0",
+    "version": "1.3.0",
+    "date": "2026-11-29",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Liquid Glass Tabs, Fitness-Style Editing & Power Gauge",
+    "titleZh": "Liquid Glass 标签栏、健身式编辑与功率仪表盘",
+    "highlightsEn": [
+      "Redesigned home with Liquid Glass tabs: Overview, Energy and Controls. Your ports now live right on Overview.",
+      "Edit Overview like the Fitness app: tap +, cards gently jiggle, drag to reorder, tap − to remove, and add new cards from the gallery.",
+      "New car-style power gauge (Speedometer or Tachometer, choose in Settings) on Overview, the StandBy desk and Home Screen widgets.",
+      "New Controls tab: switch charging mode and thermal policy in one tap, and set the charger's screen brightness, idle screen and hourly chime. Hardware details now live in Settings.",
+      "Under the hood: Swift 6 strict concurrency and one widget catalog shared with SugarWatt for Mac. Your layout, widgets and Siri shortcuts carry over.",
+      "Controls now shows all five charging modes at once, and both thermal policies explain what they do.",
+      "Fixes: tap anywhere on a gallery card to add it, fun equivalents no longer get cut off, and going offline shows one notice instead of repeating, with Retry for screen settings.",
+      "Tap the power gauge for a full-screen live chart with time and watt axes; drag along the curve to read any moment.",
+      "New charging Live Activity on the Lock Screen (three styles: Ports, Gauge or LED Meter, chosen in Settings) and in the Dynamic Island (capacity ring when compact), a big-number StandBy widget, and a StandBy Mode entrance when you turn your iPhone sideways."
+    ],
+    "highlightsZh": [
+      "全新 Liquid Glass 标签栏首页：总览、用电、控制三页，端口列表直接放在总览里。",
+      "像健身 App 一样编辑总览：点 + 进入编辑，卡片轻轻抖动，拖动排序、点 − 移除，并可从卡片画廊添加新卡片。",
+      "全新车载式功率仪表盘（速度表 / 转速表可在设置中切换），用于总览、横屏桌面模式和主屏小组件。",
+      "新增「控制」页：一键切换充电模式与温控策略，还能调节充电器屏幕亮度、待机屏保与整点报时；硬件信息移至设置。",
+      "底层升级：全面启用 Swift 6 严格并发，并与 Mac 版共用同一份组件目录；原有布局、小组件与 Siri 快捷指令全部保留。",
+      "「控制」页一次显示全部 5 种充电模式，两种温控策略都附上说明。",
+      "修复：点击卡片画廊里卡片的任意位置即可添加；趣味换算不再被截断；充电器离线只提示一次，屏幕设置加载失败可重试。",
+      "点击功率仪表盘即可进入全屏实时曲线，带时间轴与功率轴，沿曲线拖动可查看任意时刻。",
+      "新增充电实时活动：锁定屏幕有端口、仪表盘、LED 灯条三种样式（在设置中切换），灵动岛收起时显示容量圆环；另有待机大数字小组件，以及横放 iPhone 时的「待机模式」入场动画。"
+    ]
+  },
+  {
+    "id": "macos-2.1.0",
+    "version": "2.1.0",
+    "build": "7",
+    "date": "2026-11-29",
+    "platforms": ["macOS"],
+    "titleEn": "Tactile Controls, All-5 Dock, Matrix Widget & Live Heatmap",
+    "titleZh": "触控式设备面板、5 模式 Dock、工业矩阵小组件与热力图悬浮",
+    "highlightsEn": [
+      "Redesigned bottom Floating Control Dock with all 5 charging modes (including Small Appliance & C1 Only), clear active pill highlight, distinct thermal chip, and instant floating hover tips.",
+      "Upgraded Large & Medium Desktop Widgets with active charging mode badge, device-aware icons, USB-PD battery progress rings, session Wh, and 6-segment industrial LED pressure meters.",
+      "Upgraded Daily Energy Heatmap with bold cell highlight ring and instant floating tooltip pill next to the cursor.",
+      "Expanded Energy Equivalents to 22 fun real-world items (including Tesla Model 3, Vision Pro, Starlink) with a Shuffle button and GitHub-first + mirror fallback.",
+      "Added in-app What's New changelog powered by a unified remote changelog.json."
+    ],
+    "highlightsZh": [
+      "全新底部快捷控制 Dock：完整展示全部 5 种充电模式（含小家电与独享 C1）、明确高亮当前模式、独立温控芯片，并支持零延迟悬浮说明气泡。",
+      "升级中/大号桌面小组件：新增当前充电模式徽章、识别设备图标 + USB-PD 电量进度环、本次已充 Wh 读数，以及 6 格工业风 LED 点阵压力条。",
+      "升级每日用电热力图：鼠标悬浮立刻高亮格子边框并在光标旁浮出日期与精确 Wh 气泡。",
+      "趣味道具换算扩充至 22 项（含特斯拉 Model 3 满充、Vision Pro、星链等），支持一键「换一组」及 GitHub 优先 + 镜像容灾。",
+      "新增应用内「更新日志」，由统一的远程 changelog.json 驱动。"
+    ]
+  },
+  {
+    "id": "ios-1.2.0",
+    "version": "1.2.0",
+    "build": "6",
+    "date": "2026-11-29",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "Siri Voice Modes, Watch Crown Cards & Widget Mode Badges",
+    "titleZh": "Siri 语音切模式、表冠翻页卡片与小组件模式徽章",
+    "highlightsEn": [
+      "Added native Siri voice shortcuts to switch charging modes hands-free (e.g. \"Switch SugarWatt to Small Appliance mode\").",
+      "Added Apple Watch Digital Crown vertical paging mode cards from the Overview power ring pill.",
+      "Added active charging mode badges to Medium & Large Home Screen widgets.",
+      "Redesigned iOS navigation bar with frosted + & ••• controls, Widget Store gallery, SpringBoard jiggle edit mode, and safe detail-only port switching.",
+      "Expanded Energy Equivalents to 22 fun items with Shuffle button and added unified in-app What's New changelog."
+    ],
+    "highlightsZh": [
+      "新增原生 Siri 语音快捷指令：可直接说「把 SugarWatt 切换为小家电模式」，后台通过 MCP 自动切换并语音播报结果。",
+      "Apple Watch 新增表冠切模式：首页圆环下方点击模式胶囊，即可用数码表冠上下翻页切换 5 种充电模式。",
+      "中/大号桌面小组件新增当前充电模式徽章。",
+      "重构 iOS 首页磨砂导航栏、小组件商店画廊、SpringBoard 抖动编辑动效与安全防误触端口开关。",
+      "趣味道具换算扩充至 22 项并支持「换一组」，新增应用内统一更新日志。"
+    ]
+  },
+  {
+    "id": "macos-2.0.0",
+    "version": "2.0.0",
+    "build": "1",
+    "date": "2026-11-27",
+    "platforms": ["macOS"],
+    "titleEn": "SugarWatt for Mac Initial Release",
+    "titleZh": "SugarWatt for Mac 首个正式版",
+    "highlightsEn": [
+      "Real-time CANDYSIGN CoCan MCP telemetry with live load sparkline and 5-port LED pressure meters.",
+      "Daily Energy GitHub-style contribution heatmap with private iCloud Key-Value Store sync.",
+      "Menu bar popover, interactive Desktop Widgets, and offline Sample Data mode."
+    ],
+    "highlightsZh": [
+      "基于官方 MCP 协议的实时功率监控、负载曲线与 5 口工业风 LED 压力条。",
+      "GitHub 风格每日用电热力图，支持私有 iCloud 跨设备自动合并同步。",
+      "原生菜单栏面板、可交互桌面小组件与免硬件示例体验模式。"
+    ]
+  },
+  {
+    "id": "ios-1.1.0",
+    "version": "1.1.0",
+    "build": "1",
+    "date": "2026-11-27",
+    "platforms": ["iOS", "watchOS"],
+    "titleEn": "SugarWatt for iOS & Apple Watch Initial Release",
+    "titleZh": "SugarWatt iOS 与 Apple Watch 首个正式版",
+    "highlightsEn": [
+      "Modular iPhone dashboard with live per-port wattage, PD protocol telemetry, and StandBy landscape desk mode.",
+      "Apple Watch companion app with sculpted power ring, 5-port cards, and daily energy strip.",
+      "Home Screen & Watch complications with iCloud daily energy sync."
+    ],
+    "highlightsZh": [
+      "模块化 iPhone 看板，支持单口实时功率、PD 协议详情与横屏桌搭 StandBy 模式。",
+      "Apple Watch 独立伴侣应用：标志性环形功率表、5 口状态卡片与每日用电柱状图。",
+      "支持桌面 / 表盘小组件与 iCloud 每日用电同步。"
+    ]
+  }
+]

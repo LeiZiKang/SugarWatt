@@ -2,6 +2,8 @@
 
 # ⚡ SugarWatt
 
+English | [简体中文](README.zh-CN.md) · [Website](https://leizikang.github.io/SugarWatt/) · [Changelog](CHANGELOG.md)
+
 **An Apple-native macOS, iOS & watchOS companion suite for CANDYSIGN (制糖工厂) CoCan smart desk chargers.**
 
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014+%20%7C%20iOS%2017+%20%7C%20watchOS%2010+-111111?style=flat-square&logo=apple)](ARCHITECTURE.md)
@@ -78,8 +80,8 @@ flowchart TB
     IOS <--> SYNC
 ```
 
-- **Zero relay backend**: Paste your charger's MCP URL once; SugarWatt keeps it on your device (Keychain on iPhone and Apple Watch, the sandboxed App Group container on Mac) and polls your device directly over HTTP+SSE.
-- **Instant offline Demo Mode**: No physical charger on hand? Toggle **Demo Mode** to explore realistic live multi-port wattage, charts, and widgets completely offline.
+- **Zero relay backend**: Paste your charger's MCP URL once; SugarWatt keeps it in Apple's system Keychain on Mac, iPhone, and Apple Watch (with optional end-to-end encrypted iCloud Keychain sync) and polls your device directly over HTTP+SSE.
+- **This Mac Power & instant offline Demo Mode**: Track live Mac system draw and incoming adapter wattage right in Overview or the menu bar capsule — even before connecting a desk charger — or toggle **Demo Mode** to explore realistic multi-port wattage, charts, and widgets completely offline.
 - **One project, one local Swift Package**: [`Apps/macOS`](Apps/macOS), [`Apps/iOS`](Apps/iOS) and [`Apps/watchOS`](Apps/watchOS) are all targets of a single `SugarWatt.xcodeproj` (Xcode 16 synchronized folders: new files are picked up automatically) and depend on [`Packages/KangChargeCore`](Packages/KangChargeCore) via relative path. Edit shared code once and every platform updates.
 
 Read the full walkthrough in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
@@ -110,7 +112,7 @@ Schemes: `KangCharge` (macOS app + desktop widgets), `KangChargeiOS` (iOS app + 
 
 ## Privacy & Disclaimer
 
-- **No telemetry, no ads, no custom servers.** Your MCP URL contains your charger serial and access token and never leaves your devices except to talk directly to your charger. See the [Privacy Policy](https://sugarwatt.levicraft.app/en/privacy/) and [Terms of Use](https://sugarwatt.levicraft.app/en/terms/).
+- **No telemetry, no ads, no custom servers.** Your MCP URL contains your charger serial and access token and never leaves your devices except to talk directly to your charger. See the [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/) and [Terms of Use](https://leizikang.github.io/SugarWatt/terms/).
 - Daily energy history stays in your local App Group and optionally syncs only through your private Apple iCloud Key-Value Store.
 - SugarWatt is an independent open-source project and is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂).
 
