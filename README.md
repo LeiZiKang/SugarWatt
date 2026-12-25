@@ -4,7 +4,7 @@
 
 English | [简体中文](README.zh-CN.md) · [Website](https://leizikang.github.io/SugarWatt/) · [Changelog](CHANGELOG.md)
 
-**An Apple-native macOS, iOS & watchOS companion suite for CANDYSIGN (制糖工厂) CoCan smart desk chargers.**
+**An independent, unofficial, MIT open-source Apple-native companion compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface.**
 
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014+%20%7C%20iOS%2017+%20%7C%20watchOS%2010+-111111?style=flat-square&logo=apple)](ARCHITECTURE.md)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](Packages/KangChargeCore/Package.swift)
@@ -57,7 +57,7 @@ Click any directory below to jump straight into its source code and documentatio
 
 | Directory / Repo | Platform / Role | Highlights |
 | --- | --- | --- |
-| [**`Apps/macOS/`**](Apps/macOS) | macOS 14+ App & Desktop Widgets | Menu bar & Dock presence, live Swift Charts load curve, safe per-port switches, Shortcuts App Intents, Desktop WidgetKit suite |
+| [**`Apps/macOS/`**](Apps/macOS) | macOS 14+ App & Desktop Widgets | Menu bar & Dock presence, pure SwiftUI Canvas live load curve, safe per-port switches, Shortcuts App Intents, Desktop WidgetKit suite |
 | [**`Apps/iOS/`**](Apps/iOS) | iOS 17+ App & Widgets | Modular `1×1` / `2×1` Widget Board, StandBy-style Landscape Desk Dashboard, Home/Lock Screen widgets |
 | [**`Apps/watchOS/`**](Apps/watchOS) | watchOS 10+ App & Complications | 3-page Digital Crown Watch app and watch face complications |
 | [**`Apps/Shared/Mobile/`**](Apps/Shared/Mobile) | iOS + watchOS shared resources | String Catalog and privacy manifest |
@@ -112,9 +112,11 @@ Schemes: `KangCharge` (macOS app + desktop widgets), `KangChargeiOS` (iOS app + 
 
 ## Privacy & Disclaimer
 
-- **No telemetry, no ads, no custom servers.** Your MCP URL contains your charger serial and access token and never leaves your devices except to talk directly to your charger. See the [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/) and [Terms of Use](https://leizikang.github.io/SugarWatt/terms/).
-- Daily energy history stays in your local App Group and optionally syncs only through your private Apple iCloud Key-Value Store.
-- SugarWatt is an independent open-source project and is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂).
+- **Independent, unofficial, non-commercial MIT open-source software**: Written independently from scratch with zero ads, paywalls, or monetization. SugarWatt is **not** affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂). All third-party product names and trademarks belong to their respective owners and are used solely as nominative compatibility references.
+- **Public MCP only & zero reverse engineering**: Connects strictly to the user's own charger via the public, user-enabled MCP (`/sse`) URL pasted by the user. Performs zero reverse engineering, bypasses no security controls, flashes no firmware, and bundles zero proprietary vendor code, SDKs, or visual assets.
+- **No telemetry, no ads, no custom servers**: Your MCP URL stays in Apple's system Keychain (and optionally syncs end-to-end encrypted via your private Apple iCloud Keychain) and talks directly to your charger. Daily energy history stays in your local App Group and optionally syncs only through your private Apple iCloud Key-Value Store.
+- **Hardware safety & as-is warranty**: Port toggles and mode/thermal controls act on physical hardware at your own risk. Provided "as is" under the [MIT License](LICENSE), [Terms of Use](https://leizikang.github.io/SugarWatt/terms/), and [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/).
+- **Good-faith notice**: If a trademark owner or hardware provider believes any specific wording or compatibility reference could cause source confusion, please open an issue on [GitHub Issues](https://github.com/LeiZiKang/SugarWatt/issues) and we will review and adjust it in good faith.
 
 ## License
 

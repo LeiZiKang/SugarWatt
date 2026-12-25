@@ -6,7 +6,7 @@
 - **支持系统**：macOS 14.0+、iOS 17.0+（iPhone 竖屏 + 横屏 StandBy 桌面仪表盘 + 锁屏实时活动）、watchOS 10.0+（Apple Watch 独立应用 + 表盘复杂功能）、全平台 WidgetKit 小组件。
 - **代码架构**：单一开源 Monorepo（`SugarWatt.xcodeproj`），共享核心 Swift Package `Packages/KangChargeCore`（包含 `KangChargeCore`、`KangChargeUI`、`KangChargeWidgetUI`），统一覆盖 Mac、iPhone 与 Apple Watch 三端。
 - **授权与价格**：完全免费（App Store 统一免费下载 + MIT 协议 100% 开源）。
-- **独立性声明**：第三方独立开源作品，与制糖工厂（CANDYSIGN）无隶属、赞助或官方背书关系。
+- **独立性声明**：独立、非官方、非商业 MIT 开源作品，与制糖工厂（CANDYSIGN）无隶属、赞助或官方背书关系。仅通过用户自行提供的公开 MCP（`/sse`）接口通信，零逆向工程、零修改固件、零包含厂商专有代码或素材。如权利人对具体商标提及或兼容性表述有任何善意调整建议，请通过 GitHub Issues 联系。
 
 ## 2. 核心功能矩阵（Capabilities）
 1. **整段文案一键智能配对（One-Tap Smart MCP Paste）**：
