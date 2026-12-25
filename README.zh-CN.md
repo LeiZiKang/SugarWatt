@@ -4,11 +4,11 @@
 
 [English](README.md) | 简体中文 · [官网](https://leizikang.github.io/SugarWatt/zh/) · [更新日志](CHANGELOG.md)
 
-**独立、非官方、MIT 免费开源的 Apple 全平台原生工具（兼容支持公开 MCP 接口的制糖工厂 CoCan / 小电拼系列桌面充电器）。**
+**独立、非官方、MITNC-1.1 免费公开源码的 Apple 全平台原生工具（兼容支持公开 MCP 接口的制糖工厂 CoCan / 小电拼系列桌面充电器）。**
 
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014+%20%7C%20iOS%2017+%20%7C%20watchOS%2010+-111111?style=flat-square&logo=apple)](ARCHITECTURE.md)
 [![Swift](https://img.shields.io/badge/Swift-6%20%7C%205.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](Packages/KangChargeCore/Package.swift)
-[![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-MITNC--1.1-red?style=flat-square)](LICENSE)
 [![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Relay%20%C2%B7%20Local%20Only-2563EB?style=flat-square)](ARCHITECTURE.md)
 
 <a href="https://apps.apple.com/app/sugarwatt/id6838418277"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-cn" alt="在 App Store 下载" height="48" /></a>
@@ -21,7 +21,7 @@
 
 ---
 
-SugarWatt 是独立、MIT 协议开源的 SwiftUI 全平台套件，通过制糖工厂官方 `ionbridge-mcp` 接口与你的小电拼**直接通信**——零自建中继服务器、零账号体系、零固件改动、零第三方统计。
+SugarWatt 是独立、MITNC-1.1 协议的 SwiftUI 全平台套件，通过制糖工厂官方 `ionbridge-mcp` 接口与你的小电拼**直接通信**——零自建中继服务器、零账号体系、零固件改动、零第三方统计。
 
 <p align="center">
   <img src="docs/screenshots/macos-live-hero.png" alt="SugarWatt macOS 实时充电总览" width="90%" />
@@ -106,12 +106,12 @@ open SugarWatt.xcodeproj
 
 ## 隐私与免责声明
 
-- **独立、非官方、非商业开源项目**：由作者基于 MIT 协议独立原创编写，100% 免费、无广告、无内购、无商业变现，与制糖工厂（CANDYSIGN）无任何隶属、背书或赞助关系。文中提及的第三方产品名称与商标均归各自权利人所有，仅用于指示性、描述性的兼容性说明。
+- **独立、非官方、非商业开源项目**：由作者基于 MITNC-1.1 协议独立原创编写，100% 免费、无广告、无内购、无商业变现，与制糖工厂（CANDYSIGN）无任何隶属、背书或赞助关系。文中提及的第三方产品名称与商标均归各自权利人所有，仅用于指示性、描述性的兼容性说明。
 - **仅连公开接口、零逆向工程**：仅通过用户自行开启并手工粘贴的公开 MCP（`/sse`）地址直连你自己的设备；不包含任何逆向工程、不绕过任何鉴权或安全保护、不刷写固件，亦不包含任何厂商专有代码、SDK 或美术素材。
 - **无统计、无广告、无自建服务器**：你的 MCP 地址仅存于 Apple 系统 Keychain（并在开启 iCloud 同步时通过端到端加密的 iCloud 钥匙串同步至你自己的设备），除直连你的充电器外绝不上传；每日用电历史与上次选择的充电模式仅保存在本机及你私人的 Apple iCloud 键值存储中。
-- **硬件安全与按现状提供**：端口开关及充电/温控模式调节会作用于真实硬件，相关风险由用户自行承担。本软件按「现状」提供，详见 [MIT License](LICENSE)、[使用条款](https://leizikang.github.io/SugarWatt/zh/terms/) 与 [隐私政策](https://leizikang.github.io/SugarWatt/zh/privacy/)。
+- **硬件安全与按现状提供**：端口开关及充电/温控模式调节会作用于真实硬件，相关风险由用户自行承担。本软件按「现状」提供，详见 [MITNC-1.1 协议](LICENSE)、[使用条款](https://leizikang.github.io/SugarWatt/zh/terms/) 与 [隐私政策](https://leizikang.github.io/SugarWatt/zh/privacy/)。
 - **善意联系与配合调整**：如相关商标权利人或服务提供方认为任何具体措辞或兼容性表述可能造成来源混淆，请通过 [GitHub Issues](https://github.com/LeiZiKang/SugarWatt/issues) 联系，作者将本着善意原则及时核实并调整。
 
 ## 开源协议
 
-基于 [MIT License](LICENSE) 发布。
+基于 [MIT + No Capture (`MITNC-1.1`)](LICENSE) 协议发布。

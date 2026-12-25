@@ -4,11 +4,11 @@
 
 English | [简体中文](README.zh-CN.md) · [Website](https://leizikang.github.io/SugarWatt/) · [Changelog](CHANGELOG.md)
 
-**An independent, unofficial, MIT open-source Apple-native companion compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface.**
+**An independent, unofficial, MITNC-1.1 source-available Apple-native companion compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface.**
 
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%2014+%20%7C%20iOS%2017+%20%7C%20watchOS%2010+-111111?style=flat-square&logo=apple)](ARCHITECTURE.md)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](Packages/KangChargeCore/Package.swift)
-[![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-MITNC--1.1-red?style=flat-square)](LICENSE)
 [![Zero Backend](https://img.shields.io/badge/Backend-Zero%20Relay%20%C2%B7%20Local%20Only-2563EB?style=flat-square)](ARCHITECTURE.md)
 
 <a href="https://apps.apple.com/app/sugarwatt/id6838418277"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="48" /></a>
@@ -21,7 +21,7 @@ English | [简体中文](README.zh-CN.md) · [Website](https://leizikang.github.
 
 ---
 
-SugarWatt is an independent, MIT open-source SwiftUI suite that talks **directly** to your CANDYSIGN smart desk charger over its official `ionbridge-mcp` endpoint — no custom relay server, no user accounts, no firmware flashing, and no third-party analytics.
+SugarWatt is an independent, MITNC-1.1 source-available SwiftUI suite that talks **directly** to your CANDYSIGN smart desk charger over its official `ionbridge-mcp` endpoint — no custom relay server, no user accounts, no firmware flashing, and no third-party analytics.
 
 <p align="center">
   <img src="docs/screenshots/macos-live-hero.png" alt="SugarWatt for macOS — Live Charging Overview" width="90%" />
@@ -112,12 +112,12 @@ Schemes: `KangCharge` (macOS app + desktop widgets), `KangChargeiOS` (iOS app + 
 
 ## Privacy & Disclaimer
 
-- **Independent, unofficial, non-commercial MIT open-source software**: Written independently from scratch with zero ads, paywalls, or monetization. SugarWatt is **not** affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂). All third-party product names and trademarks belong to their respective owners and are used solely as nominative compatibility references.
+- **Independent, unofficial, non-commercial MITNC-1.1 source-available software**: Written independently from scratch with zero ads, paywalls, or monetization. SugarWatt is **not** affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂). All third-party product names and trademarks belong to their respective owners and are used solely as nominative compatibility references.
 - **Public MCP only & zero reverse engineering**: Connects strictly to the user's own charger via the public, user-enabled MCP (`/sse`) URL pasted by the user. Performs zero reverse engineering, bypasses no security controls, flashes no firmware, and bundles zero proprietary vendor code, SDKs, or visual assets.
 - **No telemetry, no ads, no custom servers**: Your MCP URL stays in Apple's system Keychain (and optionally syncs end-to-end encrypted via your private Apple iCloud Keychain) and talks directly to your charger. Daily energy history stays in your local App Group and optionally syncs only through your private Apple iCloud Key-Value Store.
-- **Hardware safety & as-is warranty**: Port toggles and mode/thermal controls act on physical hardware at your own risk. Provided "as is" under the [MIT License](LICENSE), [Terms of Use](https://leizikang.github.io/SugarWatt/terms/), and [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/).
+- **Hardware safety & as-is warranty**: Port toggles and mode/thermal controls act on physical hardware at your own risk. Provided "as is" under the [MITNC-1.1 License](LICENSE), [Terms of Use](https://leizikang.github.io/SugarWatt/terms/), and [Privacy Policy](https://leizikang.github.io/SugarWatt/privacy/).
 - **Good-faith notice**: If a trademark owner or hardware provider believes any specific wording or compatibility reference could cause source confusion, please open an issue on [GitHub Issues](https://github.com/LeiZiKang/SugarWatt/issues) and we will review and adjust it in good faith.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Licensed under [MIT + No Capture (`MITNC-1.1`)](LICENSE).

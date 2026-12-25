@@ -16,4 +16,4 @@ Shared local Swift Package powering **SugarWatt** ([macOS](../../Apps/macOS) and
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.1](LICENSE)

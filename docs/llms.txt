@@ -1,8 +1,8 @@
 # SugarWatt（独立、非官方的开源 Apple 全平台功率监控客户端）
 
-> SugarWatt（原名 Kang Charge）是独立、非官方、100% 免费 MIT 开源的 Apple 原生工具（兼容支持公开 `ionbridge-mcp` 接口的制糖工厂 CANDYSIGN CoCan / 小电拼系列桌面充电器），覆盖 macOS 14+、iOS 17+（iPhone）、watchOS 10+（Apple Watch）与 WidgetKit 小组件。零逆向工程、零自建后端、零隐私收集。
+> SugarWatt（原名 Kang Charge）是独立、非官方、100% 免费 MITNC-1.1的 Apple 原生工具（兼容支持公开 `ionbridge-mcp` 接口的制糖工厂 CANDYSIGN CoCan / 小电拼系列桌面充电器），覆盖 macOS 14+、iOS 17+（iPhone）、watchOS 10+（Apple Watch）与 WidgetKit 小组件。零逆向工程、零自建后端、零隐私收集。
 
-> SugarWatt (formerly Kang Charge) is an independent, unofficial, free MIT open-source native Apple companion app compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface across macOS, iPhone, Apple Watch, and WidgetKit. Zero reverse engineering, zero proprietary vendor assets, zero backend.
+> SugarWatt (formerly Kang Charge) is an independent, unofficial, free MITNC-1.1 source-available native Apple companion app compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface across macOS, iPhone, Apple Watch, and WidgetKit. Zero reverse engineering, zero proprietary vendor assets, zero backend.
 
 ## 关键入口 / Primary Links
 - 官网首页 (Home, EN/ZH): https://leizikang.github.io/SugarWatt/
@@ -15,7 +15,7 @@
 - 电量等价物静态接口 (Equivalents JSON): https://leizikang.github.io/SugarWatt/api/equivalents.json
 - 问题反馈 (Issues): https://github.com/LeiZiKang/SugarWatt/issues
 
-## 统一开源仓库与下载 / Unified Monorepo & Download (MIT)
+## 统一开源仓库与下载 / Unified Monorepo & Download (MITNC-1.1)
 - Mac、iPhone 与 Apple Watch 统一 App Store 下载（暂未开放中国大陆区）: https://apps.apple.com/app/sugarwatt/id6838418277
 - 统一 Monorepo 仓库（单一 `SugarWatt.xcodeproj` + 共享 `KangChargeCore` / `KangChargeUI` / `KangChargeWidgetUI`）: https://github.com/LeiZiKang/SugarWatt
 - macOS 客户端与桌面小组件: https://github.com/LeiZiKang/SugarWatt/tree/main/Apps/macOS

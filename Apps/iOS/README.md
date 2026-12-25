@@ -10,7 +10,7 @@
 
 ---
 
-Free on the App Store and 100% open source under the MIT License. Powered by the local shared [`KangChargeCore`](../../Packages/KangChargeCore) Swift Package (`KangChargeCore` + `KangChargeUI` + `KangChargeWidgetUI`).
+Free on the App Store and source-available under the MITNC-1.1 License. Powered by the local shared [`KangChargeCore`](../../Packages/KangChargeCore) Swift Package (`KangChargeCore` + `KangChargeUI` + `KangChargeWidgetUI`).
 
 ## Visual Tour
 
@@ -64,7 +64,7 @@ Use the `KangChargeiOS` scheme (it embeds the iOS widget and the Watch app) or `
 
 ## License
 
-[MIT](../../LICENSE)
+[MITNC-1.1](../../LICENSE)
 
 ## Disclaimer
 

@@ -4,7 +4,7 @@
 
 **为制糖工厂（CANDYSIGN）小电拼 CoCan 打造的克制 Apple 极简风 macOS 控制中心与桌面小组件。**
 
-SugarWatt 是独立的 MIT 开源第三方应用，直接连接制糖工厂官方 MCP 接口，无自建后端、无需刷机、零第三方统计。
+SugarWatt 是独立的 MITNC-1.1第三方应用，直接连接制糖工厂官方 MCP 接口，无自建后端、无需刷机、零第三方统计。
 
 > **本应用属于 [SugarWatt Monorepo](../../README.md)。** 另见 [iOS & watchOS 版](../iOS/README.md)、共享核心包 [`KangChargeCore`](../../Packages/KangChargeCore/README.md) 与 [架构说明](../../ARCHITECTURE.md)。
 
@@ -43,4 +43,4 @@ open SugarWatt.xcodeproj
 
 ## 开源协议
 
-[MIT](../../LICENSE)
+[MITNC-1.1](../../LICENSE)

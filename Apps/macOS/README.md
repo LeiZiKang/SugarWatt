@@ -4,7 +4,7 @@
 
 **A restrained, Apple-native macOS control center and desktop widget suite for CANDYSIGN (制糖工厂) CoCan / 小电拼 smart chargers.**
 
-SugarWatt is an independent, MIT open-source app. It talks directly to your charger over CANDYSIGN's official MCP endpoint — no custom backend, no firmware flashing, and no third-party analytics.
+SugarWatt is an independent, MITNC-1.1 source-available app. It talks directly to your charger over CANDYSIGN's official MCP endpoint — no custom backend, no firmware flashing, and no third-party analytics.
 
 > **Part of the [SugarWatt Monorepo](../../README.md).** See also [iOS & watchOS App](../iOS/README.md), [Shared SPM (`KangChargeCore`)](../../Packages/KangChargeCore/README.md), and [Architecture](../../ARCHITECTURE.md).
 
@@ -70,4 +70,4 @@ SugarWatt is not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖
 
 ## License
 
-[MIT](../../LICENSE)
+[MITNC-1.1](../../LICENSE)
