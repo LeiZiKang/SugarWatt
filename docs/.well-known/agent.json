@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "name": "SugarWatt",
+  "former_name": "Kang Charge",
+  "summary_zh": "专为制糖工厂（CANDYSIGN）AI 小电拼 / 小电拼 Mirror 系列智能桌面充电器打造的 macOS、iPhone 与 Apple Watch 免费开源原生功率监控与控制伴侣。",
+  "summary_en": "Free, MIT open-source Apple-native companion app (macOS, iPhone, Apple Watch, WidgetKit) for CANDYSIGN CoCan smart desk chargers via official MCP.",
+  "url": "https://leizikang.github.io/SugarWatt/",
+  "documentation": {
+    "llms_txt": "https://leizikang.github.io/SugarWatt/llms.txt",
+    "llms_full_txt": "https://leizikang.github.io/SugarWatt/llms-full.txt",
+    "setup_guide": "https://leizikang.github.io/SugarWatt/guide/",
+    "privacy_policy": "https://leizikang.github.io/SugarWatt/privacy/"
+  },
+  "public_endpoints": {
+    "energy_equivalents_catalog": {
+      "url": "https://leizikang.github.io/SugarWatt/api/equivalents.json",
+      "method": "GET",
+      "auth": "none",
+      "description": "Read-only JSON array of kWh-to-everyday-activity conversion rules."
+    },
+    "changelog": {
+      "url": "https://leizikang.github.io/SugarWatt/api/changelog.json",
+      "method": "GET",
+      "auth": "none",
+      "description": "Read-only JSON release changelog."
+    }
+  },
+  "supported_hardware": [
+    "CANDYSIGN 制糖工厂 AI 小电拼",
+    "CANDYSIGN 制糖工厂 小电拼 Mirror (CP-02S)",
+    "CANDYSIGN 制糖工厂 小电拼 Ultra"
+  ],
+  "platforms": ["macOS 14+", "iOS 17+", "watchOS 10+"],
+  "license": "MIT",
+  "repository": "https://github.com/LeiZiKang/SugarWatt",
+  "contact": "https://github.com/LeiZiKang/SugarWatt/issues"
+}

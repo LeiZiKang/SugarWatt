@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup Guide — SugarWatt</title>
+  <meta name="description" content="How to connect your CANDYSIGN CoCan smart charger to SugarWatt on macOS, iPhone, and Apple Watch in under 30 seconds.">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/guide/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/guide/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') return;
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (pref === 'zh' || (lang && lang.startsWith('zh'))) {
+        location.replace('../zh/guide/' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/icon.png" alt="SugarWatt icon">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch">
+          <a class="lang-link" href="../zh/guide/" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>30-Second Setup Guide</h1>
+    <p>Connecting SugarWatt takes under 30 seconds and requires no account, no third-party cloud, and no firmware changes.</p>
+
+    <h2>1. Copy your charger's MCP info</h2>
+    <p>Open the official CANDYSIGN app or mini-program, select your Wi-Fi connected CoCan charger, open its <strong>MCP / AI</strong> settings page, and tap <strong>Copy</strong>.</p>
+    <p>You do <strong>not</strong> need to manually trim the copied text — SugarWatt automatically ignores documentation links like <code>SKILL.md</code> and extracts your exact <code>https://mcp.thecandysign.com/…/sse</code> endpoint and charger nickname.</p>
+
+    <h2>2. Tap Paste in SugarWatt</h2>
+    <p>Open SugarWatt on macOS or iPhone and tap <strong>Paste</strong>. SugarWatt verifies hardware facts immediately, stores your MCP URL in Apple's system Keychain, and syncs across your Mac, iPhone, and Apple Watch when iCloud sync is enabled.</p>
+
+    <h2>3. Pro Tips</h2>
+    <ul>
+      <li><strong>This Mac Power</strong>: On supported Macs, view system draw and incoming adapter wattage in Overview or the menu bar capsule even before connecting a desk charger.</li>
+      <li><strong>macOS Presence</strong>: Open Settings (<code>⌘,</code>) to toggle <em>Keep in Dock</em>, <em>Show in Menu Bar</em>, and the optional <em>Floating Power Pill</em>.</li>
+      <li><strong>iPhone StandBy Desk Dashboard</strong>: Rotate your iPhone sideways to enter full-screen OLED dashboard mode and enable Keep Screen Awake in Settings.</li>
+      <li><strong>Bento Widget Board</strong>: Long-press any widget tile on Mac or iPhone (or tap <code>+</code> on iOS) to jiggle, reorder, resize between <code>1×1</code> and <code>2×1</code>, or add new tiles from the Widget Store.</li>
+      <li><strong>iCloud Sync</strong>: Keep iCloud sync enabled to merge Daily Energy history and keep your last charging mode and MCP URL in sync across Mac, iPhone, and Apple Watch.</li>
+    </ul>
+
+    <h2>Security Reminder &amp; Support</h2>
+    <p>Your MCP URL embeds your charger's serial number and access token — treat it like a password and never share it publicly. Need help? Open an issue at <a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">github.com/LeiZiKang/SugarWatt/issues</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>SugarWatt · Independent open-source companion. Not affiliated with CANDYSIGN.</div>
+      <div><a href="../">Home</a> · <a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms</a> · <a href="../zh/guide/">中文</a></div>
+    </div>
+  </footer>
+</body>
+</html>

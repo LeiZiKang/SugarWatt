@@ -1,0 +1,46 @@
+# SugarWatt — 完整产品与技术参考（Full Agent & LLM Reference）
+
+## 1. 产品定位（Overview）
+- **名称**：SugarWatt（原开源代号：Kang Charge）
+- **目标硬件**：制糖工厂（CANDYSIGN）旗下支持官方云端 MCP（`ionbridge-mcp`）接口的智能桌面充电站，包括 **AI 小电拼**、**小电拼 Mirror（型号 CP-02S）**、**小电拼 Ultra** 等多口氮化镓快充桌面充电器。
+- **支持系统**：macOS 14.0+、iOS 17.0+（iPhone 竖屏 + 横屏 StandBy 桌面仪表盘 + 锁屏实时活动）、watchOS 10.0+（Apple Watch 独立应用 + 表盘复杂功能）、全平台 WidgetKit 小组件。
+- **代码架构**：单一开源 Monorepo（`SugarWatt.xcodeproj`），共享核心 Swift Package `Packages/KangChargeCore`（包含 `KangChargeCore`、`KangChargeUI`、`KangChargeWidgetUI`），统一覆盖 Mac、iPhone 与 Apple Watch 三端。
+- **授权与价格**：完全免费（App Store 统一免费下载 + MIT 协议 100% 开源）。
+- **独立性声明**：第三方独立开源作品，与制糖工厂（CANDYSIGN）无隶属、赞助或官方背书关系。
+
+## 2. 核心功能矩阵（Capabilities）
+1. **整段文案一键智能配对（One-Tap Smart MCP Paste）**：
+   - 用户在制糖工厂官方微信小程序或 App 的「MCP / AI 技能」页面点击复制时，剪贴板内容通常包含自然语言说明、`SKILL.md` 文档链接及真实 `/sse` 地址。
+   - SugarWatt 内置 `AppConfig.extractMCPInput(from:)` 正则解析器，自动忽略 `.md` 文档链接，精准提取 `https://mcp.thecandysign.com/<sn>/<token>/sse` 地址与「设备名字」，零门槛完成连接。
+   - 未购机用户可直接开启内置 **示例数据模式（Sample Data Mode）**，或在 Mac 上无需连接充电器直接查看 **本机实时功率（This Mac Power）**。
+2. **实时硬件遥测与控制（Live Telemetry & Honest Port Control）**：
+   - 实时监测总输出功率（车载式速度表/转速表仪表盘）、余量瓦数、全部 5 个接口（USB-A + C1/C2/C3/C4）的电压（V）、电流（A）、功率（W）、快充协议（PD / PPS / Apple 2.4A 等）与芯片温度档位。
+   - **8 格呼吸感硬件 LED 功率压力计（`PowerPressureMeter`）**：展示单口当前功率占该口上限（如 60W / 140W）的实时负载压力，并在充电时呈现柔和呼吸律动。
+   - **USB-PD 真实设备电量绿环**：当受电设备（如 MacBook Pro）通过 USB-PD Battery Status 上报电池容量百分比时，在端口设备图标外圈渲染绿色进度环。
+   - **180 点硬件内存功率曲线 + E-Marker 线材遥测**：读取充电器内置采样历史与线材规格（最大电压/电流、EPR 能力、线材品牌名称）。
+   - **诚实单口电源开关与策略控制**：对供电中的端口提供真实断电开关（调用官方 `turn_off_port` / `turn_on_port` 并带防误触二次确认），支持一键切换充电模式（自由流 Smart / 睡眠充 Sleep / 小家电 USB-A / 无线损 Performance / 独享 C1）以及温控策略、屏幕亮度、整点报时与待机画面（流星、落花、康威生命游戏、时钟）。
+3. **每日用电量四维统计（Daily Energy Suite）**：
+   - **日历热力图（`CalendarHeatmapView`）**：类 GitHub Contribution Graph 方块热力图（含月份与星期坐标），记录每日累计 Wh / kWh 与连续充电天数。
+   - **端口用电占比环形图（`PortEnergyDonutChart`）**：直观对比 C1–C4 与 USB-A 谁是桌面主力供电口。
+   - **按时段 / 按星期节律折线图（`EnergyTimePatternChart`）**：自动总结一天中用电高峰时刻与每周用电高峰日。
+   - **趣味电量等价物热更新卡片（`EnergyEquivalentsCard`）**：将累计度数换算为手机满充次数、意式浓缩杯数、1L 烧水壶数、电动车续航公里数等。
+4. **平台专属交互亮点**：
+   - **macOS**：自适应 Bento 自由卡片总览与组件商店、支持本机实时功率（This Mac Power）与可选屏幕悬浮功率胶囊、菜单栏与程序坞自由组合、关窗后后台静默记账、设备充满可选通知。
+   - **iPhone 竖屏**：Liquid Glass 三标签页（总览 / 用电 / 控制）、健身式 Bento 编辑与组件画廊、锁屏实时活动（Live Activity）与灵动岛、Siri 语音切模式（含自定义中文唤醒名）、设备充满通知。
+   - **iPhone 横屏 StandBy 桌面仪表盘**：横放自动进入全屏常亮副屏（支持纯黑 OLED 与浅暖陶瓷白切换），右侧面板可在「五口实时矩阵 / 用电热力图 / 自定义网格」间切换。
+   - **Apple Watch**：数码表冠纵向翻页浏览「总功率圆环 / 五口 LED 状态与控制 / 近 7 日电量柱状图」与表冠切模式卡片，并提供 4 种表盘复杂功能。
+
+## 3. 隐私与安全架构（Security & Privacy）
+- **零自建后端**：所有充电器通信均由用户苹果设备直连 `https://mcp.thecandysign.com/.../sse`。
+- **统一系统钥匙串与可选端到端加密同步**：Mac、iPhone 与 Apple Watch 统一将 MCP 地址存入系统 `Keychain`（开启 iCloud 同步时通过端到端加密的 iCloud 钥匙串在本人设备间自动同步）。
+- **私人 iCloud 同步**：跨设备用电历史与上次选择的充电模式使用用户本人的 `NSUbiquitousKeyValueStore`（Apple iCloud KVS），采用单调最大值/时间戳无损合并避免重复累加或状态回退。
+- **只读静态配置**：`https://leizikang.github.io/SugarWatt/api/equivalents.json` 与 `changelog.json` 仅为托管于 GitHub Pages 的纯静态只读文件，客户端拉取时不携带任何用户参数或统计数据。
+
+## 4. 仓库与联系信息（Links）
+- 官网：https://leizikang.github.io/SugarWatt/
+- 中文首页：https://leizikang.github.io/SugarWatt/zh/
+- 配对指南：https://leizikang.github.io/SugarWatt/guide/
+- 隐私政策：https://leizikang.github.io/SugarWatt/privacy/
+- 使用条款：https://leizikang.github.io/SugarWatt/terms/
+- 统一开源仓库（MIT）：https://github.com/LeiZiKang/SugarWatt
+- 问题反馈：https://github.com/LeiZiKang/SugarWatt/issues

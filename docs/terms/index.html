@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use — SugarWatt</title>
+  <meta name="description" content="SugarWatt Terms of Use: independent unofficial app, hardware and power safety, no warranty, and limitation of liability.">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/terms/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/terms/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/terms/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') return;
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (pref === 'zh' || (lang && lang.startsWith('zh'))) {
+        location.replace('../zh/terms/' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/icon.png" alt="SugarWatt icon">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="../guide/">Setup Guide</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch">
+          <a class="lang-link" href="../zh/terms/" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Terms of Use</h1>
+    <p><strong>Effective Date:</strong> December 25, 2026</p>
+    <p>These terms apply to the SugarWatt apps for Mac, iPhone, and Apple Watch, their widgets, and this website. By using SugarWatt you agree to them. If you downloaded SugarWatt from the App Store or Mac App Store, Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard End User License Agreement</a> also applies. The source code is separately available under the <a href="https://github.com/LeiZiKang/SugarWatt/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
+
+    <h2>1. Independent, Unofficial App</h2>
+    <p>SugarWatt is an independent, unofficial open-source app by Levi Lei. It is <strong>not affiliated with, endorsed by, or sponsored by CANDYSIGN (制糖工厂)</strong>. CANDYSIGN, CoCan, and other product names mentioned in the app or on this website are trademarks of their respective owners and are used only to describe compatibility. Energy comparisons that name products (for example a phone or a car) are illustrative estimates, not claims by those brands.</p>
+
+    <h2>2. Hardware and Power Safety</h2>
+    <p>SugarWatt is a remote monitor and control panel for a third-party charger. It uses the charger's own MCP interface and does not change firmware or bypass the charger's built-in protections.</p>
+    <ul>
+      <li>Turning ports off, changing the charging mode, changing power allocation, or changing the thermal policy takes effect on the real charger. <strong>You make these changes at your own risk.</strong> Turning a port off immediately cuts power to whatever is plugged in, which can interrupt a device that is running or saving data.</li>
+      <li>Always follow the charger maker's safety instructions and rely on the charger's own hardware protections.</li>
+      <li><strong>Do not use SugarWatt to power or control medical, life-support, safety-critical, or other equipment where a power cut could cause harm.</strong></li>
+      <li>Readings (watts, temperatures, energy totals) come from the charger and may be delayed or inaccurate. Do not rely on them for billing or safety decisions.</li>
+    </ul>
+
+    <h2>3. Third-Party Service</h2>
+    <p>SugarWatt depends on CANDYSIGN's MCP service, which we do not control. CANDYSIGN may change, limit, or stop it at any time, and some or all features may stop working as a result. Your use of that service is governed by CANDYSIGN's own terms.</p>
+
+    <h2>4. No Warranty</h2>
+    <p>SugarWatt is provided free of charge, <strong>"as is" and "as available", without warranties of any kind</strong>, express or implied, including fitness for a particular purpose, accuracy, and non-infringement.</p>
+
+    <h2>5. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, the developer is not liable for any indirect, incidental, special, or consequential damages arising from your use of SugarWatt, including damage to devices, battery wear, overheating, lost work, or data loss caused by a power interruption.</p>
+
+    <h2>6. Your Statutory Rights</h2>
+    <p>Nothing in these terms limits rights you have as a consumer that cannot be waived under the law of the country where you live.</p>
+
+    <h2>7. Privacy</h2>
+    <p>How SugarWatt handles data is described in the <a href="../privacy/">Privacy Policy</a>.</p>
+
+    <h2>8. Changes</h2>
+    <p>We may update these terms when the app changes. The date at the top shows the latest version. Continuing to use SugarWatt after a change means you accept the updated terms.</p>
+
+    <h2>9. Contact</h2>
+    <p>Open an issue at <a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">github.com/LeiZiKang/SugarWatt/issues</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>SugarWatt · Independent MIT open-source app. Not affiliated with CANDYSIGN.</div>
+      <div><a href="../">Home</a> · <a href="../guide/">Setup Guide</a> · <a href="../privacy/">Privacy</a> · <a href="../zh/terms/">中文</a></div>
+    </div>
+  </footer>
+</body>
+</html>

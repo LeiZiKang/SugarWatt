@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SugarWatt</title>
+  <meta name="description" content="SugarWatt Privacy Policy: no personal data collection, no third-party SDKs, and a full list of every network request the app makes.">
+  <link rel="canonical" href="https://leizikang.github.io/SugarWatt/privacy/">
+  <link rel="alternate" hreflang="en" href="https://leizikang.github.io/SugarWatt/privacy/">
+  <link rel="alternate" hreflang="zh-CN" href="https://leizikang.github.io/SugarWatt/zh/privacy/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('sugarwatt_lang');
+      if (pref === 'en') return;
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (pref === 'zh' || (lang && lang.startsWith('zh'))) {
+        location.replace('../zh/privacy/' + location.search + location.hash);
+      }
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/icon.png" alt="SugarWatt icon">
+        <span>SugarWatt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="../guide/">Setup Guide</a>
+        <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch">
+          <a class="lang-link" href="../zh/privacy/" onclick="try{localStorage.setItem('sugarwatt_lang','zh')}catch(e){}">中文</a>
+          <a class="lang-link active" href="./" onclick="try{localStorage.setItem('sugarwatt_lang','en')}catch(e){}">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 25, 2026</p>
+    <p>SugarWatt is a free, open-source app made by an independent developer, Levi Lei ("we"). It is built on a simple principle: <strong>we do not collect, track, sell, or store any of your personal data.</strong> We run no backend for the app and include no third-party SDKs. This page lists every place the app sends data, so you can check it against the <a href="https://github.com/LeiZiKang/SugarWatt" target="_blank" rel="noopener">public source code</a>.</p>
+
+    <h2>1. Your Charger (CANDYSIGN)</h2>
+    <p>SugarWatt talks directly from your Mac, iPhone, or Apple Watch to the personal CANDYSIGN MCP server URL that you paste in (<code>https://mcp.thecandysign.com/…/sse</code>). This is how it reads power data and sends the controls you choose. These requests go to CANDYSIGN, not to us, and are covered by CANDYSIGN's own terms and privacy policy. SugarWatt is not affiliated with CANDYSIGN.</p>
+
+    <h2>2. Where Your Charger Address Is Stored</h2>
+    <p>Your MCP URL contains a personal access token, so it is stored securely in Apple's system Keychain on your devices:</p>
+    <ul>
+      <li><strong>Mac, iPhone, and Apple Watch:</strong> stored in the system Keychain (shared only with SugarWatt's own widgets). Legacy macOS installs automatically migrate the URL from App Group storage into Keychain.</li>
+      <li><strong>Optional iCloud Keychain sync:</strong> when iCloud sync is enabled in SugarWatt Settings, your MCP URL is synced across your personal Mac, iPhone, and Apple Watch via Apple's end-to-end encrypted iCloud Keychain so new devices connect automatically. Turning off iCloud sync keeps the URL local to that device only.</li>
+      <li><strong>iPhone → Apple Watch:</strong> the iPhone app also sends the URL, your charger nickname, and the Sample Data setting to your paired Apple Watch through Apple's WatchConnectivity, so the Watch app works without setup.</li>
+    </ul>
+    <p>We never receive this address.</p>
+
+    <h2>3. Daily Energy History, Last Mode, and iCloud Sync</h2>
+    <p>Daily charging totals, port shares, and hourly and weekday rhythms are recorded on your device. When you are signed in to iCloud, this history and the last charging mode you chose in SugarWatt are <strong>synced by default</strong> through your private Apple iCloud Key-Value Store, so your Mac, iPhone, and Apple Watch stay in step. You can turn this off at any time in SugarWatt Settings. The data lives in your Apple Account; we cannot access it.</p>
+
+    <h2>4. Read-Only Downloads from GitHub</h2>
+    <p>SugarWatt downloads a few public, read-only files hosted on GitHub. These requests contain <strong>no</strong> device serial number, no MCP token, no usage figures, and no user identifier. Like any web request, GitHub receives your IP address and standard HTTP headers.</p>
+    <ul>
+      <li><strong>Energy Equivalents table</strong> (fun comparisons such as coffee cups per kWh): fetched from GitHub (<code>raw.githubusercontent.com</code>), with our GitHub Pages site (<code>leizikang.github.io</code>) as a static fallback.</li>
+      <li><strong>What's New changelog:</strong> the same two GitHub sources.</li>
+      <li><strong>Update check (Mac, direct download from GitHub only):</strong> once a day at most, the app asks the GitHub Releases API (<code>api.github.com</code>) whether a newer version exists. You can turn this off in Settings. The Mac App Store version does not do this.</li>
+    </ul>
+    <p>GitHub handles these requests under its own privacy policy. We do not use analytics on these files.</p>
+
+    <h2>5. No Analytics, No Ads, No Tracking</h2>
+    <p>SugarWatt contains no analytics SDKs, no crash-reporting trackers, and no advertising frameworks, and it does not track you across apps or websites. Our website stores one value in your browser (<code>sugarwatt_lang</code>) only to remember your language choice; it sets no tracking cookies.</p>
+
+    <h2>6. Deleting Your Data</h2>
+    <ul>
+      <li><strong>Charger address and cached readings:</strong> Settings → Disconnect.</li>
+      <li><strong>Energy history:</strong> Settings → Clear Energy History. Turn off iCloud sync first if you also want the copy in your iCloud removed from other devices.</li>
+      <li><strong>Everything:</strong> delete the app.</li>
+    </ul>
+
+    <h2>7. Legal Basis and Your Rights</h2>
+    <p>Because we do not collect personal data, there is nothing for us to access, correct, export, or delete on our side. The network requests above happen only to deliver the features you use (GDPR Art. 6(1)(b) and (f)). We do not sell or share personal information (CCPA/CPRA). SugarWatt is not directed at children.</p>
+
+    <h2>8. Changes</h2>
+    <p>If the app starts sending data anywhere new, we will update this page before that version ships and change the date above.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions? Open an issue at <a href="https://github.com/LeiZiKang/SugarWatt/issues" target="_blank" rel="noopener">github.com/LeiZiKang/SugarWatt/issues</a>. See also our <a href="../terms/">Terms of Use</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>SugarWatt · Independent MIT open-source app. Not affiliated with CANDYSIGN.</div>
+      <div><a href="../">Home</a> · <a href="../guide/">Setup Guide</a> · <a href="../terms/">Terms</a> · <a href="../zh/privacy/">中文</a></div>
+    </div>
+  </footer>
+</body>
+</html>
