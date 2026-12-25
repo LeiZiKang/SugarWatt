@@ -287,7 +287,8 @@ public final class EnergyLedger: @unchecked Sendable {
 
     public func pullFromCloud() {
         guard AppConfig.iCloudEnergySyncEnabled else { return }
-        AppConfig.mergeStrategyFromCloud()
+        cloudStore?.synchronize()
+        AppConfig.syncStrategyWithCloud(pullFirst: false)
         lock.lock()
         let changed = mergeFromCloudLocked()
         lock.unlock()
@@ -300,6 +301,7 @@ public final class EnergyLedger: @unchecked Sendable {
         lock.lock()
         pushToCloudLocked()
         lock.unlock()
+        AppConfig.syncStrategyWithCloud(pullFirst: false)
     }
 
     public func dailyMap() -> [String: Double] {

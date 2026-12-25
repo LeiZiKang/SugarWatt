@@ -14,7 +14,6 @@ final class AppModel: ObservableObject {
             ChargerSource.isDemo = true
             let demo = KCDemo.snapshot()
             SnapshotStore.save(demo)
-            AppConfig.lastStrategy = .fast
         }
         #endif
         return ChargerSource.isConfigured
@@ -91,6 +90,10 @@ final class AppModel: ObservableObject {
                 WatchSync.shared.push()
             }
         }
+
+        if !ChargerSource.isDemo {
+            self.strategy = AppConfig.lastStrategy
+        }
     }
 
     deinit {
@@ -99,6 +102,10 @@ final class AppModel: ObservableObject {
     }
 
     func start() {
+        if !ChargerSource.isDemo {
+            EnergyLedger.shared.pullFromCloud()
+            strategy = AppConfig.lastStrategy
+        }
         WatchSync.shared.push()
         guard polling == nil, isConfigured else { return }
         polling = Task { [weak self] in
@@ -295,6 +302,7 @@ final class AppModel: ObservableObject {
             AppConfig.customDeviceName = nickname.trimmingCharacters(in: .whitespacesAndNewlines)
             SnapshotStore.saveFacts(facts)
             ChargerSource.isDemo = false
+            EnergyLedger.shared.pullFromCloud()
             isConfigured = true
             strategy = AppConfig.lastStrategy
             energySummary = ChargerSource.currentEnergySummary(weeks: 14)
@@ -318,7 +326,6 @@ final class AppModel: ObservableObject {
         energySummary = KCDemo.energySummary(weeks: 14)
         energyAnalytics = KCDemo.energyAnalytics()
         pdStatus = KCDemo.samplePDStatus()
-        AppConfig.lastStrategy = .fast
         isConfigured = true
         isOnline = true
         lastError = nil

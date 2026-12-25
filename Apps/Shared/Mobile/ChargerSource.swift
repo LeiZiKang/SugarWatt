@@ -45,7 +45,7 @@ enum ChargerSource {
     }
 
     static func setStrategy(_ strategy: ChargingStrategy) async throws {
-        if isDemo { AppConfig.lastStrategy = strategy; return }
+        if isDemo { return }
         try await ChargerAPI.current().setStrategy(strategy)
     }
 

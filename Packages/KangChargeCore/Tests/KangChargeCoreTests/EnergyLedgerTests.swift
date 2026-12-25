@@ -121,4 +121,70 @@ final class EnergyLedgerTests: XCTestCase {
         XCTAssertEqual(defaults.object(forKey: AppConfig.Key.lastStrategy) as? Int, ChargingStrategy.usbA.rawValue)
         XCTAssertEqual(notified, [.slow, .usbA])
     }
+
+    private final class FakeStrategyCloudStore: StrategyCloudStore {
+        private var storage: [String: [String: Any]] = [:]
+        var synchronizeCount = 0
+
+        func dictionary(forKey: String) -> [String: Any]? {
+            storage[forKey]
+        }
+
+        func set(_ aDictionary: [String: Any]?, forKey: String) {
+            if let aDictionary {
+                storage[forKey] = aDictionary
+            } else {
+                storage.removeValue(forKey: forKey)
+            }
+        }
+
+        @discardableResult
+        func synchronize() -> Bool {
+            synchronizeCount += 1
+            return true
+        }
+    }
+
+    func testSyncStrategyWithCloudPullsNewerAndPushesLocalAndBackfillsLegacy() {
+        let defaults = makeDefaults()
+        let cloud = FakeStrategyCloudStore()
+
+        // 1. Legacy local strategy with timestamp 0 backfills to cloud at 1.0.
+        defaults.set(ChargingStrategy.slow.rawValue, forKey: AppConfig.Key.lastStrategy)
+        XCTAssertFalse(AppConfig.syncStrategyWithCloud(pullFirst: true, in: defaults, cloud: cloud))
+        XCTAssertEqual(cloud.synchronizeCount, 2)
+        XCTAssertEqual(defaults.double(forKey: AppConfig.Key.lastStrategyAt), 1.0)
+        XCTAssertEqual((cloud.dictionary(forKey: "sugarwatt.lastStrategy.v1")?["mode"] as? NSNumber)?.intValue, ChargingStrategy.slow.rawValue)
+
+        // 2. Remote newer strategy pulls into local and posts notification.
+        cloud.set(["mode": ChargingStrategy.usbA.rawValue, "at": 500.0], forKey: "sugarwatt.lastStrategy.v1")
+        XCTAssertTrue(AppConfig.syncStrategyWithCloud(pullFirst: true, in: defaults, cloud: cloud))
+        XCTAssertEqual(defaults.object(forKey: AppConfig.Key.lastStrategy) as? Int, ChargingStrategy.usbA.rawValue)
+        XCTAssertEqual(defaults.double(forKey: AppConfig.Key.lastStrategyAt), 500.0)
+
+        // 3. Newer local strategy pushes up to stale cloud.
+        defaults.set(ChargingStrategy.highPerformance.rawValue, forKey: AppConfig.Key.lastStrategy)
+        defaults.set(900.0, forKey: AppConfig.Key.lastStrategyAt)
+        XCTAssertFalse(AppConfig.syncStrategyWithCloud(pullFirst: true, in: defaults, cloud: cloud))
+        XCTAssertEqual((cloud.dictionary(forKey: "sugarwatt.lastStrategy.v1")?["mode"] as? NSNumber)?.intValue, ChargingStrategy.highPerformance.rawValue)
+        XCTAssertEqual((cloud.dictionary(forKey: "sugarwatt.lastStrategy.v1")?["at"] as? NSNumber)?.doubleValue, 900.0)
+    }
+
+    func testClockSkewMonotonicTimestampOnLastStrategySetter() {
+        let future = Date().timeIntervalSince1970 + 600
+        let previousAt = AppConfig.lastStrategyAt
+        let previousStrategy = AppConfig.lastStrategy
+        AppConfig.defaults.set(future, forKey: AppConfig.Key.lastStrategyAt)
+        defer {
+            if let previousStrategy {
+                AppConfig.defaults.set(previousStrategy.rawValue, forKey: AppConfig.Key.lastStrategy)
+            } else {
+                AppConfig.defaults.removeObject(forKey: AppConfig.Key.lastStrategy)
+            }
+            AppConfig.defaults.set(previousAt, forKey: AppConfig.Key.lastStrategyAt)
+        }
+
+        AppConfig.lastStrategy = .singlePort
+        XCTAssertGreaterThan(AppConfig.lastStrategyAt, future)
+    }
 }

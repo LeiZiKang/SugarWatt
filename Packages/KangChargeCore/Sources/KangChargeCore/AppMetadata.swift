@@ -83,7 +83,7 @@ public enum AppMetadataStore {
       "repositoryURL": "https://github.com/LeiZiKang/SugarWatt",
       "releasesURL": "https://github.com/LeiZiKang/SugarWatt/releases",
       "releasesAPIURL": "https://api.github.com/repos/LeiZiKang/SugarWatt/releases?per_page=30",
-      "websiteURL": "https://sugarwatt.levicraft.app",
+      "websiteURL": "https://leizikang.github.io/SugarWatt/",
       "license": "MIT",
       "disclaimerEn": "SugarWatt is an independent, unofficial open-source app and is not affiliated with, endorsed by, or sponsored by CANDYSIGN. All trademarks belong to their respective owners. Port and mode controls act on real hardware; use them at your own risk.",
       "disclaimerZh": "SugarWatt 为独立非官方开源应用，与制糖工厂（CANDYSIGN）无任何隶属、背书或赞助关系，所有商标归各自权利人所有。端口与模式控制会作用于真实硬件，风险由你自行承担。",
@@ -99,25 +99,57 @@ public enum AppMetadataStore {
           "id": "website",
           "titleEn": "SugarWatt Website",
           "titleZh": "SugarWatt 官网",
-          "url": "https://sugarwatt.levicraft.app",
+          "url": "https://leizikang.github.io/SugarWatt/",
           "symbol": "globe"
         },
         {
           "id": "privacy",
           "titleEn": "Privacy Policy",
           "titleZh": "隐私政策",
-          "url": "https://sugarwatt.levicraft.app/privacy/",
+          "url": "https://leizikang.github.io/SugarWatt/privacy/",
           "symbol": "hand.raised"
         },
         {
           "id": "terms",
           "titleEn": "Terms of Use",
           "titleZh": "使用条款",
-          "url": "https://sugarwatt.levicraft.app/terms/",
+          "url": "https://leizikang.github.io/SugarWatt/terms/",
           "symbol": "doc.text"
         }
       ],
       "changelog": [
+        {
+          "id": "macos-2.2.2",
+          "version": "2.2.2",
+          "date": "2026-12-25",
+          "platforms": ["macOS"],
+          "titleEn": "Reliable Mode Sync & GitHub Pages",
+          "titleZh": "跨端充电模式同步修复与开源官网迁移",
+          "highlightsEn": [
+            "Fixed bidirectional iCloud charging mode sync across Mac, iPhone, and Apple Watch on launch, wake, and foregrounding.",
+            "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+          ],
+          "highlightsZh": [
+            "修复 Mac、iPhone 与 Apple Watch 之间通过 iCloud 同步充电模式不一致的问题，支持启动、唤醒与切回前台双向对齐。",
+            "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+          ]
+        },
+        {
+          "id": "ios-1.3.2",
+          "version": "1.3.2",
+          "date": "2026-12-25",
+          "platforms": ["iOS", "watchOS"],
+          "titleEn": "Reliable Mode Sync & GitHub Pages",
+          "titleZh": "跨端充电模式同步修复与开源官网迁移",
+          "highlightsEn": [
+            "Fixed bidirectional iCloud charging mode sync across iPhone, Apple Watch, and Mac, and isolated Demo Mode from overwriting real synced state.",
+            "Updated website, privacy policy, and terms links to the open-source GitHub Pages site."
+          ],
+          "highlightsZh": [
+            "修复 iPhone、Apple Watch 与 Mac 间通过 iCloud 同步充电模式不一致的问题，并隔离演示模式避免覆盖真实同步状态。",
+            "将应用内官网、隐私政策与使用条款链接迁移至开源 GitHub Pages 站点。"
+          ]
+        },
         {
           "id": "macos-2.2.1",
           "version": "2.2.1",
@@ -321,7 +353,7 @@ public enum AppMetadataStore {
     /// Primary remote changelog JSON hosted in the public SugarWatt repository.
     public static let changelogRemoteURL = URL(string: "https://raw.githubusercontent.com/LeiZiKang/SugarWatt/main/changelog.json")!
     /// Secondary mirror fallback used when the primary GitHub raw endpoint is unreachable.
-    public static let changelogFallbackURL = URL(string: "https://sugarwatt.levicraft.app/api/changelog.json")!
+    public static let changelogFallbackURL = URL(string: "https://leizikang.github.io/SugarWatt/api/changelog.json")!
     public static let changelogRemoteURLs: [URL] = [changelogRemoteURL, changelogFallbackURL]
     private static let changelogCacheKey = "sugarwatt.changelog.cache.v1"
 
