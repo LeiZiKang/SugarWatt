@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 
 // MARK: - 3. Energy Equivalents Card

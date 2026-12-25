@@ -90,12 +90,16 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
     private var popover: NSPopover?
     private var cancellables: Set<AnyCancellable> = []
     private weak var store: ChargerStore?
+    private var onOpenMainWindow: (() -> Void)?
     private var lastPill: MacPowerPill?
     let power = MacPowerMonitor()
+
+    var isPopoverShown: Bool { popover?.isShown == true }
 
     func attach(store: ChargerStore, onOpenMainWindow: @escaping () -> Void) {
         guard !ChargerStore.isRunningInPreview, self.store == nil else { return }
         self.store = store
+        self.onOpenMainWindow = onOpenMainWindow
         power.onChange = { [weak self] in self?.updateTitle() }
         power.start()
 
@@ -103,17 +107,6 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         pop.delegate = self
         pop.behavior = .transient
         pop.animates = true
-        let rootView = MenuBarPanel(onOpenMainWindow: { [weak self] in
-            self?.popover?.performClose(nil)
-            onOpenMainWindow()
-        })
-        .environment(power)
-        .environmentObject(store)
-        .environmentObject(AppVisibility.shared)
-        .tint(KCStyle.accent)
-        let host = NSHostingController(rootView: rootView)
-        host.sizingOptions = [.preferredContentSize]
-        pop.contentViewController = host
         self.popover = pop
 
         setVisible(AppVisibility.shared.showInMenuBar)
@@ -189,13 +182,35 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
     }
 
     func popoverWillShow(_ notification: Notification) { power.panelVisible = true }
-    func popoverDidClose(_ notification: Notification) { power.panelVisible = false }
+    func popoverDidClose(_ notification: Notification) {
+        power.panelVisible = false
+        popover?.contentViewController = nil
+    }
+
+    private func makePopoverContentController() -> NSViewController? {
+        guard let store else { return nil }
+        let openAction = onOpenMainWindow
+        let rootView = MenuBarPanel(onOpenMainWindow: { [weak self] in
+            self?.popover?.performClose(nil)
+            openAction?()
+        })
+        .environment(power)
+        .environmentObject(store)
+        .environmentObject(AppVisibility.shared)
+        .tint(KCStyle.accent)
+        let host = NSHostingController(rootView: rootView)
+        host.sizingOptions = [.preferredContentSize]
+        return host
+    }
 
     @objc private func togglePopover(_ sender: AnyObject?) {
         guard let button = statusItem?.button, let popover else { return }
         if popover.isShown {
             popover.performClose(sender)
         } else {
+            if popover.contentViewController == nil {
+                popover.contentViewController = makePopoverContentController()
+            }
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }

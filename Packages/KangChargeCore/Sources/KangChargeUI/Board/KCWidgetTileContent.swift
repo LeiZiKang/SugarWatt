@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 
 /// Renders the body of one board widget. Defined once, used by both the macOS Bento Overview
@@ -285,18 +284,12 @@ public struct KCWidgetTileContent: View {
                         height: 108
                     )
                 } else {
-                    Chart(Array(snapshot.history.suffix(60)), id: \.date) { point in
-                        AreaMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                            .interpolationMethod(.catmullRom)
-                            .foregroundStyle(LinearGradient(colors: [KCStyle.accent.opacity(0.24), KCStyle.accent.opacity(0.01)], startPoint: .top, endPoint: .bottom))
-                        LineMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                            .interpolationMethod(.catmullRom)
-                            .foregroundStyle(KCStyle.accent)
-                            .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
-                    }
-                    .chartXAxis(.hidden)
-                    .chartYAxis(.hidden)
-                    .frame(height: 54)
+                    LiveLoadChart(
+                        points: Array(snapshot.history.suffix(60)),
+                        color: KCStyle.accent,
+                        showAxes: false,
+                        height: 54
+                    )
                 }
             }
         }

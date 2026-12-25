@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [macOS 2.2.2] & [iOS / watchOS 1.3.2] - 2026-12-25
 
 ### Fixed
+- **macOS Memory Growth**: Replaced rolling-timestamp Swift Charts views (`LiveLoadChart`, `EnergyTimePatternChart`, and dashboard sparklines) with pure SwiftUI `Canvas` rendering and fixed-slot axis labels, eliminated offscreen polling animations, and disabled `URLCache` on `MCPClient`.
 - **Bidirectional iCloud Charging Mode Sync**: Fixed divergence between macOS, iOS, and watchOS by synchronizing `NSUbiquitousKeyValueStore`, reconciling newer local vs. remote timestamps on launch/wake/foreground, handling clock skew monotonically, and isolating Demo Mode so sample data never overwrites real synced state.
 - **Website & Privacy Links**: Migrated all in-app website, privacy policy, terms of use, and static JSON fallback endpoints to the open-source GitHub Pages site (`https://leizikang.github.io/SugarWatt/`).
 

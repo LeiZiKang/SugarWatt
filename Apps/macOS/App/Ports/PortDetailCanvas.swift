@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 import KangChargeUI
 
@@ -115,34 +114,7 @@ struct PortDetailCanvas: View {
                                 .font(.callout).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else {
-                            let peakY = max((displayedSamples.map { $0.powerMw / 1000 }.max() ?? 60) * 1.2, 20)
-                            Chart(Array(displayedSamples.enumerated()), id: \.offset) { item in
-                                AreaMark(x: .value("Sample", item.offset), y: .value("Watts", item.element.powerMw / 1000))
-                                    .interpolationMethod(.monotone)
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [KCStyle.accent.opacity(0.20), KCStyle.accent.opacity(0.0)],
-                                            startPoint: .top,
-                                            endPoint: .bottom
-                                        )
-                                    )
-                                LineMark(x: .value("Sample", item.offset), y: .value("Watts", item.element.powerMw / 1000))
-                                    .interpolationMethod(.monotone)
-                                    .foregroundStyle(KCStyle.accent)
-                                    .lineStyle(StrokeStyle(lineWidth: 1.8))
-                            }
-                            .chartYScale(domain: 0...peakY)
-                            .chartXAxis(.hidden)
-                            .chartYAxis {
-                                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
-                                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Color.primary.opacity(0.07))
-                                    AxisValueLabel {
-                                        if let w = value.as(Double.self), w > 0 {
-                                            Text("\(Int(w)) W").font(.caption2).foregroundStyle(.tertiary).monospacedDigit()
-                                        }
-                                    }
-                                }
-                            }
+                            SampleHistoryChart(watts: displayedSamples.map { $0.powerMw / 1000 })
                         }
                     }
                     .frame(height: 165)

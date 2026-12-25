@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 import KangChargeUI
 
@@ -176,61 +175,11 @@ struct OverviewBody: View {
 
     @ViewBuilder
     private var liveChart: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(String(localized: "Live Load"))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if let peak = store.totalHistory.map(\.watts).max(), peak > 0 {
-                    Text(String(localized: "Peak \(KCFormat.watts(peak)) W"))
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                        .monospacedDigit()
-                }
-            }
-
-            if store.totalHistory.count >= 2 {
-                let peakY = max((store.totalHistory.map(\.watts).max() ?? 100) * 1.25, 40)
-                Chart(store.totalHistory, id: \.date) { point in
-                    AreaMark(x: .value("Time", point.date), y: .value("Watts", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [KCStyle.accent.opacity(0.18), KCStyle.accent.opacity(0.0)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                    LineMark(x: .value("Time", point.date), y: .value("Watts", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(KCStyle.accent)
-                        .lineStyle(StrokeStyle(lineWidth: 1.8, lineCap: .round))
-                }
-                .chartYScale(domain: 0...peakY)
-                .chartXAxis(.hidden)
-                .chartYAxis {
-                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                            .foregroundStyle(Color.primary.opacity(0.07))
-                        AxisValueLabel {
-                            if let w = value.as(Double.self), w > 0 {
-                                Text("\(Int(w)) W")
-                                    .font(.caption2)
-                                    .foregroundStyle(.tertiary)
-                                    .monospacedDigit()
-                            }
-                        }
-                    }
-                }
-                .frame(height: 138)
-            } else {
-                Text(String(localized: "Collecting live readings…"))
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 138)
-            }
-        }
+        LiveLoadChart(
+            points: store.totalHistory,
+            color: KCStyle.accent,
+            showAxes: true,
+            height: 138
+        )
     }
 }

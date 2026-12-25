@@ -288,16 +288,23 @@ final class ChargerStore: ObservableObject {
         if !isDemo {
             ChargeCompleteAlerts.shared.process(snapshot, batteries: pd.compactMapValues(\.batteryFraction), at: now)
         }
-        withAnimation(.easeInOut(duration: 0.3)) {
+        let applyChanges = {
             self.snapshot = snapshot
             self.totalHistory = snapshot.history
             self.energySummary = EnergyLedger.shared.summary(weeks: Self.heatmapWeeks, endingAt: now)
             self.energyAnalytics = EnergyLedger.shared.analytics(portNames: self.portLabelMap())
             for port in snapshot.ports {
-                var values = portHistory[port.index] ?? []
+                var values = self.portHistory[port.index] ?? []
                 values.append(port.power)
-                portHistory[port.index] = Array(values.suffix(60))
+                self.portHistory[port.index] = Array(values.suffix(60))
             }
+        }
+        let animate = (NSApp?.windows.contains(where: { $0.isVisible && $0.occlusionState.contains(.visible) }) == true)
+            || StatusBarController.shared.isPopoverShown
+        if animate {
+            withAnimation(.easeInOut(duration: 0.3)) { applyChanges() }
+        } else {
+            applyChanges()
         }
         lastUpdated = now
         SnapshotStore.save(snapshot)

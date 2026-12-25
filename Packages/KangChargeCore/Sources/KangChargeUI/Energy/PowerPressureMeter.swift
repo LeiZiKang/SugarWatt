@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 
 // MARK: - 4. Reusable 8-Segment Hardware LED Power Pressure Meter
@@ -90,6 +89,9 @@ public struct PowerPressureMeter: View {
                     pulse = false
                 }
             }
+        }
+        .onDisappear {
+            pulse = false
         }
         .accessibilityElement()
         .accessibilityLabel("Power load")

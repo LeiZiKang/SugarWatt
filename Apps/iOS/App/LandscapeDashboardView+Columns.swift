@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import UIKit
 import KangChargeCore
 import KangChargeUI
@@ -107,24 +106,12 @@ extension LandscapeDashboardView {
 
             // Smooth power trend sparkline
             if snapshot.history.count >= 2 {
-                Chart(Array(snapshot.history.suffix(60)), id: \.date) { point in
-                    AreaMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [KCStyle.accent.opacity(0.28), KCStyle.accent.opacity(0.01)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                    LineMark(x: .value("Time", point.date), y: .value("Power", point.watts))
-                        .interpolationMethod(.catmullRom)
-                        .foregroundStyle(KCStyle.accent)
-                        .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
-                }
-                .chartXAxis(.hidden)
-                .chartYAxis(.hidden)
-                .frame(height: 62)
+                LiveLoadChart(
+                    points: Array(snapshot.history.suffix(60)),
+                    color: KCStyle.accent,
+                    showAxes: false,
+                    height: 62
+                )
             }
 
             // Bottom mode & thermal pills
