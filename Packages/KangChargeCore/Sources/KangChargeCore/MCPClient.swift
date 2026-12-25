@@ -58,6 +58,7 @@ public final class MCPClient: @unchecked Sendable {
         config.timeoutIntervalForRequest = 120
         config.timeoutIntervalForResource = 7 * 24 * 3600
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.urlCache = nil
         config.waitsForConnectivity = false
         session = URLSession(configuration: config)
     }

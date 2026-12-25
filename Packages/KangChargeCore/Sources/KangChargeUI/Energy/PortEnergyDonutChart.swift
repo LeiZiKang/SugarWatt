@@ -1,10 +1,10 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 
 // MARK: - 1. Reusable Port Energy Donut Chart
 
 /// Restrained Apple-style Donut Chart showing each port's share of total accumulated energy.
+/// Rendered with pure SwiftUI `Circle().trim` arcs (zero Swift Charts dependency).
 @available(macOS 14.0, iOS 17.0, watchOS 10.0, *)
 public struct PortEnergyDonutChart: View {
     public let shares: [PortEnergyShare]
@@ -21,7 +21,6 @@ public struct PortEnergyDonutChart: View {
         self.shares = shares
     }
 
-
     public var body: some View {
         content
             .accessibilityElement(children: .ignore)
@@ -33,7 +32,26 @@ public struct PortEnergyDonutChart: View {
         shares.map { "\($0.name) \(Int(($0.fraction * 100).rounded()))%" }.joined(separator: ", ")
     }
 
+    private var slices: [(start: Double, end: Double, color: Color)] {
+        let total = shares.reduce(0.0) { $0 + max(0, $1.wattHours) }
+        guard total > 0 else { return [] }
+        let gap = shares.count > 1 ? 0.012 : 0.0
+        var cursor = 0.0
+        return shares.enumerated().compactMap { idx, item in
+            let span = max(0, item.wattHours) / total
+            let start = cursor + gap / 2
+            let end = cursor + span - gap / 2
+            cursor += span
+            guard end > start else { return nil }
+            return (start: start, end: end, color: Self.palette[idx % Self.palette.count])
+        }
+    }
+
     @ViewBuilder private var content: some View {
+        let outerSize: CGFloat = 118
+        let ringWidth: CGFloat = outerSize * (1 - 0.64) / 2 // matches innerRadius .ratio(0.64)
+        let ringDiameter: CGFloat = outerSize - ringWidth
+
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(String(localized: "Energy by Port", bundle: .module))
@@ -53,16 +71,17 @@ public struct PortEnergyDonutChart: View {
             } else {
                 HStack(spacing: 16) {
                     ZStack {
-                        Chart(Array(shares.enumerated()), id: \.element.id) { idx, item in
-                            SectorMark(
-                                angle: .value("Energy", item.wattHours),
-                                innerRadius: .ratio(0.64),
-                                angularInset: 2
-                            )
-                            .cornerRadius(4)
-                            .foregroundStyle(Self.palette[idx % Self.palette.count])
+                        ZStack {
+                            ForEach(0..<slices.count, id: \.self) { idx in
+                                let slice = slices[idx]
+                                Circle()
+                                    .trim(from: slice.start, to: slice.end)
+                                    .stroke(slice.color, style: StrokeStyle(lineWidth: ringWidth, lineCap: .butt))
+                            }
                         }
-                        .frame(width: 118, height: 118)
+                        .frame(width: ringDiameter, height: ringDiameter)
+                        .rotationEffect(.degrees(-90))
+                        .frame(width: outerSize, height: outerSize)
 
                         if let top = shares.first {
                             VStack(spacing: 1) {
@@ -128,4 +147,11 @@ public struct PortEnergyDonutChart: View {
         }
         .fixedSize()
     }
+}
+
+#Preview("Port Energy Donut · Dark") {
+    PortEnergyDonutChart(shares: KCDemo.energyAnalytics().portShares)
+        .frame(width: 340)
+        .padding(24)
+        .preferredColorScheme(.dark)
 }

@@ -119,6 +119,7 @@ final class FloatingPillController {
             panel?.orderFrontRegardless()
         } else {
             panel?.orderOut(nil)
+            panel = nil
         }
     }
 

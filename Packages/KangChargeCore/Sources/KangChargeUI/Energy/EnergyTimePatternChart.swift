@@ -1,5 +1,4 @@
 import SwiftUI
-import Charts
 import KangChargeCore
 
 // MARK: - 2. Reusable Time Pattern Line/Area Chart (By Hour / By Weekday)
@@ -13,6 +12,7 @@ public enum EnergyTimeGranularity: String, CaseIterable, Identifiable {
 
 /// Time-distribution Area/Line Chart with a segmented toggle between Hourly (0-23h) and Weekday (Mon-Sun),
 /// plus an automatic peak-time insight callout underneath.
+/// Rendered with pure SwiftUI `Canvas` for constant memory overhead.
 @available(macOS 14.0, iOS 17.0, watchOS 10.0, *)
 public struct EnergyTimePatternChart: View {
     public let analytics: EnergyAnalytics
@@ -23,6 +23,18 @@ public struct EnergyTimePatternChart: View {
         _mode = State(initialValue: initialMode)
     }
 
+    private static let zhShortWeekdays = ["一", "二", "三", "四", "五", "六", "日"]
+    private static let enShortWeekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    private static let zhFullWeekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+    private static let enFullWeekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    private static let hourlyXTicks: [(label: String, fraction: CGFloat)] = [
+        ("00", 0),
+        ("06", 6.0 / 23.0),
+        ("12", 12.0 / 23.0),
+        ("18", 18.0 / 23.0),
+        ("23", 1.0)
+    ]
+
     private var zh: Bool { Locale.kcPrefersChinese }
 
     private var points: [(index: Int, label: String, wh: Double)] {
@@ -32,7 +44,7 @@ public struct EnergyTimePatternChart: View {
                 (idx, String(format: "%02d", idx), wh)
             }
         case .weekday:
-            let names = zh ? ["一", "二", "三", "四", "五", "六", "日"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            let names = zh ? Self.zhShortWeekdays : Self.enShortWeekdays
             return analytics.weekdayWattHours.enumerated().map { idx, wh in
                 (idx, names[idx], wh)
             }
@@ -57,9 +69,7 @@ public struct EnergyTimePatternChart: View {
             guard let peak = analytics.peakWeekday else {
                 return String(localized: "Charge over a week to discover your busiest day.", bundle: .module)
             }
-            let fullNames = zh
-                ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
-                : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            let fullNames = zh ? Self.zhFullWeekdays : Self.enFullWeekdays
             return String(localized: "Most active day of the week is \(fullNames[peak])", bundle: .module)
         }
     }
@@ -78,9 +88,23 @@ public struct EnergyTimePatternChart: View {
         return "\(hour - 12) PM"
     }
 
+    private var currentXTicks: [(label: String, fraction: CGFloat)] {
+        if mode == .hourly {
+            return Self.hourlyXTicks
+        }
+        let names = zh ? Self.zhShortWeekdays : Self.enShortWeekdays
+        return names.enumerated().map { idx, name in (name, CGFloat(idx) / 6.0) }
+    }
+
     public var body: some View {
-        let peakVal = max(points.map(\.wh).max() ?? 0, 20)
+        let peakVal = max(points.map(\.wh).max() ?? 0, 16)
+        let raw = peakVal * 1.18
+        let candidates: [Double] = [10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 150, 200, 250, 500]
+        let step = candidates.first(where: { $0 * 2 >= raw }) ?? (ceil((raw / 2) / 50) * 50)
+        let yMax = step * 2
         let peakIdx = mode == .hourly ? analytics.peakHour : analytics.peakWeekday
+        let xTicks = currentXTicks
+        let yLabels = [Int(yMax), Int(step), 0]
 
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center) {
@@ -102,84 +126,116 @@ public struct EnergyTimePatternChart: View {
                 .background(Capsule().fill(Color.primary.opacity(0.06)))
             }
 
-            Chart {
-                if averageWh > 0 {
-                    RuleMark(y: .value("Avg", averageWh))
-                        .foregroundStyle(Color.secondary.opacity(0.45))
-                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                }
-
-                ForEach(points, id: \.index) { pt in
-                    AreaMark(
-                        x: .value("Time", pt.index),
-                        y: .value("Wh", pt.wh)
+            ZStack(alignment: .topLeading) {
+                Canvas { context, size in
+                    let rect = CGRect(
+                        x: 4,
+                        y: 6,
+                        width: max(1, size.width - 54),
+                        height: max(1, size.height - 26)
                     )
-                    .interpolationMethod(.catmullRom)
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [KCStyle.accent.opacity(0.22), KCStyle.accent.opacity(0.0)],
-                            startPoint: .top,
-                            endPoint: .bottom
+
+                    for idx in 0..<3 {
+                        let y = rect.minY + (CGFloat(idx) / 2) * rect.height
+                        var gridY = Path()
+                        gridY.move(to: CGPoint(x: rect.minX, y: y))
+                        gridY.addLine(to: CGPoint(x: rect.maxX, y: y))
+                        context.stroke(gridY, with: .color(.primary.opacity(0.06)), style: StrokeStyle(lineWidth: 0.5))
+                    }
+
+                    for tick in xTicks {
+                        let x = rect.minX + tick.fraction * rect.width
+                        var gridX = Path()
+                        gridX.move(to: CGPoint(x: x, y: rect.minY))
+                        gridX.addLine(to: CGPoint(x: x, y: rect.maxY))
+                        context.stroke(gridX, with: .color(.primary.opacity(0.06)), style: StrokeStyle(lineWidth: 0.5))
+                    }
+
+                    if averageWh > 0 {
+                        let avgFraction = min(1, max(0, averageWh / yMax))
+                        let avgY = rect.maxY - CGFloat(avgFraction) * rect.height
+                        var avgLine = Path()
+                        avgLine.move(to: CGPoint(x: rect.minX, y: avgY))
+                        avgLine.addLine(to: CGPoint(x: rect.maxX, y: avgY))
+                        context.stroke(
+                            avgLine,
+                            with: .color(.secondary.opacity(0.45)),
+                            style: StrokeStyle(lineWidth: 1, dash: [4, 4])
+                        )
+                    }
+
+                    guard points.count >= 2 else { return }
+                    let canvasPoints: [CGPoint] = points.enumerated().map { idx, pt in
+                        let xFrac = CGFloat(idx) / CGFloat(points.count - 1)
+                        let yFrac = CGFloat(min(1, max(0, pt.wh / yMax)))
+                        return CGPoint(
+                            x: rect.minX + xFrac * rect.width,
+                            y: rect.maxY - yFrac * rect.height
+                        )
+                    }
+
+                    let area = LiveLoadChartGeometry.smoothAreaPath(points: canvasPoints, clampedTo: rect)
+                    context.fill(
+                        area,
+                        with: .linearGradient(
+                            Gradient(colors: [KCStyle.accent.opacity(0.22), KCStyle.accent.opacity(0.0)]),
+                            startPoint: CGPoint(x: rect.midX, y: rect.minY),
+                            endPoint: CGPoint(x: rect.midX, y: rect.maxY)
                         )
                     )
 
-                    LineMark(
-                        x: .value("Time", pt.index),
-                        y: .value("Wh", pt.wh)
+                    let line = LiveLoadChartGeometry.smoothLinePath(points: canvasPoints, clampedTo: rect)
+                    context.stroke(
+                        line,
+                        with: .color(KCStyle.accent),
+                        style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round)
                     )
-                    .interpolationMethod(.catmullRom)
-                    .foregroundStyle(KCStyle.accent)
-                    .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
 
-                    if pt.index == peakIdx, pt.wh > 0 {
-                        PointMark(
-                            x: .value("Time", pt.index),
-                            y: .value("Wh", pt.wh)
-                        )
-                        .foregroundStyle(KCStyle.accent)
-                        .symbolSize(42)
+                    if let peakIdx,
+                       let match = points.firstIndex(where: { $0.index == peakIdx && $0.wh > 0 }),
+                       match < canvasPoints.count {
+                        let pt = canvasPoints[match]
+                        let dot = CGRect(x: pt.x - 3.5, y: pt.y - 3.5, width: 7, height: 7)
+                        context.fill(Path(ellipseIn: dot), with: .color(KCStyle.accent))
                     }
                 }
-            }
-            .chartYScale(domain: 0...(peakVal * 1.18))
-            .chartXAxis {
-                if mode == .hourly {
-                    AxisMarks(values: [0, 6, 12, 18, 23]) { value in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Color.primary.opacity(0.06))
-                        AxisValueLabel {
-                            if let h = value.as(Int.self) {
-                                Text(String(format: "%02d", h))
-                                    .font(.caption2)
-                                    .foregroundStyle(.tertiary)
-                                    .monospacedDigit()
-                            }
-                        }
-                    }
-                } else {
-                    AxisMarks(values: Array(0..<7)) { value in
-                        AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Color.primary.opacity(0.06))
-                        AxisValueLabel {
-                            if let d = value.as(Int.self), d >= 0, d < points.count {
-                                Text(points[d].label)
-                                    .font(.caption2)
-                                    .foregroundStyle(.tertiary)
-                            }
-                        }
-                    }
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
-                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Color.primary.opacity(0.06))
-                    AxisValueLabel {
-                        if let wh = value.as(Double.self), wh > 0 {
-                            Text("\(Int(wh)) Wh")
+
+                // Trailing Y-axis labels
+                HStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    VStack(alignment: .trailing, spacing: 0) {
+                        ForEach(0..<3, id: \.self) { idx in
+                            Text(yLabels[idx] > 0 ? "\(yLabels[idx]) Wh" : "")
                                 .font(.caption2)
                                 .foregroundStyle(.tertiary)
                                 .monospacedDigit()
+                                .lineLimit(1)
+                            if idx < 2 { Spacer(minLength: 0) }
                         }
                     }
+                    .frame(width: 48)
+                    .padding(.top, 2)
+                    .padding(.bottom, 18)
                 }
+                .allowsHitTesting(false)
+
+                // Bottom X-axis labels aligned proportionally to grid lines
+                GeometryReader { geo in
+                    let plotWidth = max(1, geo.size.width - 54)
+                    ForEach(0..<xTicks.count, id: \.self) { idx in
+                        let tick = xTicks[idx]
+                        Text(tick.label)
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .position(
+                                x: 4 + tick.fraction * plotWidth,
+                                y: geo.size.height - 8
+                            )
+                    }
+                }
+                .allowsHitTesting(false)
             }
             .frame(height: 145)
 
@@ -203,14 +259,19 @@ public struct EnergyTimePatternChart: View {
     private func segmentButton(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.caption2.weight(selected ? .semibold : .medium))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(selected ? .primary : .secondary)
-                .padding(.horizontal, 9)
+                .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .background(
-                    Capsule().fill(selected ? Color.primary.opacity(0.10) : .clear)
-                )
+                .background(selected ? Capsule().fill(Color.primary.opacity(0.10)) : nil)
         }
         .buttonStyle(.plain)
     }
+}
+
+#Preview("Time Pattern · Hourly & Weekday") {
+    EnergyTimePatternChart(analytics: KCDemo.energyAnalytics())
+        .frame(width: 440)
+        .padding(24)
+        .preferredColorScheme(.dark)
 }
