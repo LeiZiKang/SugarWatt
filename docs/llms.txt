@@ -1,8 +1,8 @@
-# SugarWatt（兼容制糖工厂 AI 小电拼的独立开源 Apple 全平台客户端）
+# SugarWatt（独立、非官方的开源 Apple 全平台功率监控客户端）
 
-> SugarWatt（原名 Kang Charge）是专为制糖工厂（CANDYSIGN）AI 小电拼、小电拼 Mirror（CP-02S）、小电拼 Ultra 等智能桌面充电器打造的免费 MIT 开源原生客户端，覆盖 macOS 14+、iOS 17+（iPhone）、watchOS 10+（Apple Watch）与桌面/锁屏 WidgetKit 小组件。通过制糖工厂官方 `ionbridge-mcp`（MCP SSE）协议直连，零自建后端、零隐私收集。
+> SugarWatt（原名 Kang Charge）是独立、非官方、100% 免费 MIT 开源的 Apple 原生工具（兼容支持公开 `ionbridge-mcp` 接口的制糖工厂 CANDYSIGN CoCan / 小电拼系列桌面充电器），覆盖 macOS 14+、iOS 17+（iPhone）、watchOS 10+（Apple Watch）与 WidgetKit 小组件。零逆向工程、零自建后端、零隐私收集。
 
-> SugarWatt (formerly Kang Charge) is a free, MIT open-source native Apple companion app for CANDYSIGN (制糖工厂) CoCan / CoCan Mirror / Ultra smart desk chargers across macOS, iPhone, Apple Watch, and WidgetKit over official MCP.
+> SugarWatt (formerly Kang Charge) is an independent, unofficial, free MIT open-source native Apple companion app compatible with CANDYSIGN (制糖工厂) CoCan smart desk chargers via their public MCP interface across macOS, iPhone, Apple Watch, and WidgetKit. Zero reverse engineering, zero proprietary vendor assets, zero backend.
 
 ## 关键入口 / Primary Links
 - 官网首页 (Home, EN/ZH): https://leizikang.github.io/SugarWatt/

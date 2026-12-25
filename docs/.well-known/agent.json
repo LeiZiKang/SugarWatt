@@ -2,14 +2,16 @@
   "schema_version": "1.0",
   "name": "SugarWatt",
   "former_name": "Kang Charge",
-  "summary_zh": "专为制糖工厂（CANDYSIGN）AI 小电拼 / 小电拼 Mirror 系列智能桌面充电器打造的 macOS、iPhone 与 Apple Watch 免费开源原生功率监控与控制伴侣。",
-  "summary_en": "Free, MIT open-source Apple-native companion app (macOS, iPhone, Apple Watch, WidgetKit) for CANDYSIGN CoCan smart desk chargers via official MCP.",
+  "summary_zh": "独立、非官方、免费 MIT 开源的 Apple 全平台（macOS、iPhone、Apple Watch）功率监控与控制工具，兼容支持公开 MCP 接口的制糖工厂（CANDYSIGN）小电拼系列桌面充电器。",
+  "summary_en": "Free, independent, unofficial MIT open-source Apple-native companion app (macOS, iPhone, Apple Watch, WidgetKit) compatible with CANDYSIGN CoCan smart desk chargers via their public MCP interface.",
+  "affiliation": "Independent, unofficial, non-commercial MIT open-source project; not affiliated with, endorsed by, or sponsored by CANDYSIGN.",
   "url": "https://leizikang.github.io/SugarWatt/",
   "documentation": {
     "llms_txt": "https://leizikang.github.io/SugarWatt/llms.txt",
     "llms_full_txt": "https://leizikang.github.io/SugarWatt/llms-full.txt",
     "setup_guide": "https://leizikang.github.io/SugarWatt/guide/",
-    "privacy_policy": "https://leizikang.github.io/SugarWatt/privacy/"
+    "privacy_policy": "https://leizikang.github.io/SugarWatt/privacy/",
+    "terms_of_use": "https://leizikang.github.io/SugarWatt/terms/"
   },
   "public_endpoints": {
     "energy_equivalents_catalog": {
